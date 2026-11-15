@@ -1,0 +1,348 @@
+---
+title: "NVIDIA Stock Analysis: ANOVA, Regression, Forecasting & Monte Carlo"
+author: "G Dhanesh Sabaratnam"
+date: "`r format(Sys.Date(), '%B %d, %Y')`"
+output:
+  html_document:
+    toc: true
+    toc_float: true
+    number_sections: true
+    code_folding: show
+    theme: readable
+    highlight: tango
+  pdf_document: default
+  word_document: default
+params:
+  price_file: "NVIDIA_Stock_Price_VolumeNumeric.csv"
+  earnings_file: "NVIDIA_Earnings_2020_2025_Updated.csv"
+  forecast_months: 6
+  mc_n_paths_quick: 1e5
+  mc_n_paths_full: 1e6   # Be careful increasing beyond this
+  start_price_mc: 152.07
+  mu_base: 0.40
+  sigma: 0.60
+fontsize: 12pt
+---
+
+# Overview
+
+This report reproduces and explains a full pipeline for NVIDIA ($NVDA) using **R Markdown**:
+- **Exploratory** structure check, date parsing and feature engineering
+- **One-way ANOVA** on price by year + **Tukey HSD**
+- **Two-way ANOVA** (Year × Month) with an **interactive** Plotly line chart
+- **Multiple linear regression** (Price ~ Year + Month + Volume + Change %)
+- **Prophet** monthly average price **forecast** (+ components)
+- **Monte Carlo simulations** (baseline and earnings-influenced drifts)
+- A simple **Earnings Surprise → Price** regression
+
+> ⚠️ Notes for knitting:
+> - Replace any `View()` calls with `head()`; interactive viewers don't knit.
+> - Avoid `dev.off()` and `cat("\\014")` in knitted reports; they can error in non-interactive sessions.
+> - Very large simulations (e.g., 10,000,000 paths) are **not recommended** in an `.Rmd`. Use `mc_n_paths_full` conservatively or run such code interactively.
+
+# Setup
+This section loads all required R packages (e.g., dplyr, ggplot2, plotly, prophet) and sets default chunk options. This ensures consistent figures, suppressed warnings, and reproducible results throughout the report.(Hidden to ensure clean report structure)
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(
+  echo = TRUE, message = FALSE, warning = FALSE,
+  fig.width = 7, fig.height = 4, fig.align = "center"
+)
+set.seed(42)
+suppressPackageStartupMessages({
+  library(dplyr)
+  library(ggplot2)
+  library(plotly)
+  library(lubridate)
+  library(zoo)
+  library(broom)
+  library(readr)
+})
+```
+
+# Load & Structure the CSV
+In this section, we load NVIDIA’s stock dataset, parse the date column, and create new features (Year, Month, and Change %). This prepares the data for statistical analysis and visualization.
+```{r load-structure}
+# Read
+data <- read.csv(params$price_file, sep = ",", header = TRUE)
+
+# Parse dates and engineer features
+data$Date <- as.Date(data$Date, format = "%d/%m/%Y")
+data$Year <- as.factor(format(data$Date, "%Y"))
+data$Month <- as.factor(format(data$Date, "%m"))
+
+# Coerce numeric fields if needed
+if (!is.numeric(data$Price)) data$Price <- as.numeric(data$Price)
+if ("Vol" %in% names(data) && !is.numeric(data$Vol)) data$Vol <- as.numeric(data$Vol)
+
+# Handle percentages as numeric
+if ("Change_Percentage" %in% names(data)) {
+  data$Change <- as.numeric(gsub("%", "", data$Change_Percentage))
+} else if ("Change" %in% names(data)) {
+  # already present
+} else {
+  data$Change <- NA_real_
+}
+
+# Quick peek
+str(data)
+head(data, 5)
+summary(dplyr::select(data, dplyr::any_of(c('Price','Vol','Change'))))
+```
+
+# One-way ANOVA: Price ~ Year
+We test whether NVIDIA’s average closing price differs significantly across years.
+```{r anova-oneway}
+anova_result <- aov(Price ~ Year, data = data)
+summary(anova_result)
+```
+
+**Interpretation:** If the **p-value < 0.05**, reject the null hypothesis that *mean closing price is equal across years*. That implies at least one year differs significantly.
+
+## Boxplot by Year
+A boxplot visualises the distribution of stock prices across years, highlighting medians, variability, and outliers.
+```{r anova-oneway-boxplot}
+ggplot(data, aes(x = Year, y = Price)) +
+  geom_boxplot(outlier.shape = 16) +
+  labs(title = "Distribution of NVIDIA Closing Prices by Year",
+       x = "Year", y = "Closing Price (USD)") +
+  theme_minimal() +
+  theme(axis.text.x = element_text(angle = 45, hjust = 1))
+```
+
+## Tukey HSD (Post-hoc)
+Tukey’s test identifies which specific years differ significantly in their average prices.
+```{r tukey-hsd}
+tukey_result <- TukeyHSD(anova_result)
+tukey_result
+```
+
+# Two-way ANOVA: Price ~ Year * Month
+Here we check if both Year and Month (and their interaction) influence stock price variation.
+```{r anova-twoway}
+anova_2way <- aov(Price ~ Year * Month, data = data)
+summary(anova_2way)
+```
+
+### Interactive Line Plot (Average by Month × Year)
+An interactive Plotly plot shows average monthly prices grouped by year, allowing easy comparison across time.
+```{r twoway-plotly, results='asis'}
+summary_data <- data %>%
+  group_by(Year, Month) %>%
+  summarise(Average_Price = mean(Price, na.rm = TRUE), .groups = "drop")
+
+interactive_plot <- plot_ly(
+  summary_data,
+  x = ~Month, y = ~Average_Price, color = ~Year,
+  type = "scatter", mode = "lines+markers",
+  text = ~paste("Year:", Year, "<br>Month:", Month,
+                "<br>Avg Price:", round(Average_Price, 2)),
+  hoverinfo = "text"
+) %>% layout(
+  title = "NVIDIA Stock Price by Month and Year",
+  xaxis = list(title = "Month"), yaxis = list(title = "Average Closing Price (USD)"),
+  hovermode = "closest"
+)
+
+interactive_plot
+```
+
+# Multiple Linear Regression
+We fit a regression model to predict stock prices based on Year, Month, Volume, and Change %. This helps quantify how each factor influences stock price.
+```{r regression}
+# Year and Month as numeric trends for regression
+data$Year_num  <- as.numeric(format(data$Date, "%Y"))
+data$Month_num <- as.numeric(format(data$Date, "%m"))
+
+preds <- c('Year_num','Month_num')
+if ('Vol' %in% names(data)) preds <- c(preds, 'Vol')
+if ('Change' %in% names(data)) preds <- c(preds, 'Change')
+form <- as.formula(paste('Price ~', paste(preds, collapse = ' + ')))
+model <- lm(form, data = data)
+summary(model)
+```
+
+**Tip:** Check assumptions (linearity, homoscedasticity, normality of residuals).
+
+### Predicted vs Actual
+A scatter plot with a fitted line compares actual vs predicted stock prices, showing model accuracy and potential bias.
+```{r predicted-actual}
+data$Predicted_Price <- predict(model, newdata = data)
+
+ggplot(data, aes(x = Predicted_Price, y = Price)) +
+  geom_point(alpha = 0.4) +
+  geom_smooth(method = "lm", se = TRUE, linewidth = 1.2) +
+  labs(title = "Predicted vs Actual NVIDIA Stock Price",
+       x = "Predicted Price (USD)", y = "Actual Price (USD)") +
+  theme_minimal()
+```
+
+# Prophet Forecast (Monthly Averages)
+We apply Meta’s Prophet model to forecast NVIDIA’s average monthly prices. This method captures both trend and seasonality.
+```{r prophet-setup, message=TRUE}
+if (!requireNamespace("prophet", quietly = TRUE)) {
+  install.packages("prophet", dependencies = TRUE)
+}
+library(prophet)
+```
+
+```{r prophet-fit, cache=TRUE}
+monthly_data <- data %>%
+  mutate(YearMonth = format(Date, "%Y-%m")) %>%
+  group_by(YearMonth) %>%
+  summarise(Avg_Price = mean(Price, na.rm = TRUE), .groups = "drop")
+
+prophet_data <- monthly_data %>%
+  mutate(ds = as.Date(paste0(YearMonth, "-01")), y = Avg_Price) %>%
+  select(ds, y)
+
+m <- prophet(prophet_data)
+future <- make_future_dataframe(m, periods = params$forecast_months, freq = "month")
+forecast <- predict(m, future)
+
+# Basic forecast plot
+library(ggplot2)
+ggplot(forecast, aes(x = ds, y = yhat)) +
+  geom_line(linewidth = 1) +
+  geom_ribbon(aes(ymin = yhat_lower, ymax = yhat_upper), alpha = 0.3) +
+  labs(title = paste("NVIDIA Stock Price Forecast (Next", params$forecast_months, "Months)"),
+       x = "Date", y = "Forecasted Price (USD)") +
+  theme_minimal()
+```
+
+```{r prophet-components, cache=TRUE}
+prophet_plot_components(m, forecast)
+tail(forecast[, c("ds", "yhat", "yhat_lower", "yhat_upper")], params$forecast_months)
+```
+
+# Monte Carlo Simulation (Geometric Brownian Motion)
+Monte Carlo simulation is used to estimate potential stock prices over the next 6 months under stochastic market conditions.
+```{r mc-sim, cache=TRUE}
+# Parameters
+n_sim <- as.integer(params$mc_n_paths_quick)
+n_days <- 21 * params$forecast_months   # ~trading days
+mu <- params$mu_base
+sigma <- params$sigma
+start_price <- params$start_price_mc
+
+dt <- 1/252
+returns <- matrix(rnorm(n_sim * n_days,
+                        mean = (mu - 0.5 * sigma^2) * dt,
+                        sd = sigma * sqrt(dt)),
+                  nrow = n_days, ncol = n_sim)
+sim_prices <- apply(returns, 2, function(x) start_price * exp(cumsum(x)))
+final_prices <- sim_prices[n_days, ]
+
+summary(final_prices)
+quantile(final_prices, probs = c(0.05, 0.5, 0.95))
+
+hist(final_prices, breaks = 50, main = "Monte Carlo Price Forecast (Final Prices)",
+     xlab = "Price in 6 Months", border = "white")
+abline(v = mean(final_prices), lwd = 2, lty = 2)
+```
+
+# Earnings Surprise: Impact & Adjusted Monte Carlo
+We merge NVIDIA’s earnings data with stock prices and compute “Earnings Surprise” (actual EPS – forecast EPS).
+```{r earnings-load}
+earnings <- tryCatch({
+  read.csv(params$earnings_file, header = TRUE)
+}, error = function(e) NULL)
+
+if (!is.null(earnings)) {
+  # Flexible column handling
+  if ("Report_Date" %in% names(earnings)) {
+    earnings$ReportDate <- as.Date(earnings$Report_Date)
+  } else if ("Report Date" %in% names(earnings)) {
+    earnings$ReportDate <- as.Date(earnings$`Report Date`)
+  }
+  if (!"Surprise" %in% names(earnings)) {
+    if (all(c("EPS_Actual","EPS_Forecast") %in% names(earnings))) {
+      earnings$Surprise <- earnings$EPS_Actual - earnings$EPS_Forecast
+    }
+  }
+  head(earnings, 5)
+} else {
+  message("Earnings file not found; skipping earnings sections.")
+}
+```
+
+```{r earnings-regression, eval=!is.null(earnings)}
+# Simulate a join by nearest date (carry forward last surprise)
+stock_dates <- data.frame(Date = seq(min(data$Date, na.rm = TRUE),
+                                     max(data$Date, na.rm = TRUE), by = "day"))
+stock_prices <- stock_dates %>% left_join(data %>% select(Date, Price), by = "Date")
+
+joined <- stock_prices %>%
+  left_join(earnings %>% select(ReportDate, Surprise), by = c("Date" = "ReportDate")) %>%
+  arrange(Date)
+
+joined$Surprise <- zoo::na.locf(joined$Surprise, na.rm = FALSE)
+joined$Surprise[is.na(joined$Surprise)] <- 0
+
+joined <- joined %>%
+  mutate(Price_7d_avg = zoo::rollapply(Price, width = 7, FUN = mean, fill = NA, align = "right"))
+
+fit <- lm(Price_7d_avg ~ Surprise, data = joined, na.action = na.exclude)
+summary(fit)
+
+ggplot(joined, aes(x = Surprise, y = Price_7d_avg)) +
+  geom_point(alpha = 0.4) +
+  geom_smooth(method = "lm", se = TRUE) +
+  labs(title = "Effect of Earnings Surprise on NVIDIA Stock Price",
+       x = "Earnings Surprise (EPS Actual - Forecast)",
+       y = "7-Day Average Stock Price") +
+  theme_minimal()
+```
+
+```{r mc-earnings, cache=TRUE, eval=!is.null(earnings)}
+# Adjust drift based on average earnings surprise
+avg_surprise <- mean(earnings$Surprise, na.rm = TRUE)
+adjustment <- ifelse(avg_surprise > 0, 0.05, -0.05)
+mu_adj <- params$mu_base + adjustment
+
+n_sim <- as.integer(params$mc_n_paths_full)   # use cautiously
+n_days <- 21 * params$forecast_months
+dt <- 1/252
+
+returns <- matrix(rnorm(n_sim * n_days,
+                        mean = (mu_adj - 0.5 * params$sigma^2) * dt,
+                        sd = params$sigma * sqrt(dt)),
+                  nrow = n_days, ncol = n_sim)
+sim_prices <- apply(returns, 2, function(x) params$start_price_mc * exp(cumsum(x)))
+final_prices <- sim_prices[n_days, ]
+
+summary_stats <- data.frame(
+  Mean = mean(final_prices),
+  Median = median(final_prices),
+  SD = sd(final_prices),
+  P5 = quantile(final_prices, 0.05),
+  P95 = quantile(final_prices, 0.95)
+)
+summary_stats
+
+# Monthly evolution bands
+monthly_indices <- seq(21, n_days, by = 21)
+monthly_prices <- sim_prices[monthly_indices, , drop = FALSE]
+monthly_summary <- data.frame(
+  Month = paste0("Month ", seq_along(monthly_indices)),
+  Mean = apply(monthly_prices, 1, mean),
+  Median = apply(monthly_prices, 1, median),
+  SD = apply(monthly_prices, 1, sd),
+  P5 = apply(monthly_prices, 1, function(x) quantile(x, 0.05)),
+  P95 = apply(monthly_prices, 1, function(x) quantile(x, 0.95))
+)
+
+monthly_summary
+ggplot(monthly_summary, aes(x = Month, y = Mean, group = 1)) +
+  geom_line(linewidth = 1.1) +
+  geom_ribbon(aes(ymin = P5, ymax = P95), alpha = 0.25) +
+  geom_point(size = 2) +
+  labs(title = "Monthly Monte Carlo Forecast (Earnings-Adjusted Drift)",
+       x = "Month", y = "Simulated Price (USD)") +
+  theme_minimal()
+```
+
+# Reproducibility & Session Info
+This section prints the R session information (R version, loaded packages, system details) for full reproducibility of the analysis.
+```{r session-info}
+sessionInfo()
+```

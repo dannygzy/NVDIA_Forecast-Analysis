@@ -1,0 +1,261 @@
+# Research Log: NVDA 1,000,000-Path Monte Carlo Study
+
+**Investigator:** G Dhanesh Sabaratnam (with Claude as research engineer, acting in the role of a PhD research scientist)
+**Valuation date:** Friday 13 November 2026 (close $162.85) · **Log opened:** 15 November 2026
+**Purpose:** a chronological, unedited-in-spirit record of every step, decision, trial, error and fix. The companion document [`NVDA_MonteCarlo_Research_Report.md`](NVDA_MonteCarlo_Research_Report.md) presents the results; this log explains how they were reached, including the dead ends.
+
+Conventions: **[DECISION]** a modelling choice, with its rationale · **[ERROR]** something that failed · **[FIX]** what was changed · **[FINDING]** an empirical result · **[REVISION]** a change to the model after evidence.
+
+---
+
+## E0 · Scope and success criteria (set before any modelling)
+
+1. Simulate **1,000,000 paths** of NVDA price, 252 trading days ahead, in both **Python and R**.
+2. Use **current** data (prices, earnings, market state) and model **black-swan events** explicitly.
+3. "Integrity" means: (a) every parameter estimated from data or written down as a documented prior; (b) independent re-implementation agrees; (c) the forecast distribution is **scored out-of-sample**, not just plotted; (d) Monte Carlo error is quantified; (e) results are reproducible from a fixed seed.
+4. Cross-check the final output with **fable** forecasting models and with an independent review by the **Claude Fable** model.
+
+## E1 · Environment and data audit
+
+| Item | Finding | Action |
+|---|---|---|
+| Python | 3.13.5 with numpy 2.3, scipy 1.16, pandas 2.3. `arch`, `yfinance`, `statsmodels` missing | Installed via pip |
+| R | 4.5.0 installed but **not on PATH** (`Rscript: command not found`) | Called by full path `C:/Program Files/R/R-4.5.0/bin/Rscript.exe`; VS Code tasks do the same |
+| R packages | `fable`, `fabletools`, `tsibble`, `feasts`, `rugarch` missing | Installed from CRAN |
+| GitHub CLI | `gh` not installed; GitHub Desktop present | Git repo initialised locally; publishing step in E13 |
+| Price data | `NVIDIA_Stock_Price_VolumeNumeric.csv` (Investing.com) **ends 15 Jul 2025**, 16 months stale | Refreshed adjusted daily prices 2015-01-02 → 2026-11-13 from Yahoo Finance (`python/fetch_data.py`). Also SPY, VIX, SMH |
+| Earnings data | `NVIDIA_Earnings_2020_2025_Updated.csv` referenced by the Rmd is **not in the folder** | Rebuilt the full earnings calendar (2014-08 → 2026-11, 47 reported quarters with EPS estimate/actual/surprise) from Yahoo |
+
+**[FINDING] Audit of the 2025 code (`NVDIA_Project.R`).** These three issues change conclusions, so they are recorded here:
+
+1. **Lines 247–251:** the earnings-surprise regression was run on *synthetic* prices, `stock_prices$Price <- 150 + cumsum(rnorm(...))`, not on NVDA data. The reported "strong positive relationship (p < 2e-16, R² ≈ 3.9%)" therefore cannot be evidence about NVIDIA. The level-on-level design (price on carried-forward surprise) is also a spurious regression between non-stationary series. It is replaced here by an event study (E5).
+2. **Lines 285–297:** the "1,000,000-path" block uses `n_days <- 365` with `dt <- 1/252`, which simulates **1.45 years**, not one year.
+3. **Start price $152.07** was a Prophet forecast, not an observed price. μ = 40% and σ = 60% were set by hand, and the earnings adjustment of ±5% drift was ad hoc. The 10M × 126 matrix plus `apply()` needs about 10 GB of RAM, which is why that block was impractical.
+
+The ANOVA and level regressions in the Rmd also treat autocorrelated, non-stationary daily prices as independent observations, so their p-values are not valid. They are out of scope here; noted for completeness.
+
+## E2 · Market state on the valuation date (research)
+
+* NVDA fell **32%** from its all-time high of $239.24 (6 Oct 2026) to $162.85, in six straight down weeks. Volume on 12 Nov 2026 was 748M shares, about 5× normal.
+* Drivers ([CNBC](https://www.cnbc.com/2026/11/13/nvidia-stock-jensen-affair-ai.html), [Bloomberg](https://www.bloomberg.com/news/articles/2026-11-09/nvidia-shares-dip-on-robinhood-as-huang-affair-spurs-board-probe), [Motley Fool](https://www.fool.com/investing/2026/11/10/why-nvidia-stock-just-fell-again/), [Trefis](https://www.trefis.com/stock/nvda/articles/623357/what-sent-nvidia-stock-lower/2026-11-06)):
+  * a post-election **AI data-centre capex scare**: −9.3% on 5 Nov while the S&P 500 fell 4.4%;
+  * a board probe into the CEO, followed by **Jensen Huang's resignation (12 Nov)**, with unverified reports linking the matter to chip diversion to China;
+  * that link creates an ongoing **regulatory / export-control tail risk**.
+* **Fundamentals:** quarterly revenue $96.2B and diluted EPS $2.46 (FQ2-27). Trailing P/E 20.6, forward P/E 10.3 (a decade-plus low). 53 analysts, mean target $278.
+* **Next report: 17 Nov 2026 after the close**, the first under an interim CEO. Consensus EPS is $2.47. Implied-move estimates conflict: 4.5% to 11.3% across [Benzinga](https://www.benzinga.com/opinion/26/11/63240720/options-traders-expect-nvidia-biggest-earnings-move-since-2024), [Equibles](https://equibles.com/research/nvidia-nvda-earnings-implied-move-options-price-about-6-to-7-for-the-report-itself), [EarningsWatcher](https://earnings-watcher.com/wiki/nvda-earnings-november-2026) and [Investing.com](https://in.investing.com/news/stock-market-news/nvidia-stock-may-move-67-on-nov-17-earnings-report-93CH-5694426).
+
+**[DECISION]** The implied move is set to **9.6%** (Benzinga, Thursday-close straddle; the median of the more recent sources). One normal day of diffusion is stripped out (√(0.096² − h₀)), leaving a **pure earnings jump of 8.6%**. The 4.5% Tradestie figure is excluded as an outlier.
+
+## E3 · Model design
+
+**[DECISION] Five models, from naïve to flagship**, so that every added component can be shown to earn its place:
+
+| ID | Model | Purpose |
+|---|---|---|
+| M0 | Legacy GBM, μ = 40%, σ = 60% | Reproduce the 2025 report |
+| M1 | GBM with calibrated drift and 1-year realised vol | Simplest defensible baseline |
+| M2 | Merton jump-diffusion (threshold-detected jumps, \|z\| > 4 on MAD-standardised returns) | Fat tails via jumps |
+| M3 | 2-state Markov regime switching (Hamilton filter) + earnings jumps | Calm/stress volatility regimes |
+| **M4** | **GJR-GARCH(1,1)-t + scheduled earnings jumps + 3 black-swan processes + Bayesian drift** | **Flagship** |
+
+Key design choices for M4:
+
+* **Volatility clustering and leverage:** GJR-GARCH with Student-t innovations, fitted on 10 years of returns. **Earnings-reaction days are replaced by the median return before fitting**, because earnings are modelled as separate jumps and would otherwise be counted twice.
+* **Drift:** the 10-year sample mean (55.5% ± 15.6% per year) is far too noisy and hindsight-selected to project forward. It is shrunk towards a CAPM prior: r_f 4% + β 2.12 × ERP 5% = 14.6%. The posterior uncertainty is propagated by drawing one drift per path.
+* **Earnings:** jumps on the actual report dates (reaction lands the next trading day), with fat-tailed t(4) shocks. For t(4), scale = E|J|. The next report uses the implied move; later reports use the mean absolute reaction of the last 12 quarters (5.5%).
+* **Black swans:** three compound-Poisson processes, documented **priors** because a 10-year sample cannot estimate events that happen once a decade. Each event also triggers a volatility after-shock that decays with a half-life:
+
+| Process | λ / year | Log-jump size | Vol after-shock | Rationale |
+|---|---|---|---|---|
+| Systemic market crash | 0.12 | N(−0.30, 0.10) | ×2.5, half-life 30d | 2008, 2018Q4, 2020, 2022-type events (about one per 8 years), scaled by NVDA β ≈ 2 |
+| Geopolitical / supply (Taiwan, TSMC, total China ban) | 0.04 | N(−0.45, 0.15) | ×3.0, half-life 60d | Low probability, existential for supply |
+| Governance / regulatory (CEO probe, export-control penalties) | **0.60 for the first 63 days**, then 0.15 | N(−0.10, 0.07) | ×1.5, half-life 15d | Elevated **now** because of the open probe and resignation |
+
+* **Compensation:** every jump is mean-compensated (log E[e^J] is subtracted). Under semi-strong EMH the current price already discounts known risks, so jumps reshape the distribution (fatter left tail, lower median) without changing the expected return. An uncompensated variant is reported as ablation A3.
+* **Engineering:** paths are streamed in 50,000-path chunks with independent PCG64 streams (`SeedSequence.spawn`), so 1M paths × 252 days needs about 50 MB instead of about 2 GB. Path-dependent statistics (running minimum, maximum drawdown, event counts) are accumulated on the fly.
+
+## E4 · [ERROR] statsmodels regime model
+
+`MarkovRegression(100*r.values, …)` returned `params` as an unnamed ndarray, so `res.params["const[0]"]` raised `IndexError`.
+**[FIX]** Pass a `pd.Series` and map parameters by `mod.param_names` (`python/nvda_mc/calibrate.py`, `fit_regimes`).
+
+## E5 · Calibration results (valuation date 13 Nov 2026)
+
+* **GJR-GARCH-t:** α = 0.040, γ = 0.078 (leverage effect present), β = 0.887, ν = 6.35, persistence 0.966 (volatility half-life about 20 days). Long-run vol is 46%. **Current conditional vol is 68%**, elevated by the selloff.
+* **CAPM β vs SPY** (3 years of weekly data) = **2.12**.
+* **Regime model:** calm σ = 2.1%/day vs stress σ = 4.3%/day. The filtered probability of being in the stress regime today is **92.6%**. Expected durations are 63 days (calm) and 27 days (stress).
+* **Merton:** 33 jumps in 10 years (λ = 3.4/yr), mean −1.8%, sd 12.1%; diffusive σ = 44%.
+* **[FINDING] Earnings event study** (replaces the invalid 2025 regression): next-day log reaction on EPS surprise %, n = 47 quarters. Slope = **+0.27 pp per 1 pp of surprise (p = 0.006), R² = 0.16**. The 2025 hypothesis that surprises move the price survives, on correct data and a correct design. The relationship is weak, though: in each of the last 6 quarters NVDA beat by 3–6%, yet four of those reactions were negative. Beats are priced in.
+
+## E6 · Smoke test (100k paths)
+
+Ran end-to-end in about 20 seconds.
+**[FINDING] Integrity check passed:** all calibrated models (M1–M4) have the same 12-month mean, S₀·e^μ ≈ $212 at that stage. This confirms that the jump compensation and Itô corrections are right: the models differ in shape, not in expected value.
+
+## E7 · [ERROR] → [FINDING] Unit test "failure" that was not a bug
+
+`test_chunking_invariance_of_distribution` (two-sample KS test, chunked vs unchunked GBM) failed with **p = 0.0008**.
+
+* **Hypothesis:** a seeding or chunk-boundary bug.
+* **Investigation:** 40 seeds × 2 chunk sizes, each KS-tested against the exact lognormal law. The p-values were uniform (KS-of-p-values p = 0.86 and p = 0.43) and the standardised mean errors were N(0, 1)-like (mean −0.05, sd 0.86–0.94).
+* **Conclusion:** a chance event of about 1 in 1,000, **not a bug**.
+
+**[FIX]** The test now checks the distribution of p-values across 10 seeds against theory. That is the statistically correct design; a single KS draw is flaky by construction. **All 8 unit tests pass**: closed-form GBM moments, Merton and earnings mean preservation, flagship mean preservation plus excess kurtosis, seed reproducibility, chunk invariance, trading calendar and earnings-day indexing, and the CRPS identity.
+
+## E8 · Walk-forward backtest v1, and the drift revision
+
+Setup: 96 origins (every 21 trading days, Jun 2018 → May 2026). All parameters are re-estimated at each origin using only data available then. 20k paths per origin, horizons of 21 and 126 days. Scoring uses PIT, 50%/90% coverage, CRPS on log price, and Diebold-Mariano tests with Newey-West errors (overlapping windows).
+
+**v1 (drift prior SD = 0.10), flagship at 126 days:** 90% coverage **78%**, mean PIT 0.62, median bias −12.6%.
+
+**[FINDING]** The misses split as **5.2% below the 5% quantile** (the downside is well calibrated) and **16.7% above the 95% quantile**. The model was systematically too bearish over 2018–2026: the drift was over-shrunk for an extraordinary bull market.
+
+**Trials, flagship at 126 days:**
+
+| Variant | Drift prior SD | 90% coverage | CRPS | Mean PIT | Median bias |
+|---|---|---|---|---|---|
+| v1 | 0.10 | 78.1% | 0.2407 | 0.618 | −12.6% |
+| trial | 0.20 | 80.2% | **0.2296** | 0.556 | −4.4% |
+| trial | ∞ (no shrinkage) | 85.4% | 0.2322 | 0.472 | +6.8% |
+| legacy M0 (μ 40%, σ 60%) | n/a | 93.8% | 0.2294 | 0.584 | −11.0% |
+
+* **[FINDING]** Diebold-Mariano test, SD 0.20 vs SD 0.10: CRPS difference −0.011, **p = 0.31, not significant**. The empirical-Bayes marginal likelihood keeps rising with prior SD (it would pick no shrinkage), which is exactly the hindsight-bias trap. NVDA is studied *because* it went up.
+* **Caveat on M0:** M0's strong score is **not a fair out-of-sample comparison**. Its μ = 40% and σ = 60% were chosen in 2025 by looking at the 2020–2025 data the backtest scores it on.
+
+**[REVISION] v2:** a **Bayesian model average over prior SD ∈ {0.10, 0.20}** with equal weights, since the data cannot separate them. Posterior drift is 33.3% ± 12.5% per year (a mixture of N(26.5%, 8.4%) and N(40.0%, 12.3%)), drawn per path. I chose this rather than picking the backtest winner, which would have tuned the model to a single realised path. v1 outputs are archived in `outputs/python/v1_priorsd010/`.
+
+**v2 backtest (final):**
+
+| Model | 21d cov90 | 21d CRPS | 126d cov90 | 126d CRPS | 126d mean PIT |
+|---|---|---|---|---|---|
+| M0 legacy | 92.7% | 0.0837 | 93.8% | 0.2294 | 0.584 |
+| M1 calibrated GBM | 86.5% | 0.0835 | 81.3% | 0.2419 | 0.589 |
+| **M4 flagship** | **90.6%** | **0.0819** | 78.1% | 0.2339 | 0.587 |
+
+* **M4 beats M1** with significance at 126 days (DM p = 0.004) and narrowly misses at 21 days (p = 0.054).
+* **M4 vs M0:** not significantly different at either horizon (p = 0.12 and p = 0.30).
+* At 21 days M4 has the best CRPS and near-nominal coverage (90.6%), so the short-horizon conditional-volatility machinery works.
+* At 126 days, **upside under-coverage remains** and is reported as a limitation. **[CORRECTED in E13]** This was wrong for v2: its misses were 8 below and 13 above, i.e. two-sided under-dispersion. The upside-only pattern held for v1 only. Caught by the Fable referee and verified by recount. With overlapping windows the effective sample is about 16 independent 6-month periods, so 78% vs 90% is about 1.6 standard errors.
+
+## E9 · Full 1,000,000-path runs (Python)
+
+| Model | Runtime (1M × 252 days) |
+|---|---|
+| M0 | 4 s |
+| M1 | 4 s |
+| M2 | 11 s |
+| M3 | 9 s |
+| M4 | 31 s |
+
+* Ablations use 250k paths each.
+* Batch-means Monte Carlo standard errors: **MCSE of the 6-month median is $0.10**, and of the 12-month mean $0.15. Simulation noise is negligible next to model uncertainty.
+* Convergence plot: `fig05_convergence.png`.
+
+## E10 · [ERROR] figure defects
+
+`fig04` drew per-dollar densities on a log axis, which visually distorted the shapes, and showed no price tick labels.
+**[FIX]** Densities are now computed on log price with explicit $ ticks.
+
+## E11 · [ERROR] shell redirect into a non-existent folder
+
+`Rscript … > outputs/r/run_r_engine_log.txt` failed because `outputs/r/` did not exist yet; R creates it only once it runs.
+**[FIX]** The folder is created before launching. The R scripts also call `dir.create()` themselves.
+
+## E12 · Cross-checks
+
+**fable (R, tidyverts).** ARIMA picked ARIMA(2,1,0) with drift; ETS(A,Ad,N); RW with drift; and an equal-weight combination. All fitted on 10 years of daily log prices.
+
+* **6-month medians:** ETS $161 < **MC flagship $182** < fable combination $188 < ARIMA/RW $203. The MC sits inside the fable range, near the combination; ARIMA/RW use the unshrunk 55% historical drift.
+* **Lower tail:** the MC lower tail is much fatter (6-month 5% quantile **$84** vs $106–117 for fable). That is expected: fable assumes constant, unconditional vol (~47%) and no jumps, while the MC conditions on today's 68% vol, the earnings event in 3 days and the black-swan hazards.
+* **Walk-forward CRPS** at 6 months (month-end origins, 96 folds): ARIMA 0.230, RW-drift 0.229, combination 0.235, ETS 0.263. The **MC flagship is 0.234**, comparable to the best fable models.
+* **Coverage:** fable's 90% intervals also cover only **80–82%**. **[FINDING]** The upside under-coverage is a property of the 2018–2026 sample (an unprecedented re-rating), common to every model class, not a defect specific to the MC.
+
+**Python ↔ R.** See E13 and `outputs/r/python_vs_r.csv`.
+
+**Python ↔ R (v2).** rugarch reproduced the `arch` GJR-GARCH estimates to 3–4 decimal places (α 0.0405, γ 0.0780, β 0.8867, ν 6.35). CAPM β was identical at 2.12. Across 1M paths, every flagship quantile at every horizon agreed within **0.08%**, and the legacy GBM within 0.5%.
+
+## E13 · Independent review by the Claude Fable model
+
+The full code base and all outputs were given to a separate **Claude Fable 5.2** agent acting as a read-only referee. "Fable 2.0", as requested, is not a released model name, so Fable 5.2 was used; the R `fable` package cross-check in E12 covers the other reading of the request.
+
+**Verified correct by the referee** (code reading plus independent numerical checks):
+
+* mean preservation (flagship 12-month mean 228.85 ± 0.15 vs theoretical 228.93);
+* all jump compensators;
+* t-scaling, the GARCH recursion and earnings-day alignment (mean |r| on reaction days 6.8% vs 1.7% on report days);
+* RNG streams, drawdown and the batch-means MCSE;
+* no material look-ahead in the backtest;
+* all headline numbers reproduce.
+
+**Findings, and what was done:**
+
+| # | Referee finding | Verdict | Action (v3) |
+|---|---|---|---|
+| A1 | `vol_multiplier` was applied to **variance**, so "×2.5" meant vol ×1.58. Shared by both engines, so the Python↔R check could not catch it | **Accepted, a specification bug** | Variance overlay is now vm² − 1 in both engines; new regression test `test_black_swan_vol_multiplier_scales_volatility_not_variance` |
+| A2 | My E8 claim that the misses are "on the upside" is **wrong for v2**: 13 outcomes above the 95% quantile and 8 below the 5% quantile, so under-dispersion is two-sided (cov50 only 41%). The v1 split (5/16) did not carry over | **Accepted, a reporting error** | Corrected in the report; the backtest now outputs both tails and a block-bootstrap CI on coverage |
+| B1 | The drift drives the headline, so P(up) is conditional on it | Accepted | The report now leads with a drift-scenario table (0% / CAPM / mixture / 30% / no shrinkage) |
+| B2 | The prior-SD switch was informed by the same backtest (data snooping) | Accepted | Stated explicitly. The v2/v3 backtest numbers for M4 are not purely out-of-sample. Panel validation (e.g. SMH constituents) listed as future work |
+| B3 | "BMA" is a fixed 50/50 mixture, not marginal-likelihood weighted | Accepted | Renamed "equal-weight prior mixture" |
+| B4 | Do not add an upside "re-rating" jump (hindsight fitting). Widen symmetrically, e.g. with GARCH parameter uncertainty | Accepted | **Per-path draws of (ω, α, γ, β, ν) from the MLE covariance**, with invalid draws rejected; ablation A8 |
+| B5 | Tail double counting: GARCH-t already reproduces the −20% days (2020-03-16, 2025-01-27), and no ≤ −25% day exists in 11.8 years | Accepted | Systemic crash jump changed from N(−30%, 10%) to **N(−20%, 8%)**; the (now stronger) after-shock carries the multi-day crash |
+| B6 | Compensation adds about +6.9%/yr of drift on no-event paths | Accepted | Stated as an explicit assumption; A3 gives the uncompensated alternative |
+| B7 | "35% black swan" is mostly the governance process | Accepted | P(event) now reported by type |
+| B8 | Live-only features (implied-move earnings scale, 0.60 governance hazard, today's 68% vol) are not backtested | Accepted | Stated in the limitations |
+| B9 | Bartlett-HAC DM at T = 96 over-rejects | Accepted | Harvey–Leybourne–Newbold correction; **common random numbers** across models in the backtest |
+| C | Implied-move strip mixed E\|X\|² with a variance; M3 started from the filtered rather than the predicted state; R misaligned non-trading-day reports; `min_train_days` unused; drawdown definition unlabelled | Accepted | Numerical solve for the jump scale; one-step propagation p₀·P; R alignment fixed; `min_train_days` enforced; drawdown labelled "from S₀ onward" |
+| C | The fable RW/ARIMA cross-check carries the unshrunk 10-year drift, so it is not independent evidence on drift | Accepted | Noted in the report |
+| C | The t-distribution Itô term −½h is the Gaussian correction (E[e^{σt}] is formally infinite) | Noted | Harmless empirically: means are preserved to within MCSE (unit tests) |
+
+## E14 · [ERROR] shell heredoc quoting
+
+Applying the v3 patch through a long inline heredoc failed: `unexpected EOF while looking for matching '`.
+**[FIX]** Patches are written as standalone Python scripts and every replacement is asserted, so a silent no-op is impossible.
+
+## E15 · [ERROR] rugarch `vcov()` has no dimnames
+
+v3's R engine failed with `vcov(fit)[pn, pn]: no 'dimnames' attribute`.
+**[FIX]** Assign `names(coef(fit))` as dimnames before subsetting.
+
+## E16 · v3 results (final)
+
+**Verification.** 10/10 unit tests pass, including the two new v3 regression tests.
+
+**Calibration changes.** The earnings jump scale for 18 Nov is now solved numerically: **9.0%** (v2: 8.6%). The model's median absolute reaction-day move is 7.4%.
+
+**Flagship (1M paths):**
+
+| Horizon | Median | 90% interval | P(up) |
+|---|---|---|---|
+| 6 months | **$181.8** | $80.2–$340.0 | 60.7% |
+| 12 months | **$201.6** | $64.7–$481.9 | 64.4% |
+
+**Changes vs v2:**
+
+* **Medians are essentially unchanged.** The centre is driven by the drift, which v3 does not change.
+* **Lower tails are fatter despite the smaller systemic jump.** The 6-month 5% quantile moved from 83.7 to 80.2 and the 12-month one from 70.7 to 64.7: the corrected (stronger) volatility after-shocks outweigh the smaller jump.
+* **P(touch < $120)** is 46.0% (v2: 45.0%).
+* **Black-swan probability by type:** governance 23.1%, systemic 11.4%, geopolitical 3.9%; any of them 34.6%.
+
+**Python ↔ R (v3).** Maximum relative difference on flagship quantiles is 0.21%; legacy GBM is within 0.4%.
+
+**Backtest (v3, with common random numbers):**
+
+| Flagship | 90% coverage | Block-bootstrap 90% CI | Below 5% / above 95% | CRPS |
+|---|---|---|---|---|
+| 21 days | 90.6% | [85.4, 94.8] | 3.1% / 6.3% | 0.0821 (best of all models) |
+| 126 days | 79.2% | [69.8, 89.6] | 6.3% / 14.6% | 0.2337 |
+
+* **DM with HLN correction, M4 vs M1 at 126 days: p = 0.007.** The result is unchanged in substance.
+* **GARCH parameter uncertainty is a small effect** (ablation A8: the 6-month 5% quantile moves from 81.1 to 80.2). The 6-month under-dispersion therefore cannot be blamed on estimation noise. It reflects volatility regimes beyond a 10-year GARCH sample.
+* Further widening was **deliberately not tuned** on this single-stock backtest; doing so would repeat the data-snooping problem in B2. Panel validation is recorded as future work.
+
+**Drift scenarios.** The 12-month P(up) is 41% at 0% drift, 52% under CAPM, 64% under the flagship mixture and 77% with no shrinkage. The report now leads with this table.
+
+**Reports.** Rewritten for v3 and rendered to self-contained HTML (`reports/render_html.sh`).
+
+## E17 · What I would do next
+
+1. **Panel validation** of the drift prior and the dispersion: the same pipeline on the 30 largest SMH constituents. This avoids tuning on one realised winner.
+2. **Component-GARCH or stochastic volatility** to address the 6-month under-dispersion, judged on the panel.
+3. **A post-earnings update on 18 Nov 2026:** set `valuation_date`, drop the first report date, refresh the implied move, and re-run the VS Code task "Run full pipeline".
+4. **Joint simulation with SPY and SMH**, for portfolio-level risk.

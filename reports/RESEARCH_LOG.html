@@ -1,0 +1,871 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc 3.10" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>Research Log: NVDA 1,000,000-Path Monte Carlo Study</title>
+  <style>
+
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+
+ul.task-list[class]{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+font-size: inherit;
+width: 0.8em;
+margin: 0 0.8em 0.2em -1.6em;
+vertical-align: middle;
+}
+</style>
+  <style type="text/css">:root{--fg:#1d1d1f;--bg:#fff;--mut:#666;--acc:#c44e52;--line:#e3e3e3;--tbl:#f7f7f8}
+@media (prefers-color-scheme:dark){:root{--fg:#e8e8ea;--bg:#16171a;--mut:#a0a0a8;--line:#33343a;--tbl:#1f2025}img{background:#fff;border-radius:6px}}
+body{font:16px/1.6 "Segoe UI",system-ui,sans-serif;color:var(--fg);background:var(--bg);max-width:980px;margin:0 auto;padding:24px 16px 80px}
+h1{font-size:1.75em;line-height:1.25}h2{border-bottom:2px solid var(--acc);padding-bottom:4px;margin-top:2em}h3{margin-top:1.5em}
+table{border-collapse:collapse;width:100%;font-size:.88em;margin:1em 0;display:block;overflow-x:auto}
+th,td{border:1px solid var(--line);padding:5px 8px;text-align:left}th{background:var(--tbl)}
+img{max-width:100%;height:auto}blockquote{border-left:4px solid var(--acc);margin:1em 0;padding:.3em 1em;color:var(--mut)}
+code{background:var(--tbl);padding:1px 4px;border-radius:3px;font-size:.9em}pre code{display:block;padding:10px;overflow-x:auto}
+a{color:#4c72b0}em{color:var(--mut)}
+</style>
+</head>
+<body>
+<header id="title-block-header">
+<h1 class="title">Research Log: NVDA 1,000,000-Path Monte Carlo
+Study</h1>
+</header>
+<nav id="TOC" role="doc-toc">
+<ul>
+<li><a href="#research-log-nvda-1000000-path-monte-carlo-study" id="toc-research-log-nvda-1000000-path-monte-carlo-study">Research Log:
+NVDA 1,000,000-Path Monte Carlo Study</a>
+<ul>
+<li><a href="#e0--scope-and-success-criteria-set-before-any-modelling" id="toc-e0--scope-and-success-criteria-set-before-any-modelling">E0 ·
+Scope and success criteria (set before any modelling)</a></li>
+<li><a href="#e1--environment-and-data-audit" id="toc-e1--environment-and-data-audit">E1 · Environment and data
+audit</a></li>
+<li><a href="#e2--market-state-on-the-valuation-date-research" id="toc-e2--market-state-on-the-valuation-date-research">E2 · Market
+state on the valuation date (research)</a></li>
+<li><a href="#e3--model-design" id="toc-e3--model-design">E3 · Model
+design</a></li>
+<li><a href="#e4--error-statsmodels-regime-model" id="toc-e4--error-statsmodels-regime-model">E4 · [ERROR] statsmodels
+regime model</a></li>
+<li><a href="#e5--calibration-results-valuation-date-13-nov-2026" id="toc-e5--calibration-results-valuation-date-13-nov-2026">E5 ·
+Calibration results (valuation date 13 Nov 2026)</a></li>
+<li><a href="#e6--smoke-test-100k-paths" id="toc-e6--smoke-test-100k-paths">E6 · Smoke test (100k paths)</a></li>
+<li><a href="#e7--error--finding-unit-test-failure-that-was-not-a-bug" id="toc-e7--error--finding-unit-test-failure-that-was-not-a-bug">E7 ·
+[ERROR] → [FINDING] Unit test &quot;failure&quot; that was not a bug</a></li>
+<li><a href="#e8--walk-forward-backtest-v1-and-the-drift-revision" id="toc-e8--walk-forward-backtest-v1-and-the-drift-revision">E8 ·
+Walk-forward backtest v1, and the drift revision</a></li>
+<li><a href="#e9--full-1000000-path-runs-python" id="toc-e9--full-1000000-path-runs-python">E9 · Full 1,000,000-path runs
+(Python)</a></li>
+<li><a href="#e10--error-figure-defects" id="toc-e10--error-figure-defects">E10 · [ERROR] figure defects</a></li>
+<li><a href="#e11--error-shell-redirect-into-a-non-existent-folder" id="toc-e11--error-shell-redirect-into-a-non-existent-folder">E11 ·
+[ERROR] shell redirect into a non-existent folder</a></li>
+<li><a href="#e12--cross-checks" id="toc-e12--cross-checks">E12 ·
+Cross-checks</a></li>
+<li><a href="#e13--independent-review-by-the-claude-fable-model" id="toc-e13--independent-review-by-the-claude-fable-model">E13 ·
+Independent review by the Claude Fable model</a></li>
+<li><a href="#e14--error-shell-heredoc-quoting" id="toc-e14--error-shell-heredoc-quoting">E14 · [ERROR] shell heredoc
+quoting</a></li>
+<li><a href="#e15--error-rugarch-vcov-has-no-dimnames" id="toc-e15--error-rugarch-vcov-has-no-dimnames">E15 · [ERROR] rugarch
+<code>vcov()</code> has no dimnames</a></li>
+<li><a href="#e16--v3-results-final" id="toc-e16--v3-results-final">E16
+· v3 results (final)</a></li>
+<li><a href="#e17--what-i-would-do-next" id="toc-e17--what-i-would-do-next">E17 · What I would do next</a></li>
+</ul></li>
+</ul>
+</nav>
+<h1 id="research-log-nvda-1000000-path-monte-carlo-study">Research Log:
+NVDA 1,000,000-Path Monte Carlo Study</h1>
+<p><strong>Investigator:</strong> G Dhanesh Sabaratnam (with Claude as
+research engineer, acting in the role of a PhD research scientist)
+<strong>Valuation date:</strong> Friday 13 November 2026 (close $162.85)
+· <strong>Log opened:</strong> 15 November 2026
+<strong>Purpose:</strong> a chronological, unedited-in-spirit record of
+every step, decision, trial, error and fix. The companion document <a href="NVDA_MonteCarlo_Research_Report.md"><code>NVDA_MonteCarlo_Research_Report.md</code></a>
+presents the results; this log explains how they were reached, including
+the dead ends.</p>
+<p>Conventions: <strong>[DECISION]</strong> a modelling choice, with its
+rationale · <strong>[ERROR]</strong> something that failed ·
+<strong>[FIX]</strong> what was changed · <strong>[FINDING]</strong> an
+empirical result · <strong>[REVISION]</strong> a change to the model
+after evidence.</p>
+<hr />
+<h2 id="e0--scope-and-success-criteria-set-before-any-modelling">E0 ·
+Scope and success criteria (set before any modelling)</h2>
+<ol type="1">
+<li>Simulate <strong>1,000,000 paths</strong> of NVDA price, 252 trading
+days ahead, in both <strong>Python and R</strong>.</li>
+<li>Use <strong>current</strong> data (prices, earnings, market state)
+and model <strong>black-swan events</strong> explicitly.</li>
+<li>&quot;Integrity&quot; means: (a) every parameter estimated from data or
+written down as a documented prior; (b) independent re-implementation
+agrees; (c) the forecast distribution is <strong>scored
+out-of-sample</strong>, not just plotted; (d) Monte Carlo error is
+quantified; (e) results are reproducible from a fixed seed.</li>
+<li>Cross-check the final output with <strong>fable</strong> forecasting
+models and with an independent review by the <strong>Claude
+Fable</strong> model.</li>
+</ol>
+<h2 id="e1--environment-and-data-audit">E1 · Environment and data
+audit</h2>
+<table>
+<thead>
+<tr>
+<th>Item</th>
+<th>Finding</th>
+<th>Action</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Python</td>
+<td>3.13.5 with numpy 2.3, scipy 1.16, pandas 2.3. <code>arch</code>,
+<code>yfinance</code>, <code>statsmodels</code> missing</td>
+<td>Installed via pip</td>
+</tr>
+<tr>
+<td>R</td>
+<td>4.5.0 installed but <strong>not on PATH</strong>
+(<code>Rscript: command not found</code>)</td>
+<td>Called by full path
+<code>C:/Program Files/R/R-4.5.0/bin/Rscript.exe</code>; VS Code tasks
+do the same</td>
+</tr>
+<tr>
+<td>R packages</td>
+<td><code>fable</code>, <code>fabletools</code>, <code>tsibble</code>,
+<code>feasts</code>, <code>rugarch</code> missing</td>
+<td>Installed from CRAN</td>
+</tr>
+<tr>
+<td>GitHub CLI</td>
+<td><code>gh</code> not installed; GitHub Desktop present</td>
+<td>Git repo initialised locally; publishing step in E13</td>
+</tr>
+<tr>
+<td>Price data</td>
+<td><code>NVIDIA_Stock_Price_VolumeNumeric.csv</code> (Investing.com)
+<strong>ends 15 Jul 2025</strong>, 16 months stale</td>
+<td>Refreshed adjusted daily prices 2015-01-02 → 2026-11-13 from Yahoo
+Finance (<code>python/fetch_data.py</code>). Also SPY, VIX, SMH</td>
+</tr>
+<tr>
+<td>Earnings data</td>
+<td><code>NVIDIA_Earnings_2020_2025_Updated.csv</code> referenced by the
+Rmd is <strong>not in the folder</strong></td>
+<td>Rebuilt the full earnings calendar (2014-08 → 2026-11, 47 reported
+quarters with EPS estimate/actual/surprise) from Yahoo</td>
+</tr>
+</tbody>
+</table>
+<p><strong>[FINDING] Audit of the 2025 code
+(<code>NVDIA_Project.R</code>).</strong> These three issues change
+conclusions, so they are recorded here:</p>
+<ol type="1">
+<li><strong>Lines 247–251:</strong> the earnings-surprise regression was
+run on <em>synthetic</em> prices,
+<code>stock_prices$Price &lt;- 150 + cumsum(rnorm(...))</code>, not on
+NVDA data. The reported &quot;strong positive relationship (p &lt; 2e-16, R²
+≈ 3.9%)&quot; therefore cannot be evidence about NVIDIA. The level-on-level
+design (price on carried-forward surprise) is also a spurious regression
+between non-stationary series. It is replaced here by an event study
+(E5).</li>
+<li><strong>Lines 285–297:</strong> the &quot;1,000,000-path&quot; block uses
+<code>n_days &lt;- 365</code> with <code>dt &lt;- 1/252</code>, which
+simulates <strong>1.45 years</strong>, not one year.</li>
+<li><strong>Start price $152.07</strong> was a Prophet forecast, not an
+observed price. μ = 40% and σ = 60% were set by hand, and the earnings
+adjustment of ±5% drift was ad hoc. The 10M × 126 matrix plus
+<code>apply()</code> needs about 10 GB of RAM, which is why that block
+was impractical.</li>
+</ol>
+<p>The ANOVA and level regressions in the Rmd also treat autocorrelated,
+non-stationary daily prices as independent observations, so their
+p-values are not valid. They are out of scope here; noted for
+completeness.</p>
+<h2 id="e2--market-state-on-the-valuation-date-research">E2 · Market
+state on the valuation date (research)</h2>
+<ul>
+<li>NVDA fell <strong>32%</strong> from its all-time high of $239.24 (6
+Oct 2026) to $162.85, in six straight down weeks. Volume on 12 Nov 2026
+was 748M shares, about 5× normal.</li>
+<li>Drivers (<a href="https://www.cnbc.com/2026/11/13/nvidia-stock-jensen-affair-ai.html">CNBC</a>,
+<a href="https://www.bloomberg.com/news/articles/2026-11-09/nvidia-shares-dip-on-robinhood-as-huang-affair-spurs-board-probe">Bloomberg</a>,
+<a href="https://www.fool.com/investing/2026/11/10/why-nvidia-stock-just-fell-again/">Motley
+Fool</a>, <a href="https://www.trefis.com/stock/nvda/articles/623357/what-sent-nvidia-stock-lower/2026-11-06">Trefis</a>):
+<ul>
+<li>a post-election <strong>AI data-centre capex scare</strong>: −9.3%
+on 5 Nov while the S&amp;P 500 fell 4.4%;</li>
+<li>a board probe into the CEO, followed by <strong>Jensen Huang&#39;s
+resignation (12 Nov)</strong>, with unverified reports linking the
+matter to chip diversion to China;</li>
+<li>that link creates an ongoing <strong>regulatory / export-control
+tail risk</strong>.</li>
+</ul></li>
+<li><strong>Fundamentals:</strong> quarterly revenue $96.2B and diluted
+EPS $2.46 (FQ2-27). Trailing P/E 20.6, forward P/E 10.3 (a decade-plus
+low). 53 analysts, mean target $278.</li>
+<li><strong>Next report: 17 Nov 2026 after the close</strong>, the first
+under an interim CEO. Consensus EPS is $2.47. Implied-move estimates
+conflict: 4.5% to 11.3% across <a href="https://www.benzinga.com/opinion/26/11/63240720/options-traders-expect-nvidia-biggest-earnings-move-since-2024">Benzinga</a>,
+<a href="https://equibles.com/research/nvidia-nvda-earnings-implied-move-options-price-about-6-to-7-for-the-report-itself">Equibles</a>,
+<a href="https://earnings-watcher.com/wiki/nvda-earnings-november-2026">EarningsWatcher</a>
+and <a href="https://in.investing.com/news/stock-market-news/nvidia-stock-may-move-67-on-nov-17-earnings-report-93CH-5694426">Investing.com</a>.</li>
+</ul>
+<p><strong>[DECISION]</strong> The implied move is set to
+<strong>9.6%</strong> (Benzinga, Thursday-close straddle; the median of
+the more recent sources). One normal day of diffusion is stripped out
+(√(0.096² − h₀)), leaving a <strong>pure earnings jump of 8.6%</strong>.
+The 4.5% Tradestie figure is excluded as an outlier.</p>
+<h2 id="e3--model-design">E3 · Model design</h2>
+<p><strong>[DECISION] Five models, from naïve to flagship</strong>, so
+that every added component can be shown to earn its place:</p>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Model</th>
+<th>Purpose</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>M0</td>
+<td>Legacy GBM, μ = 40%, σ = 60%</td>
+<td>Reproduce the 2025 report</td>
+</tr>
+<tr>
+<td>M1</td>
+<td>GBM with calibrated drift and 1-year realised vol</td>
+<td>Simplest defensible baseline</td>
+</tr>
+<tr>
+<td>M2</td>
+<td>Merton jump-diffusion (threshold-detected jumps, |z| &gt; 4 on
+MAD-standardised returns)</td>
+<td>Fat tails via jumps</td>
+</tr>
+<tr>
+<td>M3</td>
+<td>2-state Markov regime switching (Hamilton filter) + earnings
+jumps</td>
+<td>Calm/stress volatility regimes</td>
+</tr>
+<tr>
+<td><strong>M4</strong></td>
+<td><strong>GJR-GARCH(1,1)-t + scheduled earnings jumps + 3 black-swan
+processes + Bayesian drift</strong></td>
+<td><strong>Flagship</strong></td>
+</tr>
+</tbody>
+</table>
+<p>Key design choices for M4:</p>
+<ul>
+<li><strong>Volatility clustering and leverage:</strong> GJR-GARCH with
+Student-t innovations, fitted on 10 years of returns.
+<strong>Earnings-reaction days are replaced by the median return before
+fitting</strong>, because earnings are modelled as separate jumps and
+would otherwise be counted twice.</li>
+<li><strong>Drift:</strong> the 10-year sample mean (55.5% ± 15.6% per
+year) is far too noisy and hindsight-selected to project forward. It is
+shrunk towards a CAPM prior: r_f 4% + β 2.12 × ERP 5% = 14.6%. The
+posterior uncertainty is propagated by drawing one drift per path.</li>
+<li><strong>Earnings:</strong> jumps on the actual report dates
+(reaction lands the next trading day), with fat-tailed t(4) shocks. For
+t(4), scale = E|J|. The next report uses the implied move; later reports
+use the mean absolute reaction of the last 12 quarters (5.5%).</li>
+<li><strong>Black swans:</strong> three compound-Poisson processes,
+documented <strong>priors</strong> because a 10-year sample cannot
+estimate events that happen once a decade. Each event also triggers a
+volatility after-shock that decays with a half-life:</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th>Process</th>
+<th>λ / year</th>
+<th>Log-jump size</th>
+<th>Vol after-shock</th>
+<th>Rationale</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Systemic market crash</td>
+<td>0.12</td>
+<td>N(−0.30, 0.10)</td>
+<td>×2.5, half-life 30d</td>
+<td>2008, 2018Q4, 2020, 2022-type events (about one per 8 years), scaled
+by NVDA β ≈ 2</td>
+</tr>
+<tr>
+<td>Geopolitical / supply (Taiwan, TSMC, total China ban)</td>
+<td>0.04</td>
+<td>N(−0.45, 0.15)</td>
+<td>×3.0, half-life 60d</td>
+<td>Low probability, existential for supply</td>
+</tr>
+<tr>
+<td>Governance / regulatory (CEO probe, export-control penalties)</td>
+<td><strong>0.60 for the first 63 days</strong>, then 0.15</td>
+<td>N(−0.10, 0.07)</td>
+<td>×1.5, half-life 15d</td>
+<td>Elevated <strong>now</strong> because of the open probe and
+resignation</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li><strong>Compensation:</strong> every jump is mean-compensated (log
+E[e^J] is subtracted). Under semi-strong EMH the current price already
+discounts known risks, so jumps reshape the distribution (fatter left
+tail, lower median) without changing the expected return. An
+uncompensated variant is reported as ablation A3.</li>
+<li><strong>Engineering:</strong> paths are streamed in 50,000-path
+chunks with independent PCG64 streams (<code>SeedSequence.spawn</code>),
+so 1M paths × 252 days needs about 50 MB instead of about 2 GB.
+Path-dependent statistics (running minimum, maximum drawdown, event
+counts) are accumulated on the fly.</li>
+</ul>
+<h2 id="e4--error-statsmodels-regime-model">E4 · [ERROR] statsmodels
+regime model</h2>
+<p><code>MarkovRegression(100*r.values, …)</code> returned
+<code>params</code> as an unnamed ndarray, so
+<code>res.params[&quot;const[0]&quot;]</code> raised <code>IndexError</code>.
+<strong>[FIX]</strong> Pass a <code>pd.Series</code> and map parameters
+by <code>mod.param_names</code>
+(<code>python/nvda_mc/calibrate.py</code>,
+<code>fit_regimes</code>).</p>
+<h2 id="e5--calibration-results-valuation-date-13-nov-2026">E5 ·
+Calibration results (valuation date 13 Nov 2026)</h2>
+<ul>
+<li><strong>GJR-GARCH-t:</strong> α = 0.040, γ = 0.078 (leverage effect
+present), β = 0.887, ν = 6.35, persistence 0.966 (volatility half-life
+about 20 days). Long-run vol is 46%. <strong>Current conditional vol is
+68%</strong>, elevated by the selloff.</li>
+<li><strong>CAPM β vs SPY</strong> (3 years of weekly data) =
+<strong>2.12</strong>.</li>
+<li><strong>Regime model:</strong> calm σ = 2.1%/day vs stress σ =
+4.3%/day. The filtered probability of being in the stress regime today
+is <strong>92.6%</strong>. Expected durations are 63 days (calm) and 27
+days (stress).</li>
+<li><strong>Merton:</strong> 33 jumps in 10 years (λ = 3.4/yr), mean
+−1.8%, sd 12.1%; diffusive σ = 44%.</li>
+<li><strong>[FINDING] Earnings event study</strong> (replaces the
+invalid 2025 regression): next-day log reaction on EPS surprise %, n =
+47 quarters. Slope = <strong>+0.27 pp per 1 pp of surprise (p = 0.006),
+R² = 0.16</strong>. The 2025 hypothesis that surprises move the price
+survives, on correct data and a correct design. The relationship is
+weak, though: in each of the last 6 quarters NVDA beat by 3–6%, yet four
+of those reactions were negative. Beats are priced in.</li>
+</ul>
+<h2 id="e6--smoke-test-100k-paths">E6 · Smoke test (100k paths)</h2>
+<p>Ran end-to-end in about 20 seconds. <strong>[FINDING] Integrity check
+passed:</strong> all calibrated models (M1–M4) have the same 12-month
+mean, S₀·e^μ ≈ $212 at that stage. This confirms that the jump
+compensation and Itô corrections are right: the models differ in shape,
+not in expected value.</p>
+<h2 id="e7--error--finding-unit-test-failure-that-was-not-a-bug">E7 ·
+[ERROR] → [FINDING] Unit test &quot;failure&quot; that was not a bug</h2>
+<p><code>test_chunking_invariance_of_distribution</code> (two-sample KS
+test, chunked vs unchunked GBM) failed with <strong>p =
+0.0008</strong>.</p>
+<ul>
+<li><strong>Hypothesis:</strong> a seeding or chunk-boundary bug.</li>
+<li><strong>Investigation:</strong> 40 seeds × 2 chunk sizes, each
+KS-tested against the exact lognormal law. The p-values were uniform
+(KS-of-p-values p = 0.86 and p = 0.43) and the standardised mean errors
+were N(0, 1)-like (mean −0.05, sd 0.86–0.94).</li>
+<li><strong>Conclusion:</strong> a chance event of about 1 in 1,000,
+<strong>not a bug</strong>.</li>
+</ul>
+<p><strong>[FIX]</strong> The test now checks the distribution of
+p-values across 10 seeds against theory. That is the statistically
+correct design; a single KS draw is flaky by construction. <strong>All 8
+unit tests pass</strong>: closed-form GBM moments, Merton and earnings
+mean preservation, flagship mean preservation plus excess kurtosis, seed
+reproducibility, chunk invariance, trading calendar and earnings-day
+indexing, and the CRPS identity.</p>
+<h2 id="e8--walk-forward-backtest-v1-and-the-drift-revision">E8 ·
+Walk-forward backtest v1, and the drift revision</h2>
+<p>Setup: 96 origins (every 21 trading days, Jun 2018 → May 2026). All
+parameters are re-estimated at each origin using only data available
+then. 20k paths per origin, horizons of 21 and 126 days. Scoring uses
+PIT, 50%/90% coverage, CRPS on log price, and Diebold-Mariano tests with
+Newey-West errors (overlapping windows).</p>
+<p><strong>v1 (drift prior SD = 0.10), flagship at 126 days:</strong>
+90% coverage <strong>78%</strong>, mean PIT 0.62, median bias
+−12.6%.</p>
+<p><strong>[FINDING]</strong> The misses split as <strong>5.2% below the
+5% quantile</strong> (the downside is well calibrated) and <strong>16.7%
+above the 95% quantile</strong>. The model was systematically too
+bearish over 2018–2026: the drift was over-shrunk for an extraordinary
+bull market.</p>
+<p><strong>Trials, flagship at 126 days:</strong></p>
+<table>
+<thead>
+<tr>
+<th>Variant</th>
+<th>Drift prior SD</th>
+<th>90% coverage</th>
+<th>CRPS</th>
+<th>Mean PIT</th>
+<th>Median bias</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>v1</td>
+<td>0.10</td>
+<td>78.1%</td>
+<td>0.2407</td>
+<td>0.618</td>
+<td>−12.6%</td>
+</tr>
+<tr>
+<td>trial</td>
+<td>0.20</td>
+<td>80.2%</td>
+<td><strong>0.2296</strong></td>
+<td>0.556</td>
+<td>−4.4%</td>
+</tr>
+<tr>
+<td>trial</td>
+<td>∞ (no shrinkage)</td>
+<td>85.4%</td>
+<td>0.2322</td>
+<td>0.472</td>
+<td>+6.8%</td>
+</tr>
+<tr>
+<td>legacy M0 (μ 40%, σ 60%)</td>
+<td>n/a</td>
+<td>93.8%</td>
+<td>0.2294</td>
+<td>0.584</td>
+<td>−11.0%</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li><strong>[FINDING]</strong> Diebold-Mariano test, SD 0.20 vs SD 0.10:
+CRPS difference −0.011, <strong>p = 0.31, not significant</strong>. The
+empirical-Bayes marginal likelihood keeps rising with prior SD (it would
+pick no shrinkage), which is exactly the hindsight-bias trap. NVDA is
+studied <em>because</em> it went up.</li>
+<li><strong>Caveat on M0:</strong> M0&#39;s strong score is <strong>not a
+fair out-of-sample comparison</strong>. Its μ = 40% and σ = 60% were
+chosen in 2025 by looking at the 2020–2025 data the backtest scores it
+on.</li>
+</ul>
+<p><strong>[REVISION] v2:</strong> a <strong>Bayesian model average over
+prior SD ∈ {0.10, 0.20}</strong> with equal weights, since the data
+cannot separate them. Posterior drift is 33.3% ± 12.5% per year (a
+mixture of N(26.5%, 8.4%) and N(40.0%, 12.3%)), drawn per path. I chose
+this rather than picking the backtest winner, which would have tuned the
+model to a single realised path. v1 outputs are archived in
+<code>outputs/python/v1_priorsd010/</code>.</p>
+<p><strong>v2 backtest (final):</strong></p>
+<table>
+<thead>
+<tr>
+<th>Model</th>
+<th>21d cov90</th>
+<th>21d CRPS</th>
+<th>126d cov90</th>
+<th>126d CRPS</th>
+<th>126d mean PIT</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>M0 legacy</td>
+<td>92.7%</td>
+<td>0.0837</td>
+<td>93.8%</td>
+<td>0.2294</td>
+<td>0.584</td>
+</tr>
+<tr>
+<td>M1 calibrated GBM</td>
+<td>86.5%</td>
+<td>0.0835</td>
+<td>81.3%</td>
+<td>0.2419</td>
+<td>0.589</td>
+</tr>
+<tr>
+<td><strong>M4 flagship</strong></td>
+<td><strong>90.6%</strong></td>
+<td><strong>0.0819</strong></td>
+<td>78.1%</td>
+<td>0.2339</td>
+<td>0.587</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li><strong>M4 beats M1</strong> with significance at 126 days (DM p =
+0.004) and narrowly misses at 21 days (p = 0.054).</li>
+<li><strong>M4 vs M0:</strong> not significantly different at either
+horizon (p = 0.12 and p = 0.30).</li>
+<li>At 21 days M4 has the best CRPS and near-nominal coverage (90.6%),
+so the short-horizon conditional-volatility machinery works.</li>
+<li>At 126 days, <strong>upside under-coverage remains</strong> and is
+reported as a limitation. <strong>[CORRECTED in E13]</strong> This was
+wrong for v2: its misses were 8 below and 13 above, i.e. two-sided
+under-dispersion. The upside-only pattern held for v1 only. Caught by
+the Fable referee and verified by recount. With overlapping windows the
+effective sample is about 16 independent 6-month periods, so 78% vs 90%
+is about 1.6 standard errors.</li>
+</ul>
+<h2 id="e9--full-1000000-path-runs-python">E9 · Full 1,000,000-path runs
+(Python)</h2>
+<table>
+<thead>
+<tr>
+<th>Model</th>
+<th>Runtime (1M × 252 days)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>M0</td>
+<td>4 s</td>
+</tr>
+<tr>
+<td>M1</td>
+<td>4 s</td>
+</tr>
+<tr>
+<td>M2</td>
+<td>11 s</td>
+</tr>
+<tr>
+<td>M3</td>
+<td>9 s</td>
+</tr>
+<tr>
+<td>M4</td>
+<td>31 s</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li>Ablations use 250k paths each.</li>
+<li>Batch-means Monte Carlo standard errors: <strong>MCSE of the 6-month
+median is $0.10</strong>, and of the 12-month mean $0.15. Simulation
+noise is negligible next to model uncertainty.</li>
+<li>Convergence plot: <code>fig05_convergence.png</code>.</li>
+</ul>
+<h2 id="e10--error-figure-defects">E10 · [ERROR] figure defects</h2>
+<p><code>fig04</code> drew per-dollar densities on a log axis, which
+visually distorted the shapes, and showed no price tick labels.
+<strong>[FIX]</strong> Densities are now computed on log price with
+explicit $ ticks.</p>
+<h2 id="e11--error-shell-redirect-into-a-non-existent-folder">E11 ·
+[ERROR] shell redirect into a non-existent folder</h2>
+<p><code>Rscript … &gt; outputs/r/run_r_engine_log.txt</code> failed
+because <code>outputs/r/</code> did not exist yet; R creates it only
+once it runs. <strong>[FIX]</strong> The folder is created before
+launching. The R scripts also call <code>dir.create()</code>
+themselves.</p>
+<h2 id="e12--cross-checks">E12 · Cross-checks</h2>
+<p><strong>fable (R, tidyverts).</strong> ARIMA picked ARIMA(2,1,0) with
+drift; ETS(A,Ad,N); RW with drift; and an equal-weight combination. All
+fitted on 10 years of daily log prices.</p>
+<ul>
+<li><strong>6-month medians:</strong> ETS $161 &lt; <strong>MC flagship
+$182</strong> &lt; fable combination $188 &lt; ARIMA/RW $203. The MC
+sits inside the fable range, near the combination; ARIMA/RW use the
+unshrunk 55% historical drift.</li>
+<li><strong>Lower tail:</strong> the MC lower tail is much fatter
+(6-month 5% quantile <strong>$84</strong> vs $106–117 for fable). That
+is expected: fable assumes constant, unconditional vol (~47%) and no
+jumps, while the MC conditions on today&#39;s 68% vol, the earnings event in
+3 days and the black-swan hazards.</li>
+<li><strong>Walk-forward CRPS</strong> at 6 months (month-end origins,
+96 folds): ARIMA 0.230, RW-drift 0.229, combination 0.235, ETS 0.263.
+The <strong>MC flagship is 0.234</strong>, comparable to the best fable
+models.</li>
+<li><strong>Coverage:</strong> fable&#39;s 90% intervals also cover only
+<strong>80–82%</strong>. <strong>[FINDING]</strong> The upside
+under-coverage is a property of the 2018–2026 sample (an unprecedented
+re-rating), common to every model class, not a defect specific to the
+MC.</li>
+</ul>
+<p><strong>Python ↔︎ R.</strong> See E13 and
+<code>outputs/r/python_vs_r.csv</code>.</p>
+<p><strong>Python ↔︎ R (v2).</strong> rugarch reproduced the
+<code>arch</code> GJR-GARCH estimates to 3–4 decimal places (α 0.0405, γ
+0.0780, β 0.8867, ν 6.35). CAPM β was identical at 2.12. Across 1M
+paths, every flagship quantile at every horizon agreed within
+<strong>0.08%</strong>, and the legacy GBM within 0.5%.</p>
+<h2 id="e13--independent-review-by-the-claude-fable-model">E13 ·
+Independent review by the Claude Fable model</h2>
+<p>The full code base and all outputs were given to a separate
+<strong>Claude Fable 5.2</strong> agent acting as a read-only referee.
+&quot;Fable 2.0&quot;, as requested, is not a released model name, so Fable 5.2
+was used; the R <code>fable</code> package cross-check in E12 covers the
+other reading of the request.</p>
+<p><strong>Verified correct by the referee</strong> (code reading plus
+independent numerical checks):</p>
+<ul>
+<li>mean preservation (flagship 12-month mean 228.85 ± 0.15 vs
+theoretical 228.93);</li>
+<li>all jump compensators;</li>
+<li>t-scaling, the GARCH recursion and earnings-day alignment (mean |r|
+on reaction days 6.8% vs 1.7% on report days);</li>
+<li>RNG streams, drawdown and the batch-means MCSE;</li>
+<li>no material look-ahead in the backtest;</li>
+<li>all headline numbers reproduce.</li>
+</ul>
+<p><strong>Findings, and what was done:</strong></p>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>Referee finding</th>
+<th>Verdict</th>
+<th>Action (v3)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A1</td>
+<td><code>vol_multiplier</code> was applied to
+<strong>variance</strong>, so &quot;×2.5&quot; meant vol ×1.58. Shared by both
+engines, so the Python↔︎R check could not catch it</td>
+<td><strong>Accepted, a specification bug</strong></td>
+<td>Variance overlay is now vm² − 1 in both engines; new regression test
+<code>test_black_swan_vol_multiplier_scales_volatility_not_variance</code></td>
+</tr>
+<tr>
+<td>A2</td>
+<td>My E8 claim that the misses are &quot;on the upside&quot; is <strong>wrong for
+v2</strong>: 13 outcomes above the 95% quantile and 8 below the 5%
+quantile, so under-dispersion is two-sided (cov50 only 41%). The v1
+split (5/16) did not carry over</td>
+<td><strong>Accepted, a reporting error</strong></td>
+<td>Corrected in the report; the backtest now outputs both tails and a
+block-bootstrap CI on coverage</td>
+</tr>
+<tr>
+<td>B1</td>
+<td>The drift drives the headline, so P(up) is conditional on it</td>
+<td>Accepted</td>
+<td>The report now leads with a drift-scenario table (0% / CAPM /
+mixture / 30% / no shrinkage)</td>
+</tr>
+<tr>
+<td>B2</td>
+<td>The prior-SD switch was informed by the same backtest (data
+snooping)</td>
+<td>Accepted</td>
+<td>Stated explicitly. The v2/v3 backtest numbers for M4 are not purely
+out-of-sample. Panel validation (e.g. SMH constituents) listed as future
+work</td>
+</tr>
+<tr>
+<td>B3</td>
+<td>&quot;BMA&quot; is a fixed 50/50 mixture, not marginal-likelihood
+weighted</td>
+<td>Accepted</td>
+<td>Renamed &quot;equal-weight prior mixture&quot;</td>
+</tr>
+<tr>
+<td>B4</td>
+<td>Do not add an upside &quot;re-rating&quot; jump (hindsight fitting). Widen
+symmetrically, e.g. with GARCH parameter uncertainty</td>
+<td>Accepted</td>
+<td><strong>Per-path draws of (ω, α, γ, β, ν) from the MLE
+covariance</strong>, with invalid draws rejected; ablation A8</td>
+</tr>
+<tr>
+<td>B5</td>
+<td>Tail double counting: GARCH-t already reproduces the −20% days
+(2020-03-16, 2025-01-27), and no ≤ −25% day exists in 11.8 years</td>
+<td>Accepted</td>
+<td>Systemic crash jump changed from N(−30%, 10%) to <strong>N(−20%,
+8%)</strong>; the (now stronger) after-shock carries the multi-day
+crash</td>
+</tr>
+<tr>
+<td>B6</td>
+<td>Compensation adds about +6.9%/yr of drift on no-event paths</td>
+<td>Accepted</td>
+<td>Stated as an explicit assumption; A3 gives the uncompensated
+alternative</td>
+</tr>
+<tr>
+<td>B7</td>
+<td>&quot;35% black swan&quot; is mostly the governance process</td>
+<td>Accepted</td>
+<td>P(event) now reported by type</td>
+</tr>
+<tr>
+<td>B8</td>
+<td>Live-only features (implied-move earnings scale, 0.60 governance
+hazard, today&#39;s 68% vol) are not backtested</td>
+<td>Accepted</td>
+<td>Stated in the limitations</td>
+</tr>
+<tr>
+<td>B9</td>
+<td>Bartlett-HAC DM at T = 96 over-rejects</td>
+<td>Accepted</td>
+<td>Harvey–Leybourne–Newbold correction; <strong>common random
+numbers</strong> across models in the backtest</td>
+</tr>
+<tr>
+<td>C</td>
+<td>Implied-move strip mixed E|X|² with a variance; M3 started from the
+filtered rather than the predicted state; R misaligned non-trading-day
+reports; <code>min_train_days</code> unused; drawdown definition
+unlabelled</td>
+<td>Accepted</td>
+<td>Numerical solve for the jump scale; one-step propagation p₀·P; R
+alignment fixed; <code>min_train_days</code> enforced; drawdown labelled
+&quot;from S₀ onward&quot;</td>
+</tr>
+<tr>
+<td>C</td>
+<td>The fable RW/ARIMA cross-check carries the unshrunk 10-year drift,
+so it is not independent evidence on drift</td>
+<td>Accepted</td>
+<td>Noted in the report</td>
+</tr>
+<tr>
+<td>C</td>
+<td>The t-distribution Itô term −½h is the Gaussian correction
+(E[e^{σt}] is formally infinite)</td>
+<td>Noted</td>
+<td>Harmless empirically: means are preserved to within MCSE (unit
+tests)</td>
+</tr>
+</tbody>
+</table>
+<h2 id="e14--error-shell-heredoc-quoting">E14 · [ERROR] shell heredoc
+quoting</h2>
+<p>Applying the v3 patch through a long inline heredoc failed:
+<code>unexpected EOF while looking for matching &#39;</code>.
+<strong>[FIX]</strong> Patches are written as standalone Python scripts
+and every replacement is asserted, so a silent no-op is impossible.</p>
+<h2 id="e15--error-rugarch-vcov-has-no-dimnames">E15 · [ERROR] rugarch
+<code>vcov()</code> has no dimnames</h2>
+<p>v3&#39;s R engine failed with
+<code>vcov(fit)[pn, pn]: no &#39;dimnames&#39; attribute</code>.
+<strong>[FIX]</strong> Assign <code>names(coef(fit))</code> as dimnames
+before subsetting.</p>
+<h2 id="e16--v3-results-final">E16 · v3 results (final)</h2>
+<p><strong>Verification.</strong> 10/10 unit tests pass, including the
+two new v3 regression tests.</p>
+<p><strong>Calibration changes.</strong> The earnings jump scale for 18
+Nov is now solved numerically: <strong>9.0%</strong> (v2: 8.6%). The
+model&#39;s median absolute reaction-day move is 7.4%.</p>
+<p><strong>Flagship (1M paths):</strong></p>
+<table>
+<thead>
+<tr>
+<th>Horizon</th>
+<th>Median</th>
+<th>90% interval</th>
+<th>P(up)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>6 months</td>
+<td><strong>$181.8</strong></td>
+<td>$80.2–$340.0</td>
+<td>60.7%</td>
+</tr>
+<tr>
+<td>12 months</td>
+<td><strong>$201.6</strong></td>
+<td>$64.7–$481.9</td>
+<td>64.4%</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Changes vs v2:</strong></p>
+<ul>
+<li><strong>Medians are essentially unchanged.</strong> The centre is
+driven by the drift, which v3 does not change.</li>
+<li><strong>Lower tails are fatter despite the smaller systemic
+jump.</strong> The 6-month 5% quantile moved from 83.7 to 80.2 and the
+12-month one from 70.7 to 64.7: the corrected (stronger) volatility
+after-shocks outweigh the smaller jump.</li>
+<li><strong>P(touch &lt; $120)</strong> is 46.0% (v2: 45.0%).</li>
+<li><strong>Black-swan probability by type:</strong> governance 23.1%,
+systemic 11.4%, geopolitical 3.9%; any of them 34.6%.</li>
+</ul>
+<p><strong>Python ↔︎ R (v3).</strong> Maximum relative difference on
+flagship quantiles is 0.21%; legacy GBM is within 0.4%.</p>
+<p><strong>Backtest (v3, with common random numbers):</strong></p>
+<table>
+<thead>
+<tr>
+<th>Flagship</th>
+<th>90% coverage</th>
+<th>Block-bootstrap 90% CI</th>
+<th>Below 5% / above 95%</th>
+<th>CRPS</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>21 days</td>
+<td>90.6%</td>
+<td>[85.4, 94.8]</td>
+<td>3.1% / 6.3%</td>
+<td>0.0821 (best of all models)</td>
+</tr>
+<tr>
+<td>126 days</td>
+<td>79.2%</td>
+<td>[69.8, 89.6]</td>
+<td>6.3% / 14.6%</td>
+<td>0.2337</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li><strong>DM with HLN correction, M4 vs M1 at 126 days: p =
+0.007.</strong> The result is unchanged in substance.</li>
+<li><strong>GARCH parameter uncertainty is a small effect</strong>
+(ablation A8: the 6-month 5% quantile moves from 81.1 to 80.2). The
+6-month under-dispersion therefore cannot be blamed on estimation noise.
+It reflects volatility regimes beyond a 10-year GARCH sample.</li>
+<li>Further widening was <strong>deliberately not tuned</strong> on this
+single-stock backtest; doing so would repeat the data-snooping problem
+in B2. Panel validation is recorded as future work.</li>
+</ul>
+<p><strong>Drift scenarios.</strong> The 12-month P(up) is 41% at 0%
+drift, 52% under CAPM, 64% under the flagship mixture and 77% with no
+shrinkage. The report now leads with this table.</p>
+<p><strong>Reports.</strong> Rewritten for v3 and rendered to
+self-contained HTML (<code>reports/render_html.sh</code>).</p>
+<h2 id="e17--what-i-would-do-next">E17 · What I would do next</h2>
+<ol type="1">
+<li><strong>Panel validation</strong> of the drift prior and the
+dispersion: the same pipeline on the 30 largest SMH constituents. This
+avoids tuning on one realised winner.</li>
+<li><strong>Component-GARCH or stochastic volatility</strong> to address
+the 6-month under-dispersion, judged on the panel.</li>
+<li><strong>A post-earnings update on 18 Nov 2026:</strong> set
+<code>valuation_date</code>, drop the first report date, refresh the
+implied move, and re-run the VS Code task &quot;Run full pipeline&quot;.</li>
+<li><strong>Joint simulation with SPY and SMH</strong>, for
+portfolio-level risk.</li>
+</ol>
+</body>
+</html>

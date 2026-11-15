@@ -1,0 +1,81 @@
+# NVIDIA (NVDA) Share-Price Forecasting: 1,000,000-Path Monte Carlo in Python & R
+
+A research-grade stochastic forecast of NVDA, from the **13 November 2026** close of **$162.85** out to 12 months.
+
+* **Engines:** two independent implementations (Python and R), each simulating 1,000,000 paths.
+* **Volatility:** GJR-GARCH-t for clustering and the leverage effect.
+* **Events:** scheduled earnings jumps and three explicitly modelled black-swan processes.
+* **Drift:** Bayesian, with posterior uncertainty carried into every path.
+* **Validation:** a 96-origin walk-forward backtest, unit tests, and cross-checks against the R `fable` forecasting framework and an independent model review.
+
+| Document | What it contains |
+|---|---|
+| [**reports/NVDA_MonteCarlo_Research_Report.md**](reports/NVDA_MonteCarlo_Research_Report.md) | The full research report: method, results, validation, conclusions |
+| [**reports/RESEARCH_LOG.md**](reports/RESEARCH_LOG.md) | Chronological log of every step, trial, error and fix |
+| `NVDA_analysis_report.Rmd`, `NVDIA_Project.R`, `*.docx` | The original 2025 study this work extends (kept unchanged) |
+
+## Headline (flagship model v3, 1,000,000 paths)
+
+| Horizon | Median | 90% interval | P(price above today)* |
+|---|---|---|---|
+| 1 month (15 Dec 2026) | $165 | $111 – $232 | 52% |
+| 6 months (18 May 2027) | $182 | $80 – $340 | 61% |
+| 12 months (16 Nov 2027) | $202 | $65 – $482 | 64% |
+
+\*Conditional on the drift assumption (33% ± 12.5% a year). Under a pure CAPM drift, the 12-month P(up) is 52%; with no shrinkage of the 10-year history, 77%.
+
+**12-month path risk:**
+
+* 46% probability of touching $120;
+* median drawdown of 39%;
+* 35% probability of a black-swan event (23% governance/regulatory, 15% systemic or geopolitical).
+
+These are research outputs describing a probability distribution under stated assumptions. They are **not investment advice**.
+
+## Repository layout
+
+```
+config/model_config.json   single source of truth for both engines (priors, horizon, seed, calendar)
+data/                      Yahoo Finance prices (NVDA, SPY, VIX, SMH), earnings calendar, financials
+python/nvda_mc/            engine: data.py, calibrate.py, simulate.py
+python/run_forecast.py     calibrate -> 5 models x 1M paths -> ablations -> tables -> figures
+python/run_backtest.py     walk-forward out-of-sample scoring (PIT, coverage, CRPS, Diebold-Mariano)
+python/tests/              unit tests (closed forms, mean preservation, seeding, calendar, CRPS)
+R/nvda_mc_engine.R         independent R implementation (rugarch), 1M paths, Python-vs-R comparison
+R/fable_crosscheck.R       fable ARIMA / ETS / RW-drift cross-check + walk-forward CRPS
+outputs/figures/           all figures
+outputs/python, outputs/r  all tables and run logs
+.vscode/tasks.json         one-click tasks for VS Code (Terminal -> Run Task)
+```
+
+## Reproduce
+
+```bash
+python -m pip install -r requirements.txt
+```
+
+In R: `install.packages(c("rugarch","fable","fabletools","tsibble","feasts","jsonlite","dplyr","ggplot2"))`
+
+```bash
+python -m pytest python/tests -q
+```
+
+```bash
+python python/run_forecast.py
+```
+
+```bash
+python python/run_backtest.py
+```
+
+```bash
+Rscript R/nvda_mc_engine.R
+```
+
+```bash
+Rscript R/fable_crosscheck.R
+```
+
+In VS Code: **Terminal → Run Task → "Run full pipeline"**. To refresh the data, run `python python/fetch_data.py`, then update `valuation_date` and the earnings fields in `config/model_config.json`.
+
+Runtime on a 12-core laptop: Python forecast ≈ 2.5 min, backtest ≈ 1.7 min, R engine ≈ 1.5 min, fable ≈ 1 min. Results are bit-for-bit reproducible from the fixed seed.

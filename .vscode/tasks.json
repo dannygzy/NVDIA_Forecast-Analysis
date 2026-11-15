@@ -1,0 +1,55 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "1. Fetch latest market data (Python)",
+      "type": "shell",
+      "command": "python python/fetch_data.py",
+      "problemMatcher": []
+    },
+    {
+      "label": "2. Run 1,000,000-path Monte Carlo (Python)",
+      "type": "shell",
+      "command": "python python/run_forecast.py",
+      "group": { "kind": "build", "isDefault": true },
+      "problemMatcher": []
+    },
+    {
+      "label": "3. Walk-forward backtest (Python)",
+      "type": "shell",
+      "command": "python python/run_backtest.py",
+      "problemMatcher": []
+    },
+    {
+      "label": "4. Unit tests (Python)",
+      "type": "shell",
+      "command": "python -m pytest python/tests -q -p no:cacheprovider",
+      "group": "test",
+      "problemMatcher": []
+    },
+    {
+      "label": "5. Run 1,000,000-path Monte Carlo (R engine)",
+      "type": "shell",
+      "command": "& 'C:/Program Files/R/R-4.5.0/bin/Rscript.exe' R/nvda_mc_engine.R",
+      "problemMatcher": []
+    },
+    {
+      "label": "6. fable cross-check (R)",
+      "type": "shell",
+      "command": "& 'C:/Program Files/R/R-4.5.0/bin/Rscript.exe' R/fable_crosscheck.R",
+      "problemMatcher": []
+    },
+    {
+      "label": "Run full pipeline",
+      "dependsOrder": "sequence",
+      "dependsOn": [
+        "4. Unit tests (Python)",
+        "2. Run 1,000,000-path Monte Carlo (Python)",
+        "3. Walk-forward backtest (Python)",
+        "5. Run 1,000,000-path Monte Carlo (R engine)",
+        "6. fable cross-check (R)"
+      ],
+      "problemMatcher": []
+    }
+  ]
+}

@@ -1,0 +1,16 @@
+{
+  "p_touch_below_120": 0.477695,
+  "p_touch_below_100": 0.301347,
+  "p_touch_below_80": 0.165907,
+  "mdd_median": 0.39751397802762206,
+  "mdd_q95": 0.7260347222084162,
+  "p_mdd_gt_50": 0.292373,
+  "p_any_black_swan": 0.345998,
+  "median_252_given_swan": 160.62273484990777,
+  "median_252_no_swan": 204.28543175155897,
+  "p_recover_ath_252": 0.328879,
+  "all_time_high": 239.2400054931641,
+  "post_earnings_day_abs_move_median": 0.07047226279973984,
+  "p_252_up_given_positive_reaction": 0.6739093640248804,
+  "p_252_up_given_negative_reaction": 0.5459665490954603
+}
