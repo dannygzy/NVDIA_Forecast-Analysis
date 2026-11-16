@@ -77,6 +77,9 @@ quoting</a></li>
 <code>vcov()</code> has no dimnames</a></li>
 <li><a href="#e16--v3-results-final" id="toc-e16--v3-results-final">E16
 · v3 results (final)</a></li>
+<li><a href="#e18--16-nov-2026-earnings-eve-analysis-and-the-interactive-presentation" id="toc-e18--16-nov-2026-earnings-eve-analysis-and-the-interactive-presentation">E18
+· 16 Nov 2026: earnings-eve analysis and the interactive
+presentation</a></li>
 <li><a href="#e17--what-i-would-do-next" id="toc-e17--what-i-would-do-next">E17 · What I would do next</a></li>
 </ul></li>
 </ul>
@@ -854,6 +857,54 @@ drift, 52% under CAPM, 64% under the flagship mixture and 77% with no
 shrinkage. The report now leads with this table.</p>
 <p><strong>Reports.</strong> Rewritten for v3 and rendered to
 self-contained HTML (<code>reports/render_html.sh</code>).</p>
+<h2 id="e18--16-nov-2026-earnings-eve-analysis-and-the-interactive-presentation">E18
+· 16 Nov 2026: earnings-eve analysis and the interactive
+presentation</h2>
+<p><strong>Context check.</strong> No 16 Nov price is available yet
+(pre-market), so the valuation stays at the 13 Nov close of $162.85.</p>
+<ul>
+<li><strong>Previews:</strong> guidance is $108B ± 2% with no China
+data-centre revenue, consensus about $109B / EPS $2.47, and Colette
+Kress is interim CEO.</li>
+<li><strong>Options:</strong> the implied move (about 9.6%) is far above
+recent quarters (5.4–6.5%).</li>
+</ul>
+<p><strong>[FINDING] Calibration check.</strong> The model&#39;s own
+reaction distribution has a mean absolute move of <strong>9.58%</strong>
+against the 9.6% options-implied move. This confirms the v3 numerical
+solve for the jump scale; the v2 √(implied² − h) approximation would
+have given about 9.2%.</p>
+<p><strong>New analysis.</strong>
+<code>python/earnings_scenarios.py</code> re-runs the flagship model
+with the 18 Nov reaction fixed at −20 / −12 / −6 / 0 / +6 / +12 / +20%.
+Results are in report §4.5. The 6-month median ranges from $147 to $220:
+the earnings outcome matters more than the drift assumption at that
+horizon.</p>
+<p><strong>Presentation.</strong> <code>docs/index.html</code> is an
+interactive 14-slide deck (GitHub-Pages ready), with data from
+<code>python/build_presentation_data.py</code>.</p>
+<ul>
+<li><strong>Exact numbers:</strong> the builder re-simulates with the
+same seeds. <code>SeedSequence</code> children depend only on the chunk
+index, so the first 100k paths are bit-identical to the 1M run and every
+number matches the report. Verified: the 6-month median is $181.83 in
+both.</li>
+<li><strong>Bugs found and fixed while checking in the browser:</strong>
+<ul>
+<li>the price-history y-domain clipped early-2024 prices;</li>
+<li>the fan-chart sample paths spilled outside the plot (now
+clipped);</li>
+<li>a CSS fade-in animation overrode SVG <code>opacity</code>, rendering
+the 16% area fill fully opaque (now <code>fill-opacity</code>);</li>
+<li>hash links did not navigate (added a <code>hashchange</code>
+handler);</li>
+<li>port 8765 was already taken by an unrelated local server, so testing
+moved to port 8799.</li>
+</ul></li>
+<li><strong>Verified:</strong> desktop light and dark themes, 375 px
+phone width (no horizontal overflow), the scenario slider, and the
+probability calculator (touch-$120 = 46%, matching the report).</li>
+</ul>
 <h2 id="e17--what-i-would-do-next">E17 · What I would do next</h2>
 <ol type="1">
 <li><strong>Panel validation</strong> of the drift prior and the

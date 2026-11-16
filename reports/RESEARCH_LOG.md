@@ -253,6 +253,28 @@ v3's R engine failed with `vcov(fit)[pn, pn]: no 'dimnames' attribute`.
 
 **Reports.** Rewritten for v3 and rendered to self-contained HTML (`reports/render_html.sh`).
 
+## E18 · 16 Nov 2026: earnings-eve analysis and the interactive presentation
+
+**Context check.** No 16 Nov price is available yet (pre-market), so the valuation stays at the 13 Nov close of $162.85.
+
+* **Previews:** guidance is $108B ± 2% with no China data-centre revenue, consensus about $109B / EPS $2.47, and Colette Kress is interim CEO.
+* **Options:** the implied move (about 9.6%) is far above recent quarters (5.4–6.5%).
+
+**[FINDING] Calibration check.** The model's own reaction distribution has a mean absolute move of **9.58%** against the 9.6% options-implied move. This confirms the v3 numerical solve for the jump scale; the v2 √(implied² − h) approximation would have given about 9.2%.
+
+**New analysis.** `python/earnings_scenarios.py` re-runs the flagship model with the 18 Nov reaction fixed at −20 / −12 / −6 / 0 / +6 / +12 / +20%. Results are in report §4.5. The 6-month median ranges from $147 to $220: the earnings outcome matters more than the drift assumption at that horizon.
+
+**Presentation.** `docs/index.html` is an interactive 14-slide deck (GitHub-Pages ready), with data from `python/build_presentation_data.py`.
+
+* **Exact numbers:** the builder re-simulates with the same seeds. `SeedSequence` children depend only on the chunk index, so the first 100k paths are bit-identical to the 1M run and every number matches the report. Verified: the 6-month median is $181.83 in both.
+* **Bugs found and fixed while checking in the browser:**
+  * the price-history y-domain clipped early-2024 prices;
+  * the fan-chart sample paths spilled outside the plot (now clipped);
+  * a CSS fade-in animation overrode SVG `opacity`, rendering the 16% area fill fully opaque (now `fill-opacity`);
+  * hash links did not navigate (added a `hashchange` handler);
+  * port 8765 was already taken by an unrelated local server, so testing moved to port 8799.
+* **Verified:** desktop light and dark themes, 375 px phone width (no horizontal overflow), the scenario slider, and the probability calculator (touch-$120 = 46%, matching the report).
+
 ## E17 · What I would do next
 
 1. **Panel validation** of the drift prior and the dispersion: the same pipeline on the 30 largest SMH constituents. This avoids tuning on one realised winner.

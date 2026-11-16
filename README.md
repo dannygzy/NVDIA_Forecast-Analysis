@@ -10,6 +10,7 @@ A research-grade stochastic forecast of NVDA, from the **13 November 2026** clos
 
 | Document | What it contains |
 |---|---|
+| [**docs/index.html**](docs/index.html) | **Interactive presentation**: 14 animated slides, fan chart, probability calculator, earnings-scenario slider (open locally, or via GitHub Pages) |
 | [**reports/NVDA_MonteCarlo_Research_Report.md**](reports/NVDA_MonteCarlo_Research_Report.md) | The full research report: method, results, validation, conclusions |
 | [**reports/RESEARCH_LOG.md**](reports/RESEARCH_LOG.md) | Chronological log of every step, trial, error and fix |
 | `NVDA_analysis_report.Rmd`, `NVDIA_Project.R`, `*.docx` | The original 2025 study this work extends (kept unchanged) |
@@ -76,6 +77,16 @@ Rscript R/nvda_mc_engine.R
 Rscript R/fable_crosscheck.R
 ```
 
-In VS Code: **Terminal → Run Task → "Run full pipeline"**. To refresh the data, run `python python/fetch_data.py`, then update `valuation_date` and the earnings fields in `config/model_config.json`.
+```bash
+python python/earnings_scenarios.py
+```
+
+```bash
+python python/build_presentation_data.py
+```
+
+In VS Code: **Terminal → Run Task → "Run full pipeline"**.
+
+**Publishing the presentation.** On GitHub, open **Settings → Pages**, set *Source* to "Deploy from a branch", pick `main` and `/docs`, and save. The deck will be served at `https://<your-username>.github.io/<repo-name>/`. Its "Research report / log / code" buttons link to `../`, so they work when the deck is opened from a local clone; on Pages, use the repository links instead. To refresh the data, run `python python/fetch_data.py`, then update `valuation_date` and the earnings fields in `config/model_config.json`.
 
 Runtime on a 12-core laptop: Python forecast ≈ 2.5 min, backtest ≈ 1.7 min, R engine ≈ 1.5 min, fable ≈ 1 min. Results are bit-for-bit reproducible from the fixed seed.

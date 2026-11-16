@@ -30,6 +30,8 @@ Path risk is first-order and largely drift-independent:
 * a median peak-to-trough drawdown of 39%;
 * a 35% probability of at least one black-swan event (23% governance/regulatory; 15% systemic or geopolitical).
 
+**Tomorrow's report (17 Nov, after the close) is the largest single event in the forecast** (§4.5). The model reproduces the options-implied ±9.6% move and gives a 37% chance of a move larger than 10% either way. Conditional on the reaction, the 6-month median ranges from $147 (−20% reaction) to $220 (+20%).
+
 **Validation.**
 
 * The engines agree to within **0.2%** on every flagship quantile.
@@ -228,7 +230,49 @@ The legacy model's median lands close to the flagship's, but for the wrong reaso
 * **Recent quarters:** in each of the last six, NVDA beat by 3–6%, yet four of those six reactions were negative.
 * **Next report:** the options market prices an unusually large move (about 9.6%). The model's median absolute reaction is 7.4%.
 
-### 4.5 Ablation study (250k paths each, 6-month horizon)
+### 4.5 The 17 November report: event analysis (added 16 Nov 2026)
+
+**What is expected.** This is fiscal Q3-27, the first report under interim CEO Colette Kress.
+
+* **Guidance:** $108B ± 2% revenue and about 74% gross margin, with **no China data-centre compute revenue assumed**.
+* **Consensus:** about $109B revenue and $2.47 EPS.
+* **The swing factor:** previews ([StoneX](https://www.stonex.com/en-gb/news-and-analysis/nvidia-earnings-preview-nvda-s-first-test-of-the-post-jenson-huang-era/), [OANDA](https://www.oanda.com/uk-en/skills-and-insights/education/trading-asset-classes/shares/nvidia-q3-earnings-preview-nov-2026/), [Invezz](https://invezz.com/pk/news/2026/11/13/nvidia-earnings-preview-what-to-expect-as-kress-faces-first-test-without-huang/)) treat forward guidance and leadership credibility as more important than the quarter itself. Revenue merely within guidance ($106–108B) could disappoint.
+* **Options:** they price a move of about **±9.6%**, versus the 5.4–6.5% priced for the February, May and August 2026 reports ([ORATS](https://orats.com/blog/nvidia-earnings-volatility-preview-orats-data)).
+
+**The model's view of the reaction** (1,000,000 paths, close of 17 Nov → close of 18 Nov):
+
+| Statistic | Value |
+|---|---|
+| Mean absolute move (options-implied: 9.6%) | **9.6%**, matched by construction |
+| Median absolute move | 7.3% |
+| P(\|move\| > 10%) | 37% (up > 10%: 18%; down > 10%: 19%) |
+| P(stock up on the day) | 47% (the median is slightly negative because the fat-tailed jump is mean-compensated) |
+| 5% – 95% range of the move | −19% to +22% |
+
+**Conditional forecasts.** The flagship model was re-run with the 18 Nov reaction fixed at each scenario value, everything else unchanged (200k paths per scenario). "Probability" is the model's chance of a reaction near each value:
+
+| 18 Nov reaction | Price | Probability | 1-month median | 6-month median [90%] | 12-month median | P(above $162.85 in 12m) | P(touch $120) |
+|---|---|---|---|---|---|---|---|
+| −20% (severe miss / guide-down) | $130 | 8% | $133 | $147 [66–265] | $162 | 50% | 76% |
+| −12% (guide below consensus) | $143 | 13% | $146 | $162 [72–292] | $179 | 57% | 60% |
+| −6% (in-line, cautious guide) | $153 | 20% | $156 | $173 [77–312] | $191 | 61% | 51% |
+| 0% (in line) | $163 | 22% | $167 | $184 [83–332] | $203 | 65% | 44% |
+| +6% (clean beat) | $173 | 17% | $177 | $195 [88–352] | $216 | 69% | 37% |
+| +12% (beat-and-raise) | $182 | 11% | $186 | $205 [92–371] | $227 | 72% | 33% |
+| +20% (blow-out, relief rally) | $195 | 9% | $200 | $220 [98–399] | $244 | 76% | 27% |
+
+![Earnings scenarios](../outputs/figures/fig11_earnings_scenarios.png)
+
+*Figure 5b. Left: the model's distribution of the 18 Nov move. Right: conditional medians and the 6-month 5–95% band for each assumed reaction.*
+
+**Interpretation.**
+
+1. **Tomorrow is the largest single event in the 12-month forecast.** A ±12% reaction moves the 6-month median between $162 and $205, which is wider than the entire spread between the drift scenarios at that horizon.
+2. **Even the bad outcomes are not the end of the distribution.** After a −20% reaction, the median path recovers towards $162 within 12 months, because the model keeps the drift unchanged after the event (semi-strong EMH). Post-earnings-announcement drift suggests partial continuation in practice, so the conditional medians are probably a little compressed towards each other.
+3. **The governance hazard compounds with a bad print.** The elevated 0.6/yr governance process stays active for three months regardless of the reaction. A weak report plus an escalation of the probe is the main path to the 76% touch-$120 probability in the −20% scenario.
+4. **Practical implication: re-run after the event.** Once the 18 Nov close is known, the uncertainty of the biggest single jump in the forecast disappears. Update `valuation_date` and the earnings calendar in `config/model_config.json`, then run the pipeline again.
+
+### 4.6 Ablation study (250k paths each, 6-month horizon)
 
 | Variant | Median | 5% | 95% | ES 95% | Interpretation |
 |---|---|---|---|---|---|

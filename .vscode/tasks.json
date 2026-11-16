@@ -11,7 +11,10 @@
       "label": "2. Run 1,000,000-path Monte Carlo (Python)",
       "type": "shell",
       "command": "python python/run_forecast.py",
-      "group": { "kind": "build", "isDefault": true },
+      "group": {
+        "kind": "build",
+        "isDefault": true
+      },
       "problemMatcher": []
     },
     {
@@ -40,6 +43,18 @@
       "problemMatcher": []
     },
     {
+      "label": "7. Earnings scenarios (Python)",
+      "type": "shell",
+      "command": "python python/earnings_scenarios.py",
+      "problemMatcher": []
+    },
+    {
+      "label": "8. Build presentation data (docs/data.js)",
+      "type": "shell",
+      "command": "python python/build_presentation_data.py",
+      "problemMatcher": []
+    },
+    {
       "label": "Run full pipeline",
       "dependsOrder": "sequence",
       "dependsOn": [
@@ -47,7 +62,9 @@
         "2. Run 1,000,000-path Monte Carlo (Python)",
         "3. Walk-forward backtest (Python)",
         "5. Run 1,000,000-path Monte Carlo (R engine)",
-        "6. fable cross-check (R)"
+        "6. fable cross-check (R)",
+        "7. Earnings scenarios (Python)",
+        "8. Build presentation data (docs/data.js)"
       ],
       "problemMatcher": []
     }
