@@ -79,3 +79,13 @@ def report_day_indices(valuation_date: str, report_dates: list[str], calendar: p
         elif pos < len(calendar):
             out.append(pos + 1)
     return [i for i in out if i <= len(calendar)]
+
+
+def upcoming_reports(valuation_date: str, report_dates: list[str], calendar: pd.DatetimeIndex) -> list[dict]:
+    """Reports whose price reaction is still ahead of the valuation date, with the reaction step and date."""
+    out = []
+    for d in sorted(pd.to_datetime(report_dates)):
+        steps = report_day_indices(valuation_date, [str(d.date())], calendar)
+        if steps:
+            out.append(dict(report_date=str(d.date()), reaction_date=str(calendar[steps[0] - 1].date()), step=steps[0]))
+    return out

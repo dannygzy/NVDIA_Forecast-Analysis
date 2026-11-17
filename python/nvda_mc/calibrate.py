@@ -77,6 +77,9 @@ class EarningsParams:
     surprise_r2: float
     df: int
     report_steps: list = field(default_factory=list)
+    next_report_date: str | None = None     # first report whose reaction is still in the future
+    next_reaction_date: str | None = None
+    implied_used: bool = True               # False -> next report uses the historical scale (no options quote for it)
 
 
 def log_returns(prices: pd.Series) -> pd.Series:
@@ -186,10 +189,16 @@ def fit_regimes(r: pd.Series) -> RegimeParams:
                         expected_duration_days=[float(1 / (1 - P[i, i])) for i in range(k)])
 
 
-def fit_earnings(reactions: pd.DataFrame, cfg: dict, h_day: float, report_steps: list) -> EarningsParams:
+def fit_earnings(reactions: pd.DataFrame, cfg: dict, h_day: float, report_steps: list,
+                 upcoming: list | None = None) -> EarningsParams:
     ec = cfg["earnings"]
     recent = reactions.tail(12)
     mean_abs = float(recent["log_reaction"].abs().mean())
+    # The options-implied move belongs to one specific report (`implied_move_report_date`). Once that
+    # report's reaction is in the price, the next report has no quote and uses the historical scale.
+    nxt = upcoming[0] if upcoming else None
+    imp_for = ec.get("implied_move_report_date")
+    implied_used = bool(nxt) and ec.get("next_report_implied_abs_move") is not None and         (imp_for is None or imp_for == nxt["report_date"])
     # A straddle-implied move includes one ordinary day of diffusion; strip it out.
     implied = ec["next_report_implied_abs_move"]
     df = ec["jump_t_df"]
@@ -199,10 +208,13 @@ def fit_earnings(reactions: pd.DataFrame, cfg: dict, h_day: float, report_steps:
     from scipy.optimize import brentq
     rng = np.random.default_rng(11)
     T, Z = rng.standard_t(df, 2_000_000), rng.standard_normal(2_000_000)
-    s_next = brentq(lambda s_: np.mean(np.abs(np.clip(s_ * T, -0.45, 0.45) + np.sqrt(h_day) * Z)) - implied, 1e-4, 0.5)
     # E|X| for scaled t(df): s * 2*sqrt(df)*G((df+1)/2) / ((df-1)*sqrt(pi)*G(df/2))
     from scipy.special import gamma as G
     k = 2 * np.sqrt(df) * G((df + 1) / 2) / ((df - 1) * np.sqrt(np.pi) * G(df / 2))
+    if implied_used:
+        s_next = brentq(lambda s_: np.mean(np.abs(np.clip(s_ * T, -0.45, 0.45) + np.sqrt(h_day) * Z)) - implied, 1e-4, 0.5)
+    else:
+        s_next = mean_abs / k
     # surprise -> reaction regression (the hypothesis of the 2025 report)
     d = reactions.dropna(subset=["surprise_pct"])
     import statsmodels.api as sm
@@ -210,7 +222,9 @@ def fit_earnings(reactions: pd.DataFrame, cfg: dict, h_day: float, report_steps:
     return EarningsParams(next_scale=float(s_next), hist_scale=mean_abs / k, hist_mean_abs=mean_abs,
                           hist_mean=float(recent["log_reaction"].mean()), n_hist=int(len(recent)),
                           surprise_beta=float(ols.params["surprise_pct"]), surprise_beta_p=float(ols.pvalues["surprise_pct"]),
-                          surprise_r2=float(ols.rsquared), df=df, report_steps=list(report_steps))
+                          surprise_r2=float(ols.rsquared), df=df, report_steps=list(report_steps),
+                          next_report_date=nxt["report_date"] if nxt else None,
+                          next_reaction_date=nxt["reaction_date"] if nxt else None, implied_used=implied_used)
 
 
 def to_dict(obj) -> dict:

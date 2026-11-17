@@ -40,7 +40,12 @@ def main():
 
     out = {"meta": dict(valuation_date=cfg["valuation_date"], s0=r(s0), n_paths=N, horizon_days=H,
                         ath=r(C["px"].max()), ath_date=str(C["px"].idxmax().date()),
-                        checkpoint_dates={str(d): str(cal[d - 1].date()) for d in CP})}
+                        checkpoint_dates={str(d): str(cal[d - 1].date()) for d in CP},
+                        next_report_date=C["earnp"].next_report_date, next_reaction_date=C["earnp"].next_reaction_date,
+                        implied_used=bool(C["earnp"].implied_used),
+                        last_report_date=str(C["reac"]["report_date"].iloc[-1].date()),
+                        last_reaction_date=str(C["reac"]["reaction_date"].iloc[-1].date()),
+                        last_reaction_move=r(np.expm1(C["reac"]["log_reaction"].iloc[-1]), 4))}
 
     px = C["px"].loc["2024-01":]
     out["history"] = dict(dates=[str(d.date()) for d in px.index], close=[r(v) for v in px.values])

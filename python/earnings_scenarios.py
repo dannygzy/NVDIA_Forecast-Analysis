@@ -1,9 +1,10 @@
-"""Earnings-event analysis for the 17 Nov 2026 report (reaction realised 18 Nov = step 3).
+"""Earnings-event analysis for the NEXT report whose reaction is not yet in the price
+(taken from the calendar in config/model_config.json; 17 Nov 2026 until its reaction closes).
 
 1. The flagship model's own distribution of the earnings-day move (1,000,000 paths).
-2. Conditional forecasts: re-run the flagship with the 18 Nov reaction FIXED at a grid of
+2. Conditional forecasts: re-run the flagship with the reaction FIXED at a grid of
    scenarios (everything else unchanged), 200,000 paths each, to show how much the outcome
-   of tomorrow's report shifts the 1-, 6- and 12-month distributions.
+   of the report shifts the 1-, 6- and 12-month distributions.
 
 Note: the model keeps the drift unchanged after the report (semi-strong EMH). The
 post-earnings-announcement-drift literature suggests a small continuation effect, so
@@ -29,15 +30,15 @@ from run_forecast import calibrate_all, build_models  # noqa: E402
 OUT = D.OUT / "python"
 FIG = D.OUT / "figures"
 
-# Scenario grid (simple % move on 18 Nov) with the narrative each one usually corresponds to
+# Scenario grid (simple % move on the reaction day) with the narrative each one usually corresponds to
 SCENARIOS = [
     (-0.20, "Severe miss / guide-down, leadership credibility shock"),
     (-0.12, "Guide below consensus or margin miss"),
-    (-0.06, "In-line beat, cautious caretaker guidance"),
+    (-0.06, "In-line beat, cautious guidance"),
     (0.00, "In line, no news"),
-    (+0.06, "Clean beat, guidance at/above $109B consensus"),
+    (+0.06, "Clean beat, guidance at or above consensus"),
     (+0.12, "Beat-and-raise, reassuring on AI demand and China"),
-    (+0.20, "Blow-out quarter, relief rally after 6-week selloff"),
+    (+0.20, "Blow-out quarter, relief rally"),
 ]
 
 
@@ -60,15 +61,20 @@ def main():
     s0 = C["s0"]
     models, earn, _ = build_models(C, cfg)
     flag = models["M4_flagship"]
-    step = int(C["earnp"].report_steps[0])
+    ep = C["earnp"]
+    step = int(ep.report_steps[0])
     seed = cfg["seed"]
+    implied = cfg["earnings"]["next_report_implied_abs_move"] if ep.implied_used else None
+    rep_lbl = pd.Timestamp(ep.next_report_date).strftime("%d %b %Y").lstrip("0")
+    reac_lbl = pd.Timestamp(ep.next_reaction_date).strftime("%d %b").lstrip("0")
 
     # 1. model-implied distribution of the reaction (1M paths, 3 days)
     res = S.run(flag, 1_000_000, 50_000, step, [step - 1, step], s0, seed + 777)
     move = res["cp"][:, 1] / res["cp"][:, 0] - 1
     dist = dict(
-        report_date="2026-11-17 (after close)", reaction_date="2026-11-18",
-        options_implied_abs_move=cfg["earnings"]["next_report_implied_abs_move"],
+        report_date=ep.next_report_date, reaction_date=ep.next_reaction_date, reaction_step=step,
+        options_implied_abs_move=implied, implied_used=bool(ep.implied_used),
+        scale_source="options-implied move" if ep.implied_used else "12-quarter average reaction (no options quote yet)",
         model_mean_abs_move=float(np.mean(np.abs(move))), model_median_abs_move=float(np.median(np.abs(move))),
         p_move_gt_10pct=float((np.abs(move) > 0.10).mean()), p_up_gt_10pct=float((move > 0.10).mean()),
         p_down_gt_10pct=float((move < -0.10).mean()), p_up=float((move > 0).mean()),
@@ -93,11 +99,13 @@ def main():
         e = ScenarioEarnings(earn, step, m)
         mod = S.FlagshipGARCHJump(g, C["drift"].post_mean_ann, C["drift"].post_sd_ann, e, cfg["black_swans"],
                                   mu_components=C["drift"].components)
-        r = S.run(mod, 200_000, 50_000, cfg["horizon_days"], [step, 21, 126, 252], s0, seed + 9000 + j)
+        cps = sorted({step, 21, 126, 252})   # S.run needs ascending checkpoints
+        r = S.run(mod, 200_000, 50_000, cfg["horizon_days"], cps, s0, seed + 9000 + j)
+        ci = {d: cps.index(d) for d in cps}
         row = dict(reaction=m, scenario=story, price_after_reaction=s0 * (1 + m),
                    bucket_probability=dist["scenario_bucket_probability"][f"{m:+.0%}"])
-        for k, d in enumerate([21, 126, 252], start=1):
-            x = r["cp"][:, k]
+        for d in (21, 126, 252):
+            x = r["cp"][:, ci[d]]
             row.update({f"med_{d}": float(np.median(x)), f"q05_{d}": float(np.quantile(x, .05)),
                         f"q95_{d}": float(np.quantile(x, .95)), f"p_up_{d}": float((x > s0).mean())})
         row["p_touch_120"] = float((r["min"] < 120).mean())
@@ -114,10 +122,12 @@ def main():
     fig, ax = plt.subplots(1, 2, figsize=(13, 4.3))
     c = 0.5 * (hist[1][1:] + hist[1][:-1])
     ax[0].bar(c * 100, np.array(dist["hist_density"]) * 100, width=0.95, color="#76b041")
-    for v in (-cfg["earnings"]["next_report_implied_abs_move"], cfg["earnings"]["next_report_implied_abs_move"]):
+    ref = implied if implied is not None else dist["model_mean_abs_move"]
+    for v in (-ref, ref):
         ax[0].axvline(v * 100, color="k", ls="--", lw=0.9)
-    ax[0].set_title(f"Model distribution of the 18 Nov earnings reaction (1M paths)\n"
-                    f"median |move| {dist['model_median_abs_move']:.1%}, P(|move|>10%) {dist['p_move_gt_10pct']:.0%}; dashed = ±9.6% implied")
+    ax[0].set_title(f"Model distribution of the {reac_lbl} earnings reaction (1M paths)\n"
+                    f"median |move| {dist['model_median_abs_move']:.1%}, P(|move|>10%) {dist['p_move_gt_10pct']:.0%}; "
+                    f"dashed = ±{ref:.1%} {'implied' if implied is not None else 'model mean'}")
     ax[0].set_xlabel("Reaction-day move (%)")
     ax[0].set_ylabel("% of paths")
     x = sc["reaction"] * 100
@@ -125,9 +135,9 @@ def main():
         ax[1].plot(x, sc[col], marker="o", label=lab, color=colr)
     ax[1].fill_between(x, sc["q05_126"], sc["q95_126"], color="#c44e52", alpha=0.12, label="6-month 5-95%")
     ax[1].axhline(s0, color="k", ls=":", lw=0.8)
-    ax[1].set_xlabel("Assumed 18 Nov reaction (%)")
+    ax[1].set_xlabel(f"Assumed {reac_lbl} reaction (%)")
     ax[1].set_ylabel("USD")
-    ax[1].set_title("Conditional forecasts given tomorrow's reaction (200k paths each)")
+    ax[1].set_title(f"Conditional forecasts given the {rep_lbl} report's reaction (200k paths each)")
     ax[1].legend(fontsize=8)
     for a in ax:
         a.grid(alpha=0.25)

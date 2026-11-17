@@ -96,10 +96,6 @@ logf("Drift: sample=%.3f (se %.3f) CAPM prior=%.3f (beta %.2f) -> BMA posterior 
 # earnings jump scales (t(4): scale == E|J|)
 hist_scale <- mean(abs(tail(reac$log_reaction, 12)))
 # v3: solve E| clip(s*t4) + sqrt(h0)*Z | = implied move numerically (fixed draws)
-set.seed(11); T4 <- rt(2e6, cfg$earnings$jump_t_df); Z <- rnorm(2e6)
-next_scale <- uniroot(function(s) mean(abs(pmin(pmax(s * T4, -0.45), 0.45) + sqrt(h0) * Z)) -
-                        cfg$earnings$next_report_implied_abs_move, c(1e-4, 0.5))$root
-rm(T4, Z)
 hol <- as.Date(cfg$nyse_holidays)
 days <- seq(as.Date(cfg$valuation_date) + 1, by = "day", length.out = 500)
 days <- days[!(weekdays(days) %in% c("Saturday", "Sunday")) & !(days %in% hol)][1:cfg$horizon_days]
@@ -107,6 +103,16 @@ days <- days[!(weekdays(days) %in% c("Saturday", "Sunday")) & !(days %in% hol)][
 rd <- as.Date(cfg$earnings$report_dates); rd <- rd[rd >= as.Date(cfg$valuation_date)]
 rep_steps <- sapply(rd, function(d) { i <- which(days >= d)[1]; if (is.na(i)) NA else if (days[i] == d) i + 1 else i })
 rep_steps <- rep_steps[!is.na(rep_steps) & rep_steps <= cfg$horizon_days]
+# the options-implied move applies only to the report named in implied_move_report_date (if it is still ahead)
+imp_for <- cfg$earnings$implied_move_report_date
+implied_used <- length(rd) > 0 && !is.null(cfg$earnings$next_report_implied_abs_move) &&
+  (is.null(imp_for) || as.Date(imp_for) == min(rd))
+if (implied_used) {
+  set.seed(11); T4 <- rt(2e6, cfg$earnings$jump_t_df); Z <- rnorm(2e6)
+  next_scale <- uniroot(function(s) mean(abs(pmin(pmax(s * T4, -0.45), 0.45) + sqrt(h0) * Z)) -
+                          cfg$earnings$next_report_implied_abs_move, c(1e-4, 0.5))$root
+  rm(T4, Z)
+} else next_scale <- hist_scale
 e_scale <- c(next_scale, rep(hist_scale, length(rep_steps) - 1))
 logf("Earnings steps: %s  scales: %s", paste(rep_steps, collapse = ","), paste(round(e_scale, 4), collapse = ","))
 

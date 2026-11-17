@@ -1,6 +1,6 @@
 # NVIDIA (NVDA) Share-Price Forecasting: 1,000,000-Path Monte Carlo in Python & R
 
-A research-grade stochastic forecast of NVDA, 12 months ahead. **Latest run: 16 November 2026 close of $156.14**, on the eve of the 17 Nov earnings report. The original 13 Nov run is archived in `outputs/archive/2026-11-13/`.
+A research-grade stochastic forecast of NVDA, 12 months ahead, **re-run after every close during the week of the 17 Nov 2026 earnings report** (`python/daily_update.py`). Every previous run is archived in `outputs/archive/<valuation date>/`, and the run history is in `outputs/daily/history.csv`.
 
 * **Engines:** two independent implementations (Python and R), each simulating 1,000,000 paths.
 * **Volatility:** GJR-GARCH-t for clustering and the leverage effect.
@@ -15,7 +15,8 @@ A research-grade stochastic forecast of NVDA, 12 months ahead. **Latest run: 16 
 | [**reports/RESEARCH_LOG.md**](reports/RESEARCH_LOG.md) | Chronological log of every step, trial, error and fix |
 | `NVDA_analysis_report.Rmd`, `NVDIA_Project.R`, `*.docx` | The original 2025 study this work extends (kept unchanged) |
 
-## Headline (flagship model v3, 1,000,000 paths, run on the 16 Nov 2026 close)
+<!-- DAILY-HEADLINE:START -->
+## Headline (flagship model v3, 1,000,000 paths, 16 Nov 2026 close of $156.14)
 
 | Horizon | Median | 90% interval | P(price above $156.14)* |
 |---|---|---|---|
@@ -23,21 +24,29 @@ A research-grade stochastic forecast of NVDA, 12 months ahead. **Latest run: 16 
 | 6 months (19 May 2027) | $174 | $77 – $324 | 61% |
 | 12 months (17 Nov 2027) | $192 | $61 – $461 | 64% |
 
-\*Conditional on the drift assumption (33% ± 12.4% a year). Under a pure CAPM drift, the 12-month P(up) is 52%; with no shrinkage of the 10-year history, 77%.
+\*Conditional on the drift assumption (33% a year, posterior mean). See the drift-scenario table in the report for how much this matters.
 
-**17 Nov earnings (after the close):**
+**Earnings:**
 
-* Options price about a ±8.5% move, and the model is calibrated to match it.
-* There is a 31% chance of a move larger than 10% either way.
-* Depending on the reaction (−20% to +20%), the 6-month median ranges from $140 to $211.
+* Latest realised earnings reaction: report of 26 Aug 2026, next-day move **+8.7%**.
+* Next report modelled: **17 Nov 2026** (mean |move| 8.5%, matched to the options-implied move); chance of a move larger than 10%: 31%.
 
 **12-month path risk:**
 
-* 51% probability of touching $120;
+* 51% probability of touching $120 (33% for $100);
 * median drawdown of 39%;
-* 35% probability of a black-swan event (23% governance/regulatory, 15% systemic or geopolitical).
+* 35% probability of at least one black-swan event.
+
+Python and R engines agree to within 0.26% on every reported quantile.
 
 These are research outputs describing a probability distribution under stated assumptions. They are **not investment advice**.
+
+### Daily re-runs
+
+| Valuation close | Price | 1-month median | 6-month median | 12-month median | 12-month P(up) | P(touch $120) | Next report modelled |
+|---|---|---|---|---|---|---|---|
+| 16 Nov 2026 | $156.14 | $158.4 | $174.2 | $192.4 | 64.2% | 51% | 17 Nov 2026 |
+<!-- DAILY-HEADLINE:END -->
 
 ## Repository layout
 
@@ -89,6 +98,12 @@ python python/earnings_scenarios.py
 
 ```bash
 python python/build_presentation_data.py
+```
+
+Or all of the above in one go, after fetching the latest close (skips if there is no new session):
+
+```bash
+python python/daily_update.py
 ```
 
 In VS Code: **Terminal → Run Task → "Run full pipeline"**.

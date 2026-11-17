@@ -8,6 +8,7 @@ import pandas as pd
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from nvda_mc import simulate as S  # noqa: E402
 from nvda_mc import data as D  # noqa: E402
+from nvda_mc import calibrate as calib  # noqa: E402
 from run_backtest import crps_sample  # noqa: E402
 
 N, H = 200_000, 126
@@ -107,3 +108,23 @@ def test_garch_parameter_draws_are_valid():
     assert (th[:, 0] > 0).all() and (th[:, 4] > 3).all()
     assert (th[:, 1] + 0.5 * th[:, 2] + th[:, 3] < 0.995).all()
     assert abs(th[:, 3].mean() - 0.886) < 0.01
+
+
+def test_implied_move_switches_off_after_its_report():
+    """The options-implied move belongs to one report; once its reaction is in the price
+    (valuation on/after the reaction day) the next report must use the historical scale."""
+    cfg = D.load_config()
+    cfg["earnings"].update(report_dates=["2026-11-17", "2027-02-24"], next_report_implied_abs_move=0.085,
+                           implied_move_report_date="2026-11-17")
+    reac = pd.DataFrame({"log_reaction": [0.03, -0.05, 0.08, -0.02], "surprise_pct": [5.0, 2.0, 8.0, 1.0]})
+    for vd, nxt, used in [("2026-11-16", "2026-11-17", True), ("2026-11-17", "2026-11-17", True),
+                          ("2026-11-18", "2027-02-24", False)]:
+        cal = D.trading_days_after(vd, 252, cfg["nyse_holidays"])
+        up = D.upcoming_reports(vd, cfg["earnings"]["report_dates"], cal)
+        steps = D.report_day_indices(vd, cfg["earnings"]["report_dates"], cal)
+        e = calib.fit_earnings(reac, cfg, 0.0009, steps, up)
+        assert e.next_report_date == nxt and e.implied_used is used, (vd, e)
+        assert e.next_reaction_date == str(cal[steps[0] - 1].date())
+        if not used:
+            assert abs(e.next_scale - e.hist_scale) < 1e-12
+    assert D.upcoming_reports("2026-11-17", ["2026-11-17"], D.trading_days_after("2026-11-17", 10, []))[0]["step"] == 1

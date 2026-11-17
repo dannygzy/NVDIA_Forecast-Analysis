@@ -55,6 +55,12 @@
       "problemMatcher": []
     },
     {
+      "label": "Daily update (fetch, re-run everything, refresh README/report)",
+      "type": "shell",
+      "command": "python python/daily_update.py",
+      "problemMatcher": []
+    },
+    {
       "label": "Run full pipeline",
       "dependsOrder": "sequence",
       "dependsOn": [

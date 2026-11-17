@@ -297,6 +297,27 @@ v3's R engine failed with `vcov(fit)[pn, pn]: no 'dimnames' attribute`.
 * Python vs R: within 0.26%.
 * All 10 unit tests pass.
 
+## E20 · 18 Nov 2026: daily re-runs for earnings week (automation)
+
+**Goal.** Re-run the full pipeline after every US close from 17 to 20 Nov, so that the forecast moves from "earnings eve" to "post-earnings" without hand edits.
+
+**Changes.**
+
+* **[FIX] Partial sessions.** During US trading hours Yahoo returns the live price as the last daily row. On 17 Nov (Singapore evening) this produced a "17 Nov close" of $153.44 that was really an intraday print. `fetch_data.py` now drops today's row until 16:30 ET.
+* **[FIX] The implied move is tied to one report.** `next_report_implied_abs_move` used to apply to whichever report came next. Once the 17 Nov reaction is in the price, the next report is February 2027, and the November straddle must not be used for it. The config now names the report (`implied_move_report_date`). Python and R both fall back to the 12-quarter average reaction for a report with no quote. New unit test: `test_implied_move_switches_off_after_its_report`.
+* **[FIX] Unsorted checkpoints.** `earnings_scenarios.py` passed `[step, 21, 126, 252]` to the simulator, which needs ascending checkpoints. With the February report (step about 66), the 21-day checkpoint would never have been recorded. The script now sorts the checkpoints and maps them by day.
+* **Deck.** The hero line, earnings pill, earnings slide, fan-chart marker, earnings-history label and "This week" card now read the next and last report from `data.js`. After the reaction they switch automatically to post-earnings wording.
+* **`python/daily_update.py`.** Each run does the following:
+  1. fetches data and exits if there is no new completed session;
+  2. archives the previous run to `outputs/archive/<date>/` and rolls `valuation_date`;
+  3. runs tests, the Python 1M-path forecast, the backtest, the R engine, fable, the earnings scenarios and the deck build;
+  4. appends `outputs/daily/history.csv`;
+  5. regenerates the marked blocks in README.md and in this report, then re-renders the HTML.
+
+  Narrative text and commits stay manual (a scheduled task does them each morning, Singapore time).
+
+**Check.** I ran a scratch copy with the valuation date set to 18 Nov and 100k paths. In both Python and R the next jump moved to step 66 (25 Feb 2027) with the historical scale of 5.46%. I inspected the deck in the post-earnings state in a browser, and there were no console errors.
+
 ## E17 · What I would do next
 
 1. **Panel validation** of the drift prior and the dispersion: the same pipeline on the 30 largest SMH constituents. This avoids tuning on one realised winner.

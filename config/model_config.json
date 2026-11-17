@@ -20,6 +20,8 @@
     "_comment": "Scheduled jumps. Reports are after the close, so the jump lands on the NEXT trading day's close. Future dates are estimates from NVIDIA's usual late-Feb/May/Aug cadence.",
     "report_dates": ["2026-11-17", "2027-02-24", "2027-05-26", "2027-08-25"],
     "next_report_implied_abs_move": 0.085,
+    "implied_move_report_date": "2026-11-17",
+    "_implied_move_rule": "The implied move applies only while implied_move_report_date is the next report not yet reflected in the price; afterwards the next report uses the 12-quarter historical scale.",
     "_implied_move_history": "13 Nov run: 0.096 (Benzinga, Thu-close straddle). 16 Nov run: 0.085 = middle of report-specific estimates on 16-17 Nov (Cboe ~8%, BigGo 8.27%, TipRanks 8.83%); the 10.3% Nov-20-expiry straddle spans extra days and is not used.",
     "jump_t_df": 4
   },

@@ -202,12 +202,12 @@ a{color:var(--accent-2)}
   <div class="inner" style="position:relative">
     <div class="kicker rv">Quantitative research study · Python + R</div>
     <h1 class="rv">One million futures<br>for <span class="grad">NVIDIA</span></h1>
-    <p class="lead rv" style="margin-top:18px">A Monte Carlo forecast of NVDA after a <span data-v="dd_abs"></span> drawdown and a CEO resignation, on the eve of the first earnings report under interim leadership (Tue 17 Nov). Every component is calibrated to data, tested out of sample and re-implemented independently.</p>
+    <p class="lead rv" style="margin-top:18px">A Monte Carlo forecast of NVDA after a <span data-v="dd_abs"></span> drawdown and a CEO resignation, <span data-v="hero_ctx"></span>. Every component is calibrated to data, tested out of sample and re-implemented independently.</p>
     <div class="row rv" style="margin-top:26px;align-items:center">
       <div><div class="counter mono" id="pathcount">0</div><div class="muted small">simulated price paths per model · 252 trading days each</div></div>
     </div>
     <div class="row rv" style="margin-top:22px;gap:10px">
-      <span class="pill"><span class="live"></span>Earnings: <b>Tue 17 Nov, after close</b></span>
+      <span class="pill"><span class="live"></span>Earnings: <b data-v="earn_pill"></b></span>
       <span class="pill">Valuation close <b id="t-s0">-</b> · <span data-v="vdate"></span></span>
       <span class="pill">Press <b>→</b> or swipe</span>
     </div>
@@ -251,7 +251,7 @@ a{color:var(--accent-2)}
   <div class="inner">
     <div class="kicker rv">03 · The forecast</div>
     <h2 class="rv">The fan of possible futures</h2>
-    <p class="lead rv" style="margin-bottom:10px">Bands show where 50%, 90% and 98% of the 1,000,000 flagship paths lie on each day. Hover to read any date. Notice the instant widening at the 17 Nov earnings reaction.</p>
+    <p class="lead rv" style="margin-bottom:10px">Bands show where 50%, 90% and 98% of the 1,000,000 flagship paths lie on each day. Hover to read any date. Notice the instant widening at the <span data-v="next_reac"></span> earnings reaction.</p>
     <div class="controls rv"><div class="seg" id="fan-toggle"><button class="on" data-v="1">Show sample paths</button><button data-v="0">Bands only</button></div></div>
     <div class="card rv"><div class="chart" id="ch-fan"></div></div>
   </div>
@@ -304,11 +304,11 @@ a{color:var(--accent-2)}
 <!-- 8 EARNINGS -->
 <section class="slide" data-t="left">
   <div class="inner">
-    <div class="kicker rv"><span class="live" style="display:inline-block;margin-right:8px;vertical-align:middle"></span>07 · The 17 Nov earnings report</div>
-    <h2 class="rv">What the 17 Nov report could do</h2>
-    <p class="lead rv" style="margin-bottom:12px">Guidance is $108B ± 2% revenue with no China data-centre sales; consensus is about $109B and EPS $2.47. Options price a <b><span data-v="implied"></span></b> move, above the 5.4–6.5% priced for the three previous 2026 reports. The model's own reaction distribution is calibrated to match that.</p>
+    <div class="kicker rv"><span class="live" style="display:inline-block;margin-right:8px;vertical-align:middle"></span>07 · The <span data-v="next_rep"></span> earnings report</div>
+    <h2 class="rv">What the <span data-v="next_rep"></span> report could do</h2>
+    <p class="lead rv" style="margin-bottom:12px" id="earn-lead">Guidance is $108B ± 2% revenue with no China data-centre sales; consensus is about $109B and EPS $2.47. Options price a <b><span data-v="implied"></span></b> move, above the 5.4–6.5% priced for the three previous 2026 reports. The model's own reaction distribution is calibrated to match that.</p>
     <div class="grid g2 rv">
-      <div class="card"><h3>Model distribution of the 18 Nov move</h3><div class="chart" id="ch-earn-dist"></div>
+      <div class="card"><h3>Model distribution of the <span data-v="next_reac"></span> move</h3><div class="chart" id="ch-earn-dist"></div>
         <div class="grid g3" style="margin-top:8px" id="earn-tiles"></div></div>
       <div class="card">
         <h3>If the stock moves… <span class="mono grad" id="scen-v">0%</span></h3>
@@ -403,7 +403,7 @@ a{color:var(--accent-2)}
     <div class="grid g3 rv" style="margin:16px 0">
       <div class="card"><h3>Centre</h3><p>Median <b style="color:var(--text-primary)">≈ <span data-v="m126"></span></b> by <span data-v="d126"></span> and <b style="color:var(--text-primary)">≈ <span data-v="m252"></span></b> by <span data-v="d252"></span>. P(up in 12m) ≈ <span data-v="pup252"></span>, but <span data-v="pup_capm"></span>–<span data-v="pup_nos"></span> depending on the drift you believe.</p></div>
       <div class="card"><h3>Path</h3><p>A <span data-v="touch120"></span> chance of touching $120 and a median drawdown of <span data-v="mdd"></span> along the way. These path risks hold under every drift assumption.</p></div>
-      <div class="card"><h3>This week</h3><p>The reaction to the 17 Nov report has a median size of ~<span data-v="earn_med"></span>. A ±12% move shifts the 6-month median from <span data-v="scen_m12"></span> to <span data-v="scen_p12"></span>. Re-run the pipeline on 18 Nov.</p></div>
+      <div class="card"><h3>This week</h3><p id="wk-text">The reaction to the 17 Nov report has a median size of ~<span data-v="earn_med"></span>. A ±12% move shifts the 6-month median from <span data-v="scen_m12"></span> to <span data-v="scen_p12"></span>. Re-run the pipeline on 18 Nov.</p></div>
     </div>
     <div class="card rv"><p class="small">Research output describing a probability distribution under stated assumptions, not investment advice. Full method, research log, code (Python + R) and data are in the repository. Sources for market context: CNBC, Bloomberg, Motley Fool, Trefis, Benzinga, Equibles, EarningsWatcher, Investing.com, StoneX, OANDA (links in the report).</p></div>
     <div class="row rv" style="margin-top:16px;gap:10px">
@@ -449,6 +449,8 @@ function hideTip() { tip.style.opacity = 0; }
 const D = s => new Date(s + 'T00:00:00');
 const monthFmt = d => d.toLocaleDateString('en-GB', {month:'short', year:'2-digit'});
 const dayFmt = s => D(s).toLocaleDateString('en-GB', {day:'numeric', month:'short', year:'numeric'});
+const shortDay = s => D(s).toLocaleDateString('en-GB', {day:'numeric', month:'short'}) + (s.slice(0, 4) === '2026' ? '' : ' ' + s.slice(0, 4));
+const wkDay = s => D(s).toLocaleDateString('en-GB', {weekday:'short', day:'numeric', month:'short'}) + (s.slice(0, 4) === '2026' ? '' : ' ' + s.slice(0, 4));
 
 /* ---------------- charts ---------------- */
 function chartHistory() {
@@ -499,7 +501,7 @@ function chartFan(showPaths = true) {
   const leg = el('path', {d:pathD(fx, N.legacy_median.map(v => y(v))), fill:'none', stroke:css('--legacy'), 'stroke-width':1.6, 'stroke-dasharray':'5 4', class:'fadein'}, svg);
   const hp = el('path', {d:pathD(histC.map((_, i) => x(i)), histC.map(v => y(v))), fill:'none', stroke:css('--text-primary'), 'stroke-width':2}, svg);
   el('line', {x1:L, x2:W - R, y1:y(S0), y2:y(S0), stroke:css('--text-muted'), 'stroke-dasharray':'2 4'}, svg);
-  const ei = fd.indexOf('2026-11-18'); if (ei >= 0) { el('line', {x1:x(nh + ei), x2:x(nh + ei), y1:T, y2:H - B, stroke:css('--accent'), 'stroke-dasharray':'4 3'}, svg); el('text', {x:x(nh + ei) + 6, y:T + 12, class:'lbl', fill:css('--accent')}, svg).textContent = 'earnings reaction'; }
+  const ei = fd.indexOf(N.meta.next_reaction_date); if (ei >= 0) { el('line', {x1:x(nh + ei), x2:x(nh + ei), y1:T, y2:H - B, stroke:css('--accent'), 'stroke-dasharray':'4 3'}, svg); el('text', {x:x(nh + ei) + 6, y:T + 12, class:'lbl', fill:css('--accent')}, svg).textContent = 'earnings reaction'; }
   const lx = W - R + 6; const last = nf - 1;
   [['median', 3, 'lbl-strong'], ['95%', 5, 'lbl'], ['5%', 1, 'lbl'], ['99%', 6, 'lbl'], ['1%', 0, 'lbl']].forEach(([t, k, cl]) => el('text', {x:lx, y:q[k][last] + 4, class:cl}, svg).textContent = `${t} ${fmt$(N.fan.q[k][last])}`);
   el('text', {x:x(nh + 120), y:y(N.legacy_median[120]) - 10, class:'lbl', 'text-anchor':'middle'}, svg).textContent = 'legacy GBM median';
@@ -562,15 +564,17 @@ function chartEarnDist() {
   d.forEach((v, i) => { const mid = (e[i] + e[i + 1]) / 2; const r = el('rect', {x:x(e[i]) + 1, y:y(v), width:Math.max(bw, 1), height:y(0) - y(v), rx:2, fill:css(mid < 0 ? '--down' : '--up'), class:'grow'}, svg); r.style.animationDelay = (Math.abs(mid) * 2) + 's';
     r.addEventListener('mousemove', ev => showTip(`<b>${(e[i] * 100).toFixed(0)}% to ${(e[i + 1] * 100).toFixed(0)}%</b><br>${(v * 100).toFixed(2)}% of paths`, ev)); r.addEventListener('mouseleave', hideTip); });
   const g = el('g', {class:'ax'}, svg); [-0.3, -0.2, -0.1, 0, 0.1, 0.2, 0.3].forEach(t => el('text', {x:x(t), y:H - 8, 'text-anchor':'middle'}, g).textContent = (t > 0 ? '+' : '') + (t * 100) + '%');
-  [-E.options_implied_abs_move, E.options_implied_abs_move].forEach(v => el('line', {x1:x(v), x2:x(v), y1:T, y2:H - B, stroke:css('--text-primary'), 'stroke-dasharray':'4 3'}, svg));
-  el('text', {x:x(E.options_implied_abs_move) + 5, y:T + 10, class:'lbl'}, svg).textContent = `±${pct(E.options_implied_abs_move, 1)} implied`;
-  $('#earn-tiles').innerHTML = [[pct(E.model_mean_abs_move, 1), `mean absolute move (options: ${pct(E.options_implied_abs_move, 1)})`], [pct(E.p_move_gt_10pct), 'chance of a move > 10% either way'], [pct(E.p_up), 'chance the stock rises on the day']]
+  const ref = E.options_implied_abs_move ?? E.model_mean_abs_move, refL = E.options_implied_abs_move == null ? 'model mean' : 'implied';
+  [-ref, ref].forEach(v => el('line', {x1:x(v), x2:x(v), y1:T, y2:H - B, stroke:css('--text-primary'), 'stroke-dasharray':'4 3'}, svg));
+  el('text', {x:x(ref) + 5, y:T + 10, class:'lbl'}, svg).textContent = `±${pct(ref, 1)} ${refL}`;
+  $('#earn-tiles').innerHTML = [[pct(E.model_mean_abs_move, 1), E.options_implied_abs_move == null ? 'mean absolute move (12-quarter history)' : `mean absolute move (options: ${pct(E.options_implied_abs_move, 1)})`], [pct(E.p_move_gt_10pct), 'chance of a move > 10% either way'], [pct(E.p_up), 'chance the stock rises on the day']]
     .map(([v, l]) => `<div class="tile"><div class="big-num mono">${v}</div><div class="l">${l}</div></div>`).join('');
 }
 function updateScen() {
   const i = +$('#scen').value, s = N.earnings_scenarios[i]; const m = s.reaction;
   $('#scen-v').textContent = (m > 0 ? '+' : '') + (m * 100).toFixed(0) + '%';
-  $('#scen-story').textContent = s.scenario + ` → $${s.price_after_reaction.toFixed(0)} on 18 Nov`;
+  const near = (D(N.meta.next_reaction_date) - D(N.meta.valuation_date)) / 864e5 <= 10;
+  $('#scen-story').textContent = s.scenario + (near ? ` → $${s.price_after_reaction.toFixed(0)} on ${shortDay(N.meta.next_reaction_date)}` : ` (reaction on ${shortDay(N.meta.next_reaction_date)})`);
   $('#scen-m1').textContent = fmt$(s.med_21); $('#scen-m6').textContent = fmt$(s.med_126); $('#scen-m12').textContent = fmt$(s.med_252);
   $('#scen-prob').textContent = `Model probability of a reaction near this bucket: ${pct(s.bucket_probability)} · P(above $${S0.toFixed(2)} in 12 months | this reaction) = ${pct(s.p_up_252)}`;
   const c = $('#ch-scen'), W = 560, H = 190, L = 46, R = 74, T = 10, B = 24; const svg = svgBox(c, W, H); const sc = N.earnings_scenarios;
@@ -591,7 +595,7 @@ function chartEarnHist() {
     r.style.transformOrigin = v > 0 ? 'bottom' : 'top'; r.style.animationDelay = (i * 0.025) + 's';
     r.addEventListener('mousemove', ev => showTip(`<b>Report ${dayFmt(e.date)}</b><br>Next-day move <b>${(v > 0 ? '+' : '') + (v * 100).toFixed(1)}%</b><br><span class="k">EPS surprise</span> ${e.surprise == null ? '-' : e.surprise.toFixed(1) + '%'}`, ev)); r.addEventListener('mouseleave', hideTip); });
   const g = el('g', {class:'ax'}, svg); E.forEach((e, i) => { if (i === 0 || e.date.slice(0, 4) !== E[i - 1].date.slice(0, 4)) el('text', {x:x(i) + bw / 2, y:H - 10, 'text-anchor':'middle'}, g).textContent = e.date.slice(0, 4); });
-  const nx = x(E.length) - 6; el('text', {x:nx, y:T + 10, class:'lbl', 'text-anchor':'end'}, svg).textContent = 'next: 17 Nov 2026 →';
+  const nx = x(E.length) - 6; el('text', {x:nx, y:T + 10, class:'lbl', 'text-anchor':'end'}, svg).textContent = `next: ${dayFmt(N.meta.next_report_date)} →`;
 }
 
 const DRIFTS = [['A6_drift_00pct_zero', '0%', 'No expected return'], ['A6_drift_capm_prior', pct(N.calib.drift_capm, 1), 'CAPM prior'], ['A6_drift_30pct', '30%', 'Moderate'], ['M4_flagship', pct(N.calib.drift_mix) + ' ± ' + pct(N.calib.drift_mix_sd, 1), 'Flagship mixture'], ['A6_drift_sample_mean_no_shrink', pct(N.calib.drift_sample, 1), '10-year history, no shrinkage']];
@@ -661,7 +665,7 @@ function xcheck() {
 
 const ARCH = {
   garch:`<b>GJR-GARCH(1,1) with Student-t shocks.</b> Fitted on 10 years of returns with earnings days neutralised (they are modelled separately): α = ${N.calib.alpha}, γ = ${N.calib.gamma} (bad news raises volatility more), β = ${N.calib.beta}, ν = ${N.calib.nu}. Volatility today is <b>${pct(N.calib.vol_now)}</b>, decaying towards ${pct(N.calib.vol_lr)} with a half-life of about 20 days. R's rugarch reproduces Python's estimates to 3 decimal places.`,
-  earn:`<b>Scheduled, fat-tailed earnings jumps</b> (Student-t, 4 d.f.) land on the day after each report. The jump size for 17 Nov (${pct(N.calib.earn_next_scale, 1)}) is solved so that the model's average move equals the options-implied ±${pct(N.earnings_dist.options_implied_abs_move, 1)}; later reports use the 12-quarter average reaction (${pct(N.calib.earn_hist_scale, 1)}).`,
+  earn:`<b>Scheduled, fat-tailed earnings jumps</b> (Student-t, 4 d.f.) land on the day after each report. ${N.meta.implied_used ? `The jump size for ${shortDay(N.meta.next_report_date)} (${pct(N.calib.earn_next_scale, 1)}) is solved so that the model's average move equals the options-implied ±${pct(N.earnings_dist.options_implied_abs_move, 1)}; later reports use` : `No options quote exists yet for the next report (${shortDay(N.meta.next_report_date)}, estimated date), so every report uses`} the 12-quarter average reaction (${pct(N.calib.earn_hist_scale, 1)}).`,
   swan:`<b>Three compound-Poisson black swans</b>, each followed by a decaying volatility after-shock: systemic crash (λ = 0.12/yr, −20%), geopolitical/supply (0.04/yr, −45%), governance/regulatory (0.6/yr for 3 months, −10%). These are documented priors, ablated in the report. Jumps are compensated so the expected price is unchanged.`,
   drift:`<b>Shrinkage drift.</b> The 10-year mean (${pct(N.calib.drift_sample, 1)}/yr) is pulled towards CAPM (${pct(N.calib.drift_capm, 1)} = 4% + β ${N.calib.beta_spy} × 5%). Because the backtest could not separate prior SD 0.10 from 0.20, both posteriors are mixed equally: <b>${pct(N.calib.drift_mix, 1)} ± ${pct(N.calib.drift_mix_sd, 1)}</b>.`,
   unc:`<b>Parameter uncertainty in every path.</b> Each path draws its own drift from the posterior and its own GARCH parameters (ω, α, γ, β, ν) from the estimator's covariance. Paths stream in 50k chunks with independent PCG64 seeds: 1,000,000 × 252 days in about 30 s and 50 MB.`};
@@ -696,7 +700,22 @@ function fillText() {
     dm_p:(dm.p_value_hln ?? dm.p_value_normal).toFixed(3), m126:fmt$(f(126).q50), m252:fmt$(f(252).q50), d126:mon(126), d252:mon(252), pup252:pct(f(252).p_up),
     pup_capm:pct(ab('A6_drift_capm_prior').p_up), pup_nos:pct(ab('A6_drift_sample_mean_no_shrink').p_up), touch120:pct(N.risk.p_touch_below_120), mdd:pct(N.risk.mdd_median),
     earn_med:pct(N.earnings_dist.model_median_abs_move), scen_m12:fmt$(sc(-0.12).med_126), scen_p12:fmt$(sc(0.12).med_126)};
+  // Earnings context: before a report's reaction is in the price vs. just after it (within ~2 weeks)
+  const M = N.meta, sinceReac = (D(M.valuation_date) - D(M.last_reaction_date)) / 864e5, post = sinceReac >= 0 && sinceReac <= 14;
+  const lm = (M.last_reaction_move > 0 ? '+' : '−') + pct(Math.abs(M.last_reaction_move), 1);
+  Object.assign(V, {next_rep:shortDay(M.next_report_date), next_reac:shortDay(M.next_reaction_date),
+    hero_ctx:post ? `just after the ${shortDay(M.last_report_date)} earnings report (${shortDay(M.last_reaction_date)} reaction ${lm})`
+                  : `ahead of the next earnings report (${wkDay(M.next_report_date)})`,
+    earn_pill:post ? `${shortDay(M.last_reaction_date)} reaction ${lm} · next ${shortDay(M.next_report_date)}` : `${wkDay(M.next_report_date)}, after close`});
   $$('[data-v]').forEach(e => { if (V[e.dataset.v] !== undefined) e.textContent = V[e.dataset.v]; });
+  if (!M.implied_used) {
+    $('#earn-lead').innerHTML = `${post ? `The ${shortDay(M.last_report_date)} report is out: the stock moved <b>${lm}</b> on ${shortDay(M.last_reaction_date)}, and that move is now part of the price history. ` : ''}`
+      + `The next report is expected around <b>${wkDay(M.next_report_date)}</b> (estimated date). No options quote exists for it yet, so its jump size uses the 12-quarter average reaction of ${pct(N.calib.earn_hist_scale, 1)}. The panels below show what that report could do.`;
+    $('#wk-text').innerHTML = post ? `The stock moved <b>${lm}</b> on ${shortDay(M.last_reaction_date)} after the ${shortDay(M.last_report_date)} report; this run starts from the post-earnings close of $${S0.toFixed(2)}. The next report (~${shortDay(M.next_report_date)}) has a model median reaction of ~${V.earn_med}.`
+      : `The next report (~${shortDay(M.next_report_date)}) has a model median reaction of ~${V.earn_med}. A ±12% move shifts the 6-month median from ${V.scen_m12} to ${V.scen_p12}.`;
+  } else if (M.next_report_date !== '2026-11-17') {
+    $('#earn-lead').innerHTML = `Options price a <b>${V.implied}</b> move for the ${shortDay(M.next_report_date)} report. The model's own reaction distribution is calibrated to match that.`;
+  }
 }
 
 /* ---------------- deck engine ---------------- */

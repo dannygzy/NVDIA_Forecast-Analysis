@@ -45,7 +45,8 @@ def calibrate_all(cfg):
     regimes = cal.fit_regimes(r_ne)
     calday = D.trading_days_after(cfg["valuation_date"], cfg["horizon_days"], cfg["nyse_holidays"])
     steps = D.report_day_indices(cfg["valuation_date"], cfg["earnings"]["report_dates"], calday)
-    earnp = cal.fit_earnings(reac, cfg, garch.h0, steps)
+    upcoming = D.upcoming_reports(cfg["valuation_date"], cfg["earnings"]["report_dates"], calday)
+    earnp = cal.fit_earnings(reac, cfg, garch.h0, steps, upcoming)
     return dict(px=px, s0=s0, r=r, r10=r10, r_ne=r_ne, reac=reac, garch=garch, gres=gres, drift=drift,
                 merton=merton, regimes=regimes, earnp=earnp, calendar=calday)
 
@@ -125,7 +126,8 @@ def main():
     C["reac"].to_csv(OUT / "earnings_reactions.csv", index=False)
     log(f"S0={s0:.2f}  GARCH h0 vol(ann)={np.sqrt(C['garch'].h0 * 252):.3f}  persistence={C['garch'].persistence:.4f}  nu={C['garch'].nu:.2f}")
     log(f"Drift: sample={C['drift'].sample_mean_ann:.3f}+/-{C['drift'].sample_se_ann:.3f}  CAPM prior={C['drift'].capm_prior_ann:.3f}  posterior={C['drift'].post_mean_ann:.3f}+/-{C['drift'].post_sd_ann:.3f}")
-    log(f"Earnings steps={C['earnp'].report_steps}  next scale={C['earnp'].next_scale:.4f} hist scale={C['earnp'].hist_scale:.4f}")
+    log(f"Earnings steps={C['earnp'].report_steps}  next report={C['earnp'].next_report_date} (implied used: {C['earnp'].implied_used})  "
+        f"next scale={C['earnp'].next_scale:.4f} hist scale={C['earnp'].hist_scale:.4f}")
 
     rows, results = [], {}
     for i, (key, m) in enumerate(models.items()):

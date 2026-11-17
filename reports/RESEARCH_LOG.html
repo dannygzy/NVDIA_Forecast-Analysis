@@ -82,6 +82,8 @@ quoting</a></li>
 presentation</a></li>
 <li><a href="#e19--17-nov-2026-re-run-on-the-16-nov-close" id="toc-e19--17-nov-2026-re-run-on-the-16-nov-close">E19 · 17 Nov 2026:
 re-run on the 16 Nov close</a></li>
+<li><a href="#e20--18-nov-2026-daily-re-runs-for-earnings-week-automation" id="toc-e20--18-nov-2026-daily-re-runs-for-earnings-week-automation">E20
+· 18 Nov 2026: daily re-runs for earnings week (automation)</a></li>
 <li><a href="#e17--what-i-would-do-next" id="toc-e17--what-i-would-do-next">E17 · What I would do next</a></li>
 </ul></li>
 </ul>
@@ -945,6 +947,58 @@ move.</li>
 <li>Python vs R: within 0.26%.</li>
 <li>All 10 unit tests pass.</li>
 </ul>
+<h2 id="e20--18-nov-2026-daily-re-runs-for-earnings-week-automation">E20
+· 18 Nov 2026: daily re-runs for earnings week (automation)</h2>
+<p><strong>Goal.</strong> Re-run the full pipeline after every US close
+from 17 to 20 Nov, so that the forecast moves from &quot;earnings eve&quot; to
+&quot;post-earnings&quot; without hand edits.</p>
+<p><strong>Changes.</strong></p>
+<ul>
+<li><p><strong>[FIX] Partial sessions.</strong> During US trading hours
+Yahoo returns the live price as the last daily row. On 17 Nov (Singapore
+evening) this produced a &quot;17 Nov close&quot; of $153.44 that was really an
+intraday print. <code>fetch_data.py</code> now drops today&#39;s row until
+16:30 ET.</p></li>
+<li><p><strong>[FIX] The implied move is tied to one report.</strong>
+<code>next_report_implied_abs_move</code> used to apply to whichever
+report came next. Once the 17 Nov reaction is in the price, the next
+report is February 2027, and the November straddle must not be used for
+it. The config now names the report
+(<code>implied_move_report_date</code>). Python and R both fall back to
+the 12-quarter average reaction for a report with no quote. New unit
+test:
+<code>test_implied_move_switches_off_after_its_report</code>.</p></li>
+<li><p><strong>[FIX] Unsorted checkpoints.</strong>
+<code>earnings_scenarios.py</code> passed
+<code>[step, 21, 126, 252]</code> to the simulator, which needs
+ascending checkpoints. With the February report (step about 66), the
+21-day checkpoint would never have been recorded. The script now sorts
+the checkpoints and maps them by day.</p></li>
+<li><p><strong>Deck.</strong> The hero line, earnings pill, earnings
+slide, fan-chart marker, earnings-history label and &quot;This week&quot; card now
+read the next and last report from <code>data.js</code>. After the
+reaction they switch automatically to post-earnings wording.</p></li>
+<li><p><strong><code>python/daily_update.py</code>.</strong> Each run
+does the following:</p>
+<ol type="1">
+<li>fetches data and exits if there is no new completed session;</li>
+<li>archives the previous run to
+<code>outputs/archive/&lt;date&gt;/</code> and rolls
+<code>valuation_date</code>;</li>
+<li>runs tests, the Python 1M-path forecast, the backtest, the R engine,
+fable, the earnings scenarios and the deck build;</li>
+<li>appends <code>outputs/daily/history.csv</code>;</li>
+<li>regenerates the marked blocks in README.md and in this report, then
+re-renders the HTML.</li>
+</ol>
+<p>Narrative text and commits stay manual (a scheduled task does them
+each morning, Singapore time).</p></li>
+</ul>
+<p><strong>Check.</strong> I ran a scratch copy with the valuation date
+set to 18 Nov and 100k paths. In both Python and R the next jump moved
+to step 66 (25 Feb 2027) with the historical scale of 5.46%. I inspected
+the deck in the post-earnings state in a browser, and there were no
+console errors.</p>
 <h2 id="e17--what-i-would-do-next">E17 · What I would do next</h2>
 <ol type="1">
 <li><strong>Panel validation</strong> of the drift prior and the
