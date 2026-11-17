@@ -156,7 +156,10 @@ def main():
         all_time_high=float(C["px"].max()),
     )
     d = f["daily"]
-    jump = d[:, 2] - d[:, 1]   # day-3 move includes the earnings reaction
+    # move on the first earnings-reaction day (step k is column k-1; a step-1 reaction starts from S0)
+    k = int(C["earnp"].report_steps[0])
+    jump = d[:, k - 1] - (d[:, k - 2] if k >= 2 else np.log(s0))
+    risk["earnings_reaction_step"] = k
     risk["post_earnings_day_abs_move_median"] = float(np.median(np.abs(np.expm1(jump))))
     risk["p_252_up_given_positive_reaction"] = float((np.exp(d[jump > 0, -1]) > s0).mean())
     risk["p_252_up_given_negative_reaction"] = float((np.exp(d[jump <= 0, -1]) > s0).mean())

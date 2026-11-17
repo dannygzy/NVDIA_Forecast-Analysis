@@ -1,6 +1,6 @@
 # NVIDIA (NVDA) Share-Price Forecasting: 1,000,000-Path Monte Carlo in Python & R
 
-A research-grade stochastic forecast of NVDA, from the **13 November 2026** close of **$162.85** out to 12 months.
+A research-grade stochastic forecast of NVDA, 12 months ahead. **Latest run: 16 November 2026 close of $156.14**, on the eve of the 17 Nov earnings report. The original 13 Nov run is archived in `outputs/archive/2026-11-13/`.
 
 * **Engines:** two independent implementations (Python and R), each simulating 1,000,000 paths.
 * **Volatility:** GJR-GARCH-t for clustering and the leverage effect.
@@ -15,19 +15,25 @@ A research-grade stochastic forecast of NVDA, from the **13 November 2026** clos
 | [**reports/RESEARCH_LOG.md**](reports/RESEARCH_LOG.md) | Chronological log of every step, trial, error and fix |
 | `NVDA_analysis_report.Rmd`, `NVDIA_Project.R`, `*.docx` | The original 2025 study this work extends (kept unchanged) |
 
-## Headline (flagship model v3, 1,000,000 paths)
+## Headline (flagship model v3, 1,000,000 paths, run on the 16 Nov 2026 close)
 
-| Horizon | Median | 90% interval | P(price above today)* |
+| Horizon | Median | 90% interval | P(price above $156.14)* |
 |---|---|---|---|
-| 1 month (15 Dec 2026) | $165 | $111 – $232 | 52% |
-| 6 months (18 May 2027) | $182 | $80 – $340 | 61% |
-| 12 months (16 Nov 2027) | $202 | $65 – $482 | 64% |
+| 1 month (16 Dec 2026) | $158 | $108 – $220 | 53% |
+| 6 months (19 May 2027) | $174 | $77 – $324 | 61% |
+| 12 months (17 Nov 2027) | $192 | $61 – $461 | 64% |
 
-\*Conditional on the drift assumption (33% ± 12.5% a year). Under a pure CAPM drift, the 12-month P(up) is 52%; with no shrinkage of the 10-year history, 77%.
+\*Conditional on the drift assumption (33% ± 12.4% a year). Under a pure CAPM drift, the 12-month P(up) is 52%; with no shrinkage of the 10-year history, 77%.
+
+**17 Nov earnings (after the close):**
+
+* Options price about a ±8.5% move, and the model is calibrated to match it.
+* There is a 31% chance of a move larger than 10% either way.
+* Depending on the reaction (−20% to +20%), the 6-month median ranges from $140 to $211.
 
 **12-month path risk:**
 
-* 46% probability of touching $120;
+* 51% probability of touching $120;
 * median drawdown of 39%;
 * 35% probability of a black-swan event (23% governance/regulatory, 15% systemic or geopolitical).
 

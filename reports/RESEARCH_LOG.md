@@ -275,6 +275,28 @@ v3's R engine failed with `vcov(fit)[pn, pn]: no 'dimnames' attribute`.
   * port 8765 was already taken by an unrelated local server, so testing moved to port 8799.
 * **Verified:** desktop light and dark themes, 375 px phone width (no horizontal overflow), the scenario slider, and the probability calculator (touch-$120 = 46%, matching the report).
 
+## E19 · 17 Nov 2026: re-run on the 16 Nov close
+
+**Data.** Refreshed through 16 Nov (NVDA close $156.14, −4.1%). The run happened before the US open on 17 Nov, so no partial 17 Nov bar was used.
+
+**Inputs changed.**
+
+* `valuation_date`: 2026-11-13 → 2026-11-16.
+* `next_report_implied_abs_move`: 0.096 → 0.085. Report-specific estimates on 16–17 Nov were Cboe ~8%, BigGo 8.27% and TipRanks 8.83%. A 10.3% Nov-20-expiry straddle was excluded because it spans extra trading days.
+* The 13 Nov outputs were archived to `outputs/archive/2026-11-13/`.
+
+**[ERROR] → [FIX]** `run_forecast.py` hard-coded the earnings reaction as day 3 (`d[:, 2] - d[:, 1]`), which was correct only for the 13 Nov valuation. With the reaction on day 2, the median earnings-day move came out as 2.5% and the conditional P(up) figures were misaligned. It now reads the step from the calibrated earnings calendar, giving a median move of 6.5% and P(up in 12m) of 70% after a positive reaction vs 59% after a negative one. No other output was affected: the simulation itself always used the calibrated steps.
+
+**Presentation.** Hard-coded 13 Nov numbers in the slide text (−32%, $162.85, ±9.6%, the conclusion figures) were replaced with values read from `docs/data.js`, so future re-runs update the deck automatically. Verified: no empty fields and no console errors.
+
+**Results.** See the "Latest update" section at the top of the report.
+
+* Medians fell about 4%, in proportion to the price.
+* P(touch $120) rose from 46% to 51%.
+* The earnings mean absolute move of 8.5% matches the new implied move.
+* Python vs R: within 0.26%.
+* All 10 unit tests pass.
+
 ## E17 · What I would do next
 
 1. **Panel validation** of the drift prior and the dispersion: the same pipeline on the 30 largest SMH constituents. This avoids tuning on one realised winner.

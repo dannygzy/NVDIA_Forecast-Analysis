@@ -80,6 +80,8 @@ quoting</a></li>
 <li><a href="#e18--16-nov-2026-earnings-eve-analysis-and-the-interactive-presentation" id="toc-e18--16-nov-2026-earnings-eve-analysis-and-the-interactive-presentation">E18
 · 16 Nov 2026: earnings-eve analysis and the interactive
 presentation</a></li>
+<li><a href="#e19--17-nov-2026-re-run-on-the-16-nov-close" id="toc-e19--17-nov-2026-re-run-on-the-16-nov-close">E19 · 17 Nov 2026:
+re-run on the 16 Nov close</a></li>
 <li><a href="#e17--what-i-would-do-next" id="toc-e17--what-i-would-do-next">E17 · What I would do next</a></li>
 </ul></li>
 </ul>
@@ -904,6 +906,44 @@ moved to port 8799.</li>
 <li><strong>Verified:</strong> desktop light and dark themes, 375 px
 phone width (no horizontal overflow), the scenario slider, and the
 probability calculator (touch-$120 = 46%, matching the report).</li>
+</ul>
+<h2 id="e19--17-nov-2026-re-run-on-the-16-nov-close">E19 · 17 Nov 2026:
+re-run on the 16 Nov close</h2>
+<p><strong>Data.</strong> Refreshed through 16 Nov (NVDA close $156.14,
+−4.1%). The run happened before the US open on 17 Nov, so no partial 17
+Nov bar was used.</p>
+<p><strong>Inputs changed.</strong></p>
+<ul>
+<li><code>valuation_date</code>: 2026-11-13 → 2026-11-16.</li>
+<li><code>next_report_implied_abs_move</code>: 0.096 → 0.085.
+Report-specific estimates on 16–17 Nov were Cboe ~8%, BigGo 8.27% and
+TipRanks 8.83%. A 10.3% Nov-20-expiry straddle was excluded because it
+spans extra trading days.</li>
+<li>The 13 Nov outputs were archived to
+<code>outputs/archive/2026-11-13/</code>.</li>
+</ul>
+<p><strong>[ERROR] → [FIX]</strong> <code>run_forecast.py</code>
+hard-coded the earnings reaction as day 3
+(<code>d[:, 2] - d[:, 1]</code>), which was correct only for the 13 Nov
+valuation. With the reaction on day 2, the median earnings-day move came
+out as 2.5% and the conditional P(up) figures were misaligned. It now
+reads the step from the calibrated earnings calendar, giving a median
+move of 6.5% and P(up in 12m) of 70% after a positive reaction vs 59%
+after a negative one. No other output was affected: the simulation
+itself always used the calibrated steps.</p>
+<p><strong>Presentation.</strong> Hard-coded 13 Nov numbers in the slide
+text (−32%, $162.85, ±9.6%, the conclusion figures) were replaced with
+values read from <code>docs/data.js</code>, so future re-runs update the
+deck automatically. Verified: no empty fields and no console errors.</p>
+<p><strong>Results.</strong> See the &quot;Latest update&quot; section at the top
+of the report.</p>
+<ul>
+<li>Medians fell about 4%, in proportion to the price.</li>
+<li>P(touch $120) rose from 46% to 51%.</li>
+<li>The earnings mean absolute move of 8.5% matches the new implied
+move.</li>
+<li>Python vs R: within 0.26%.</li>
+<li>All 10 unit tests pass.</li>
 </ul>
 <h2 id="e17--what-i-would-do-next">E17 · What I would do next</h2>
 <ol type="1">

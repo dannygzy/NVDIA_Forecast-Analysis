@@ -6,6 +6,61 @@
 
 ---
 
+## Latest update: re-run on the 16 November 2026 close (earnings eve)
+
+The full pipeline (Python 1M paths, backtest, R engine, fable, earnings scenarios) was re-run on 17 Nov 2026, before the US open, with two inputs changed and **no model changes**:
+
+* **Valuation:** the 16 Nov close of **$156.14**, down 4.1% on the day and 35% from the $239.24 high.
+* **Options-implied earnings move:** cut from 9.6% to **8.5%**, the middle of the report-specific estimates on 16–17 Nov ([Cboe via Invezz](https://invezz.com/news/2026/11/17/nvidia-stock-faces-a-300-billion-earnings-gamble-as-options-signal-8-swing/) ~8%, [BigGo](https://finance.biggo.com/news/e3955735-3864-4d91-9410-1bb343753cb8) 8.27%, [TipRanks](https://www.tipranks.com/news/article/nvidia-reports-q3-earnings-tomorrow-options-traders-brace-for-an-8-83-move-in-nvda-stock) 8.83%).
+
+The report is still pending (after the close on 17 Nov), so its reaction now lands on **step 2** (18 Nov).
+
+**Flagship forecast (1,000,000 paths), compared with the 13 Nov run:**
+
+| Horizon | Median (13 Nov run) | **Median (16 Nov run)** | 90% interval | P(above $156.14) |
+|---|---|---|---|---|
+| 1 month (16 Dec 2026) | $164.9 | **$158.4** | $107.9 – $219.7 | 52.9% |
+| 3 months (18 Feb 2027) | $172.1 | **$165.0** | $90.0 – $263.1 | 57.4% |
+| 6 months (19 May 2027) | $181.8 | **$174.2** | $76.6 – $324.4 | 60.6% |
+| 12 months (17 Nov 2027) | $201.6 | **$192.4** | $61.4 – $460.8 | 64.2% |
+
+**What changed:**
+
+* **Medians moved down about 4%,** in line with the lower starting price. Relative to the new price, the distribution is essentially unchanged, because the drift (32.9% ± 12.4%) and the volatility state (conditional vol 69%; 96% probability of the stress regime) barely moved.
+* **Path risk rose,** because the stock starts closer to the thresholds:
+  * P(touch $120 within 12 months): 46% → **51%**;
+  * P(touch $100): 29% → 33%;
+  * median drawdown 39%;
+  * P(any black-swan event): 35%.
+* **The earnings event:**
+  * the model's mean absolute move is **8.5%**, matching the implied move;
+  * median move 6.5%;
+  * P(\|move\| > 10%) = 31%;
+  * 5–95% range −17% to +19%.
+* **Conditional on the earnings reaction (6-month median, P(up in 12m)):**
+
+| −20% | −12% | −6% | 0% | +6% | +12% | +20% |
+|---|---|---|---|---|---|---|
+| $140, 50% | $154, 56% | $165, 61% | $175, 65% | $186, 68% | $196, 72% | $211, 75% |
+
+* **Drift scenarios (12-month median, P(up)):**
+  * 0% drift: $139, 41%;
+  * CAPM: $161, 52%;
+  * 30%: $188, 63%;
+  * no shrinkage: $240, 77%.
+* **Validation:** unchanged.
+  * Backtest: 1-month 90% coverage 90.6%; 6-month coverage 79%; HLN-DM p = 0.006 vs the calibrated GBM.
+  * Python vs R: within 0.26%.
+  * fable 6-month medians: ETS $144, combination $175, ARIMA $194, vs MC $174.
+
+![Fan chart, 16 Nov run](../outputs/figures/fig03_fan_chart.png)
+
+![Earnings scenarios, 16 Nov run](../outputs/figures/fig11_earnings_scenarios.png)
+
+**Next step:** after the reaction on 18 Nov, set `valuation_date` to 2026-11-18 and remove the 17 Nov report from `earnings.report_dates`. Then run the "Run full pipeline" task. The remaining sections below document the original 13 Nov study, with figures from `outputs/archive/2026-11-13/`.
+
+---
+
 ## Abstract
 
 We forecast the 1-, 3-, 6- and 12-month distribution of NVIDIA's share price immediately after a 32% drawdown. The drawdown was triggered by an AI-capex scare and by the resignation of the company's founding CEO amid a board probe, and it comes two trading days before the first earnings report under interim leadership.
@@ -67,7 +122,7 @@ The 2025 Investing.com file ended on 15 July 2025 and was superseded. The 2025 e
 * the "1M-path" block simulated 1.45 years instead of 1 (`n_days = 365` with `dt = 1/252`);
 * the start price was a Prophet forecast, not an observed price.
 
-![Price history](../outputs/figures/fig01_price_history.png)
+![Price history](../outputs/archive/2026-11-13/figures/fig01_price_history.png)
 
 *Figure 1. NVDA adjusted price (log scale) and drawdowns. The current −32% drawdown is the deepest since the 2022 bear market.*
 
@@ -180,7 +235,7 @@ Everything except the drift is held at the flagship specification; 250k paths pe
 | 126d | 18 May 2027 | 192.7 | 80.2 | 136.6 | **181.8** | 235.8 | 340.0 | 60.7% | 14.7% | $105 |
 | 252d | 16 Nov 2027 | 229.0 | 64.7 | 135.0 | **201.6** | 290.7 | 481.9 | 64.4% | 17.6% | $120 |
 
-![Fan chart](../outputs/figures/fig03_fan_chart.png)
+![Fan chart](../outputs/archive/2026-11-13/figures/fig03_fan_chart.png)
 
 *Figure 2. Flagship fan chart: 1–99%, 5–95% and 25–75% bands, with 25 sample paths. Dotted lines mark earnings dates. Note the immediate widening at the 18 Nov earnings reaction and the long left tail from black-swan paths.*
 
@@ -200,7 +255,7 @@ Everything except the drift is held at the flagship specification; 250k paths pe
 | Median absolute move on 18 Nov (earnings reaction) | 7.4% |
 | P(up at 12 months), if the earnings reaction is positive vs negative | 70.7% vs 58.6% |
 
-![Tail risk](../outputs/figures/fig07_tail_risk.png)
+![Tail risk](../outputs/archive/2026-11-13/figures/fig07_tail_risk.png)
 
 *Figure 3. Left: maximum drawdown within 12 months. Right: 12-month price, conditional on a black-swan event occurring or not.*
 
@@ -214,7 +269,7 @@ Everything except the drift is held at the flagship specification; 250k paths pe
 | M3 Regime-switching | 116.1 | 179.4 | 95.1 – 332.4 | 199.4 | 84.6 – 462.0 |
 | **M4 Flagship** | **111.4** | **181.8** | **80.2 – 340.0** | **201.6** | **64.7 – 481.9** |
 
-![Terminal distributions](../outputs/figures/fig04_terminal_6m.png)
+![Terminal distributions](../outputs/archive/2026-11-13/figures/fig04_terminal_6m.png)
 
 *Figure 4. 6-month terminal distributions. M1–M4 share the same mean (≈ $192.6) by construction and differ in shape.*
 
@@ -222,7 +277,7 @@ The legacy model's median lands close to the flagship's, but for the wrong reaso
 
 ### 4.4 Earnings
 
-![Earnings](../outputs/figures/fig06_earnings.png)
+![Earnings](../outputs/archive/2026-11-13/figures/fig06_earnings.png)
 
 *Figure 5. Left: next-day reactions to all 47 reports. Right: event-study regression of the reaction on EPS surprise.*
 
@@ -261,7 +316,7 @@ The legacy model's median lands close to the flagship's, but for the wrong reaso
 | +12% (beat-and-raise) | $182 | 11% | $186 | $205 [92–371] | $227 | 72% | 33% |
 | +20% (blow-out, relief rally) | $195 | 9% | $200 | $220 [98–399] | $244 | 76% | 27% |
 
-![Earnings scenarios](../outputs/figures/fig11_earnings_scenarios.png)
+![Earnings scenarios](../outputs/archive/2026-11-13/figures/fig11_earnings_scenarios.png)
 
 *Figure 5b. Left: the model's distribution of the 18 Nov move. Right: conditional medians and the 6-month 5–95% band for each assumed reaction.*
 
@@ -310,7 +365,7 @@ Diebold-Mariano tests on CRPS, with HLN small-sample correction:
 * M4 vs M1 at 126 days: **p = 0.007**. At 21 days: p = 0.057.
 * M4 vs M0: not significant (p = 0.17 at 21 days, p = 0.33 at 126 days).
 
-![PIT](../outputs/figures/fig08_backtest_pit.png)
+![PIT](../outputs/archive/2026-11-13/figures/fig08_backtest_pit.png)
 
 *Figure 6. PIT histograms. At 21 days the flagship is close to uniform. At 6 months the 90% band is too narrow on both sides (6.3% / 14.6% outside vs 5% / 5% expected), with an upside tilt from the 2023–24 AI re-rating. With about 16 independent 6-month windows, the 79% coverage has a bootstrap CI of 70–90%, so the shortfall is borderline.*
 
@@ -331,7 +386,7 @@ The R engine (`R/nvda_mc_engine.R`) re-estimates everything natively: rugarch, i
 | Walk-forward CRPS (6m) | 0.263 | **0.234** | 0.235 | 0.230 | 0.229 |
 | Walk-forward 90% coverage | 80% | 79% | 80% | 80% | 82% |
 
-![fable](../outputs/figures/fig10_fable_crosscheck.png)
+![fable](../outputs/archive/2026-11-13/figures/fig10_fable_crosscheck.png)
 
 *Figure 7. Medians and 90% intervals: MC flagship vs fable models.*
 
