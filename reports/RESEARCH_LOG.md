@@ -316,6 +316,8 @@ v3's R engine failed with `vcov(fit)[pn, pn]: no 'dimnames' attribute`.
 
   Narrative text and commits stay manual (a scheduled task does them each morning, Singapore time).
 
+  **Update (18 Nov):** the schedule was extended from earnings week to every weekday (07:30 SGT, Mon–Fri). Because the runs are now open-ended, the per-run archive keeps tables, logs, deck data and the exact config but not the figures (about 0.5 MB instead of 1.7 MB a day). Figures are reproducible from the archived config and the fixed seed.
+
 **Check.** I ran a scratch copy with the valuation date set to 18 Nov and 100k paths. In both Python and R the next jump moved to step 66 (25 Feb 2027) with the historical scale of 5.46%. I inspected the deck in the post-earnings state in a browser, and there were no console errors.
 
 ## E17 · What I would do next

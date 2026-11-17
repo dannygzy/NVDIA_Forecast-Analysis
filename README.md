@@ -1,6 +1,6 @@
 # NVIDIA (NVDA) Share-Price Forecasting: 1,000,000-Path Monte Carlo in Python & R
 
-A research-grade stochastic forecast of NVDA, 12 months ahead, **re-run after every close during the week of the 17 Nov 2026 earnings report** (`python/daily_update.py`). Every previous run is archived in `outputs/archive/<valuation date>/`, and the run history is in `outputs/daily/history.csv`.
+A research-grade stochastic forecast of NVDA, 12 months ahead, **re-run automatically every weekday on the latest US close** (`python/daily_update.py`, 07:30 Singapore time Mon–Fri, so Friday's close is picked up on Monday). Every previous run's tables, deck data and config are archived in `outputs/archive/<valuation date>/`, and the run history is in `outputs/daily/history.csv`.
 
 * **Engines:** two independent implementations (Python and R), each simulating 1,000,000 paths.
 * **Volatility:** GJR-GARCH-t for clustering and the leverage effect.

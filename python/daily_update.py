@@ -101,8 +101,11 @@ def archive(vdate):
     if dst.exists():
         log(f"archive {dst.relative_to(ROOT)} already exists; skipping")
         return
-    for sub in ("figures", "r"):
-        shutil.copytree(OUT / sub, dst / sub)
+    # Tables, logs, deck data and the exact config only (~0.5 MB). Figures are not archived: they are
+    # reproducible bit-for-bit from the archived config + fixed seed, and would add ~1.2 MB a day to git.
+    shutil.copytree(OUT / "r", dst / "r")
+    (dst / "config").mkdir()
+    shutil.copy2(CFG, dst / "config" / CFG.name)
     (dst / "python").mkdir(parents=True)
     for p in (OUT / "python").iterdir():
         if p.is_file() and p.suffix != ".npz":
