@@ -320,6 +320,22 @@ v3's R engine failed with `vcov(fit)[pn, pn]: no 'dimnames' attribute`.
 
 **Check.** I ran a scratch copy with the valuation date set to 18 Nov and 100k paths. In both Python and R the next jump moved to step 66 (25 Feb 2027) with the historical scale of 5.46%. I inspected the deck in the post-earnings state in a browser, and there were no console errors.
 
+## E21 · 18 Nov 2026: daily re-run on the 17 Nov close, and two bugs found by the first automated run
+
+**What happened.** The first scheduled run (09:26 SGT) archived the 16 Nov run and rolled the valuation date. It then crashed in `run_forecast.py` with "Axis limits cannot be NaN". It pushed nothing but left a half-updated working tree.
+
+* **[ERROR → FIX] Blank-price rows.** Yahoo had published a 17 Nov row with volume but empty OHLC. The 16:30 ET partial-session guard did not catch it, because the row was dated correctly. `fetch_data.py`, `data.load_prices` and both R loaders now drop rows with a missing close.
+* **[ERROR → FIX] Reaction on step 1.** With valuation on the report day (17 Nov), the reaction is step 1. `earnings_scenarios.py` asked the simulator for checkpoint 0, which never exists, so the earnings-day distribution came out NaN (mean |move| NaN, P(>10%) 0). It now uses S0 as the base when the step is 1, and it asserts that every move is finite. `run_forecast.py` already handled step 1 correctly (E19 fix).
+* **[FIX] Generated README table header** was missing a column separator.
+* **New: `python/build_standalone.py`.** The user reported that the files would not open. The deck (`docs/index.html`) loads `docs/data.js` and links to Markdown, so opened alone (download, attachment, GitHub view) it is blank. GitHub Pages is not available for this private repository on a free plan. The new script writes `deliverables/` with the following:
+  * a one-file deck with the data inlined;
+  * the self-contained report and log HTML;
+  * a PDF of the report.
+
+  `daily_update.py` now runs it every day.
+
+**Re-run (manual, 14:32 SGT).** The valuation date is 17 Nov 2026 (close $155.46) and the next report is 17 Nov (implied 8.5%, step 1). Flagship medians are $157.7, $173.7 and $191.4 at 1, 6 and 12 months, with P(up at 12 months) of 64.1%. Python vs R max relative difference: 0.55%. The scheduled task had appended an estimated 2027-11-17 report date (task step 2a); I kept it.
+
 ## E17 · What I would do next
 
 1. **Panel validation** of the drift prior and the dispersion: the same pipeline on the 30 largest SMH constituents. This avoids tuning on one realised winner.

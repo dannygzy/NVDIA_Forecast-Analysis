@@ -1,6 +1,6 @@
 {
   "_comment": "Single source of truth for BOTH the Python and R engines. Values marked 'prior' are expert-judgement inputs (documented in reports/RESEARCH_LOG.md); everything else is estimated from data at run time.",
-  "valuation_date": "2026-11-16",
+  "valuation_date": "2026-11-17",
   "ticker": "NVDA",
   "n_paths": 1000000,
   "chunk_size": 50000,
@@ -18,7 +18,7 @@
 
   "earnings": {
     "_comment": "Scheduled jumps. Reports are after the close, so the jump lands on the NEXT trading day's close. Future dates are estimates from NVIDIA's usual late-Feb/May/Aug cadence.",
-    "report_dates": ["2026-11-17", "2027-02-24", "2027-05-26", "2027-08-25"],
+    "report_dates": ["2026-11-17", "2027-02-24", "2027-05-26", "2027-08-25", "2027-11-17"],
     "next_report_implied_abs_move": 0.085,
     "implied_move_report_date": "2026-11-17",
     "_implied_move_rule": "The implied move applies only while implied_move_report_date is the next report not yet reflected in the price; afterwards the next report uses the 12-quarter historical scale.",

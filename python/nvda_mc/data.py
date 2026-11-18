@@ -28,7 +28,7 @@ def load_prices(ticker: str = "nvda", upto: str | None = None) -> pd.Series:
     """Split/dividend-adjusted daily close."""
     name = {"nvda": "nvda_daily_yf.csv", "spy": "SPY_daily_yf.csv", "vix": "VIX_daily_yf.csv", "smh": "SMH_daily_yf.csv"}[ticker]
     s = _read_yf(DATA / name)["Close"].astype(float)
-    s = s[~s.index.duplicated(keep="last")]
+    s = s[~s.index.duplicated(keep="last")].dropna()   # blank-price rows are not closes
     if upto is not None:
         s = s.loc[: pd.Timestamp(upto)]
     return s

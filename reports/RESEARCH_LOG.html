@@ -84,6 +84,9 @@ presentation</a></li>
 re-run on the 16 Nov close</a></li>
 <li><a href="#e20--18-nov-2026-daily-re-runs-for-earnings-week-automation" id="toc-e20--18-nov-2026-daily-re-runs-for-earnings-week-automation">E20
 · 18 Nov 2026: daily re-runs for earnings week (automation)</a></li>
+<li><a href="#e21--18-nov-2026-daily-re-run-on-the-17-nov-close-and-two-bugs-found-by-the-first-automated-run" id="toc-e21--18-nov-2026-daily-re-run-on-the-17-nov-close-and-two-bugs-found-by-the-first-automated-run">E21
+· 18 Nov 2026: daily re-run on the 17 Nov close, and two bugs found by
+the first automated run</a></li>
 <li><a href="#e17--what-i-would-do-next" id="toc-e17--what-i-would-do-next">E17 · What I would do next</a></li>
 </ul></li>
 </ul>
@@ -1005,6 +1008,49 @@ set to 18 Nov and 100k paths. In both Python and R the next jump moved
 to step 66 (25 Feb 2027) with the historical scale of 5.46%. I inspected
 the deck in the post-earnings state in a browser, and there were no
 console errors.</p>
+<h2 id="e21--18-nov-2026-daily-re-run-on-the-17-nov-close-and-two-bugs-found-by-the-first-automated-run">E21
+· 18 Nov 2026: daily re-run on the 17 Nov close, and two bugs found by
+the first automated run</h2>
+<p><strong>What happened.</strong> The first scheduled run (09:26 SGT)
+archived the 16 Nov run and rolled the valuation date. It then crashed
+in <code>run_forecast.py</code> with &quot;Axis limits cannot be NaN&quot;. It
+pushed nothing but left a half-updated working tree.</p>
+<ul>
+<li><p><strong>[ERROR → FIX] Blank-price rows.</strong> Yahoo had
+published a 17 Nov row with volume but empty OHLC. The 16:30 ET
+partial-session guard did not catch it, because the row was dated
+correctly. <code>fetch_data.py</code>, <code>data.load_prices</code> and
+both R loaders now drop rows with a missing close.</p></li>
+<li><p><strong>[ERROR → FIX] Reaction on step 1.</strong> With valuation
+on the report day (17 Nov), the reaction is step 1.
+<code>earnings_scenarios.py</code> asked the simulator for checkpoint 0,
+which never exists, so the earnings-day distribution came out NaN (mean
+|move| NaN, P(&gt;10%) 0). It now uses S0 as the base when the step is
+1, and it asserts that every move is finite.
+<code>run_forecast.py</code> already handled step 1 correctly (E19
+fix).</p></li>
+<li><p><strong>[FIX] Generated README table header</strong> was missing
+a column separator.</p></li>
+<li><p><strong>New: <code>python/build_standalone.py</code>.</strong>
+The user reported that the files would not open. The deck
+(<code>docs/index.html</code>) loads <code>docs/data.js</code> and links
+to Markdown, so opened alone (download, attachment, GitHub view) it is
+blank. GitHub Pages is not available for this private repository on a
+free plan. The new script writes <code>deliverables/</code> with the
+following:</p>
+<ul>
+<li>a one-file deck with the data inlined;</li>
+<li>the self-contained report and log HTML;</li>
+<li>a PDF of the report.</li>
+</ul>
+<p><code>daily_update.py</code> now runs it every day.</p></li>
+</ul>
+<p><strong>Re-run (manual, 14:32 SGT).</strong> The valuation date is 17
+Nov 2026 (close $155.46) and the next report is 17 Nov (implied 8.5%,
+step 1). Flagship medians are $157.7, $173.7 and $191.4 at 1, 6 and 12
+months, with P(up at 12 months) of 64.1%. Python vs R max relative
+difference: 0.55%. The scheduled task had appended an estimated
+2027-11-17 report date (task step 2a); I kept it.</p>
 <h2 id="e17--what-i-would-do-next">E17 · What I would do next</h2>
 <ol type="1">
 <li><strong>Panel validation</strong> of the drift prior and the

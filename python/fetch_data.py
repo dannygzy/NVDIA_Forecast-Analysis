@@ -21,6 +21,9 @@ for sym, fn in [("NVDA", "nvda_daily_yf.csv"), ("SPY", "SPY_daily_yf.csv"), ("^V
     h = yf.Ticker(sym).history(start="2015-01-01", auto_adjust=True)
     if len(h) and h.index[-1].date() == now_et.date() and not session_done:
         h = h.iloc[:-1]
+    # Yahoo sometimes publishes a row with volume but blank prices shortly after the close
+    # (seen for 17 Nov 2026); such a row is not a usable close.
+    h = h.dropna(subset=["Close"])
     h.to_csv(DATA / fn)
     print(f"{sym}: {len(h)} rows, last {h.index[-1].date()}")
 

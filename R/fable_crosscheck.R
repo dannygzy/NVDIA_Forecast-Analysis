@@ -20,7 +20,7 @@ dir.create("outputs/r", showWarnings = FALSE, recursive = TRUE)
 
 px <- read.csv("data/nvda_daily_yf.csv", stringsAsFactors = FALSE)
 px$Date <- as.Date(substr(px$Date, 1, 10))
-px <- px[!duplicated(px$Date, fromLast = TRUE) & px$Date <= as.Date(cfg$valuation_date), ]
+px <- px[!duplicated(px$Date, fromLast = TRUE) & !is.na(px$Close) & px$Date <= as.Date(cfg$valuation_date), ]
 px <- px[order(px$Date), ]
 S0 <- tail(px$Close, 1)
 

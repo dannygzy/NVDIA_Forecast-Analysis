@@ -68,9 +68,15 @@ def main():
     rep_lbl = pd.Timestamp(ep.next_report_date).strftime("%d %b %Y").lstrip("0")
     reac_lbl = pd.Timestamp(ep.next_reaction_date).strftime("%d %b").lstrip("0")
 
-    # 1. model-implied distribution of the reaction (1M paths, 3 days)
-    res = S.run(flag, 1_000_000, 50_000, step, [step - 1, step], s0, seed + 777)
-    move = res["cp"][:, 1] / res["cp"][:, 0] - 1
+    # 1. model-implied distribution of the reaction-day move (1M paths). When the reaction is on
+    # step 1 (valuation on the report day) there is no "day 0" checkpoint: the base is S0 itself.
+    if step >= 2:
+        res = S.run(flag, 1_000_000, 50_000, step, [step - 1, step], s0, seed + 777)
+        move = res["cp"][:, 1] / res["cp"][:, 0] - 1
+    else:
+        res = S.run(flag, 1_000_000, 50_000, step, [step], s0, seed + 777)
+        move = res["cp"][:, 0] / s0 - 1
+    assert np.isfinite(move).all(), "non-finite earnings moves"
     dist = dict(
         report_date=ep.next_report_date, reaction_date=ep.next_reaction_date, reaction_step=step,
         options_implied_abs_move=implied, implied_used=bool(ep.implied_used),

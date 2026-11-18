@@ -12,60 +12,42 @@
 | Valuation close | Price | 1-month median | 6-month median | 12-month median | 12-month P(up) | P(touch $120) | Next report modelled |
 |---|---|---|---|---|---|---|---|
 | 16 Nov 2026 | $156.14 | $158.4 | $174.2 | $192.4 | 64.2% | 51% | 17 Nov 2026 |
+| 17 Nov 2026 | $155.46 | $157.7 | $173.7 | $191.4 | 64.1% | 51% | 17 Nov 2026 |
 <!-- DAILY-RERUNS:END -->
 
-## Latest update: re-run on the 16 November 2026 close (earnings eve)
+## Latest update: re-run on the 17 November 2026 close (report day)
 
-The full pipeline (Python 1M paths, backtest, R engine, fable, earnings scenarios) was re-run on 17 Nov 2026, before the US open, with two inputs changed and **no model changes**:
+The full pipeline (Python 1M paths, backtest, R engine, fable, earnings scenarios, deck) was re-run on 18 Nov 2026 (Singapore afternoon) on the **17 Nov close of $155.46**, down 0.4% on the day. NVIDIA reported after that close, so **the reaction is not yet in any closing price**. The model still simulates it, now on **step 1** (the 18 Nov close).
 
-* **Valuation:** the 16 Nov close of **$156.14**, down 4.1% on the day and 35% from the $239.24 high.
-* **Options-implied earnings move:** cut from 9.6% to **8.5%**, the middle of the report-specific estimates on 16–17 Nov ([Cboe via Invezz](https://invezz.com/news/2026/11/17/nvidia-stock-faces-a-300-billion-earnings-gamble-as-options-signal-8-swing/) ~8%, [BigGo](https://finance.biggo.com/news/e3955735-3864-4d91-9410-1bb343753cb8) 8.27%, [TipRanks](https://www.tipranks.com/news/article/nvidia-reports-q3-earnings-tomorrow-options-traders-brace-for-an-8-83-move-in-nvda-stock) 8.83%).
+**Flagship forecast (1,000,000 paths), compared with the 16 Nov run:**
 
-The report is still pending (after the close on 17 Nov), so its reaction now lands on **step 2** (18 Nov).
-
-**Flagship forecast (1,000,000 paths), compared with the 13 Nov run:**
-
-| Horizon | Median (13 Nov run) | **Median (16 Nov run)** | 90% interval | P(above $156.14) |
+| Horizon | Median (16 Nov run) | **Median (17 Nov run)** | 90% interval | P(above $155.46) |
 |---|---|---|---|---|
-| 1 month (16 Dec 2026) | $164.9 | **$158.4** | $107.9 – $219.7 | 52.9% |
-| 3 months (18 Feb 2027) | $172.1 | **$165.0** | $90.0 – $263.1 | 57.4% |
-| 6 months (19 May 2027) | $181.8 | **$174.2** | $76.6 – $324.4 | 60.6% |
-| 12 months (17 Nov 2027) | $201.6 | **$192.4** | $61.4 – $460.8 | 64.2% |
+| 1 month (17 Dec 2026) | $158.4 | **$157.7** | $108.9 – $217.1 | 53.0% |
+| 3 months (19 Feb 2027) | $165.0 | **$164.5** | $91.5 – $259.6 | 57.7% |
+| 6 months (20 May 2027) | $174.2 | **$173.7** | $77.6 – $320.7 | 61.0% |
+| 12 months (18 Nov 2027) | $192.4 | **$191.4** | $61.9 – $458.3 | 64.1% |
+
+**Earnings reaction (18 Nov), as modelled:**
+
+* The options-implied ±8.5% move is unchanged, and the model matches it (mean |move| 8.5%, median 6.5%).
+* There is a 31% chance of a move larger than 10%: 15.7% for a fall of more than 10% and 15.6% for a rise of more than 10%.
+* Depending on the reaction (−20% to +20%), the 6-month median ranges from $140 to $210.
+
+**12-month path risk:**
+
+* 51% probability of touching $120 and 32% of touching $100;
+* median drawdown of 39%;
+* 34% probability of at least one black-swan event (23% governance/regulatory, 15% systemic or geopolitical).
 
 **What changed:**
 
-* **Medians moved down about 4%,** in line with the lower starting price. Relative to the new price, the distribution is essentially unchanged, because the drift (32.9% ± 12.4%) and the volatility state (conditional vol 69%; 96% probability of the stress regime) barely moved.
-* **Path risk rose,** because the stock starts closer to the thresholds:
-  * P(touch $120 within 12 months): 46% → **51%**;
-  * P(touch $100): 29% → 33%;
-  * median drawdown 39%;
-  * P(any black-swan event): 35%.
-* **The earnings event:**
-  * the model's mean absolute move is **8.5%**, matching the implied move;
-  * median move 6.5%;
-  * P(\|move\| > 10%) = 31%;
-  * 5–95% range −17% to +19%.
-* **Conditional on the earnings reaction (6-month median, P(up in 12m)):**
+* **Almost nothing in the model.** The close moved by −0.4%, the medians moved by about −0.4%, and the probabilities moved by under 0.5 points. GARCH volatility today is 65% (69% in the 16 Nov run), because a quiet day lets it decay.
+* **Calendar.** An estimated 17 Nov 2027 report was added so that four future reports stay in the calendar. Its reaction falls on the last day of the horizon (step 252).
+* **Python vs R** agree to within 0.55% on every reported quantile (0.26% before). The largest gap is in the far tails, within Monte Carlo noise.
+* **First automated run failed.** The scheduled run at 09:26 SGT stopped because Yahoo briefly published a 17 Nov row with volume but blank prices. Nothing was pushed. The loaders now drop such rows (research log E21).
 
-| −20% | −12% | −6% | 0% | +6% | +12% | +20% |
-|---|---|---|---|---|---|---|
-| $140, 50% | $154, 56% | $165, 61% | $175, 65% | $186, 68% | $196, 72% | $211, 75% |
-
-* **Drift scenarios (12-month median, P(up)):**
-  * 0% drift: $139, 41%;
-  * CAPM: $161, 52%;
-  * 30%: $188, 63%;
-  * no shrinkage: $240, 77%.
-* **Validation:** unchanged.
-  * Backtest: 1-month 90% coverage 90.6%; 6-month coverage 79%; HLN-DM p = 0.006 vs the calibrated GBM.
-  * Python vs R: within 0.26%.
-  * fable 6-month medians: ETS $144, combination $175, ARIMA $194, vs MC $174.
-
-![Fan chart, 16 Nov run](../outputs/figures/fig03_fan_chart.png)
-
-![Earnings scenarios, 16 Nov run](../outputs/figures/fig11_earnings_scenarios.png)
-
-**Next step:** after the reaction on 18 Nov, set `valuation_date` to 2026-11-18 and remove the 17 Nov report from `earnings.report_dates`. Then run the "Run full pipeline" task. The remaining sections below document the original 13 Nov study, with figures from `outputs/archive/2026-11-13/`.
+Coverage of the actual results (revenue, guidance and the after-hours move) was not yet indexed by the sources available to this run, so none is quoted here. The 19 Nov scheduled run will analyse the 18 Nov close, which contains the reaction. From then on the model switches to the February 2027 report, using the historical scale.
 
 ---
 

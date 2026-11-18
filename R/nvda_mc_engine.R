@@ -20,7 +20,7 @@ logf <- function(...) cat(format(Sys.time(), "[%H:%M:%S] "), sprintf(...), "\n",
 read_yf <- function(path) {
   d <- read.csv(path, stringsAsFactors = FALSE)
   d$Date <- as.Date(substr(d$Date, 1, 10))          # exchange-local calendar date
-  d <- d[!duplicated(d$Date, fromLast = TRUE), ]
+  d <- d[!duplicated(d$Date, fromLast = TRUE) & !is.na(d$Close), ]   # drop blank-price rows
   d[order(d$Date), ]
 }
 px  <- read_yf("data/nvda_daily_yf.csv");  px  <- px[px$Date <= as.Date(cfg$valuation_date), ]
