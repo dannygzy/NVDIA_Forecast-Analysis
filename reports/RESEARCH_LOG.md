@@ -336,6 +336,16 @@ v3's R engine failed with `vcov(fit)[pn, pn]: no 'dimnames' attribute`.
 
 **Re-run (manual, 14:32 SGT).** The valuation date is 17 Nov 2026 (close $155.46) and the next report is 17 Nov (implied 8.5%, step 1). Flagship medians are $157.7, $173.7 and $191.4 at 1, 6 and 12 months, with P(up at 12 months) of 64.1%. Python vs R max relative difference: 0.55%. The scheduled task had appended an estimated 2027-11-17 report date (task step 2a); I kept it.
 
+## E22 · 20 Nov 2026: daily re-run on the 19 Nov close
+
+* **Inputs.** Close $145.98 on 19 Nov 2026 (previous run: 17 Nov, $155.46). The pipeline set the valuation date to 19 Nov. Next report modelled: 24 Feb 2027 (estimate; not confirmed by NVIDIA). Calendar check: four future report dates present; NYSE holiday list runs past Dec 2027; no options-implied move (next report more than five trading days away).
+* **Config changes.** None.
+* **Headline.** Flagship medians $149.4 / $164.3 / $180.9 at 1, 6 and 12 months (previous run $157.7 / $173.7 / $191.4). P(up) at 12 months 64.9% (64.1%). P(touch $120) 57% (51%). P(at least one black swan) 34%.
+* **Python vs R.** Max relative difference 0.24% (pipeline gate below 1%). q05 < median < q95 at all horizons. `docs/data.js` carries valuation_date 2026-11-19.
+* **Pipeline.** Exit code 0 with no errors or retries.
+* **Trial and error.** Market-context searches returned mixed November 2025 (fiscal Q3 2026) coverage and inconsistent dates. Those items were excluded. The sources do not explain the 17–19 Nov decline, and the write-up says so.
+* **Open item.** The report header (line 3) still shows the 13 Nov valuation date from the original write-up. It is outside the generated and narrative blocks, so it was left unchanged.
+
 ## E17 · What I would do next
 
 1. **Panel validation** of the drift prior and the dispersion: the same pipeline on the 30 largest SMH constituents. This avoids tuning on one realised winner.

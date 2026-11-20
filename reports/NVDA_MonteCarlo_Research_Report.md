@@ -13,41 +13,44 @@
 |---|---|---|---|---|---|---|---|
 | 16 Nov 2026 | $156.14 | $158.4 | $174.2 | $192.4 | 64.2% | 51% | 17 Nov 2026 |
 | 17 Nov 2026 | $155.46 | $157.7 | $173.7 | $191.4 | 64.1% | 51% | 17 Nov 2026 |
+| 19 Nov 2026 | $145.98 | $149.4 | $164.3 | $180.9 | 64.9% | 57% | 24 Feb 2027 |
 <!-- DAILY-RERUNS:END -->
 
-## Latest update: re-run on the 17 November 2026 close (report day)
+## Latest update: re-run on the 19 November 2026 close
 
-The full pipeline (Python 1M paths, backtest, R engine, fable, earnings scenarios, deck) was re-run on 18 Nov 2026 (Singapore afternoon) on the **17 Nov close of $155.46**, down 0.4% on the day. NVIDIA reported after that close, so **the reaction is not yet in any closing price**. The model still simulates it, now on **step 1** (the 18 Nov close).
+The pipeline was re-run on 20 Nov 2026 on the **19 Nov close of $145.98**, down 6.1% from the 17 Nov close of $155.46 used in the previous run. The 18 Nov session carries the reaction to the 17 Nov after-close report (modelled as a −2.9% next-day move), so the model now treats the February 2027 report as the next scheduled jump.
 
-**Flagship forecast (1,000,000 paths), compared with the 16 Nov run:**
+**Market context.** The sources found are partly inconsistent on dates, and none explains the fall from 17 to 19 Nov.
 
-| Horizon | Median (16 Nov run) | **Median (17 Nov run)** | 90% interval | P(above $155.46) |
+* Q3 FY2027 results beat expectations: EPS $2.68 against $2.49 expected, with next-quarter revenue guidance of about $130 billion ([Shacknews](https://www.shacknews.com/article/151384/nvidia-nvda-q3-2027-earnings-results)). Shares rose about 4–5% after hours ([247 Wall St](https://247wallst.com/cards/a-blowout-quarter-moved-the-stock-only-about-4-after-hours-amd-podcast-episode-01m7nzctzt5hr5bksyv7bcd12w)), so the reported −2.9% next-day move and the further fall to 19 Nov are not explained by these sources.
+* Leadership: Jensen Huang's resignation as CEO and the appointment of CFO Colette Kress as interim CEO were reported as weighing on the stock ([Fox Business](https://www.foxbusiness.com/markets/nvidia-releases-quarterly-earnings-after-jensen-huangs-resignation-ceo)). One source says the board does not intend to reinstate Huang ([Stocktwits](https://stocktwits.com/news-articles/markets/equity/nvidia-board-chairman-harvey-jones-confirms-huang-will-not-be-reinstated-nvidia-outlook-beats/cNbO96fR9hW)); this is a single-source claim.
+
+**Flagship forecast (1,000,000 paths), compared with the 17 Nov run:**
+
+| Horizon | Median (17 Nov run) | **Median (19 Nov run)** | 90% interval | P(above $145.98) |
 |---|---|---|---|---|
-| 1 month (17 Dec 2026) | $158.4 | **$157.7** | $108.9 – $217.1 | 53.0% |
-| 3 months (19 Feb 2027) | $165.0 | **$164.5** | $91.5 – $259.6 | 57.7% |
-| 6 months (20 May 2027) | $174.2 | **$173.7** | $77.6 – $320.7 | 61.0% |
-| 12 months (18 Nov 2027) | $192.4 | **$191.4** | $61.9 – $458.3 | 64.1% |
+| 1 month (21 Dec 2026) | $157.7 | **$149.4** | $109.1 – $192.7 | 55.9% |
+| 3 months (19 Mar 2027) | $164.5 | **$155.9** | $90.2 – $234.2 | 59.8% |
+| 6 months (24 May 2027) | $173.7 | **$164.3** | $76.0 – $292.1 | 62.3% |
+| 12 months (22 Nov 2027) | $191.4 | **$180.9** | $59.8 – $421.4 | 64.9% |
 
-**Earnings reaction (18 Nov), as modelled:**
+**Earnings (next report, 24 Feb 2027), as modelled:**
 
-* The options-implied ±8.5% move is unchanged, and the model matches it (mean |move| 8.5%, median 6.5%).
-* There is a 31% chance of a move larger than 10%: 15.7% for a fall of more than 10% and 15.6% for a rise of more than 10%.
-* Depending on the reaction (−20% to +20%), the 6-month median ranges from $140 to $210.
+* No options-implied move is used: the report is outside the five-trading-day window, and no quote was found. The model uses the 12-quarter historical reaction (mean |move| 6.2%).
+* There is an 18% chance of a move larger than 10%.
 
 **12-month path risk:**
 
-* 51% probability of touching $120 and 32% of touching $100;
-* median drawdown of 39%;
-* 34% probability of at least one black-swan event (23% governance/regulatory, 15% systemic or geopolitical).
+* 57% probability of touching $120 (36% for $100);
+* median drawdown of 38%;
+* 34% probability of at least one black-swan event.
 
 **What changed:**
 
-* **Almost nothing in the model.** The close moved by −0.4%, the medians moved by about −0.4%, and the probabilities moved by under 0.5 points. GARCH volatility today is 65% (69% in the 16 Nov run), because a quiet day lets it decay.
-* **Calendar.** An estimated 17 Nov 2027 report was added so that four future reports stay in the calendar. Its reaction falls on the last day of the horizon (step 252).
-* **Python vs R** agree to within 0.55% on every reported quantile (0.26% before). The largest gap is in the far tails, within Monte Carlo noise.
-* **First automated run failed.** The scheduled run at 09:26 SGT stopped because Yahoo briefly published a 17 Nov row with volume but blank prices. Nothing was pushed. The loaders now drop such rows (research log E21).
-
-Coverage of the actual results (revenue, guidance and the after-hours move) was not yet indexed by the sources available to this run, so none is quoted here. The 19 Nov scheduled run will analyse the 18 Nov close, which contains the reaction. From then on the model switches to the February 2027 report, using the historical scale.
+* **The lower close moved the medians down about 5.5%** (1 month −5.3%, 6 months −5.4%, 12 months −5.5%), roughly the size of the price change.
+* **P(touch $120) rose from 51% to 57%**, because the price is now closer to that level.
+* **The earnings jump has moved out of the horizon's first step.** The next scheduled jump is in February 2027, so the earnings-day distribution now uses the historical scale.
+* **Python vs R** agree to within 0.24% on every reported quantile.
 
 ---
 

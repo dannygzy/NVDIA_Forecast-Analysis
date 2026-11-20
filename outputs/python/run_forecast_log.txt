@@ -1,23 +1,23 @@
-[14:32:20] Calibrating ...
-[14:32:23] S0=155.46  GARCH h0 vol(ann)=0.653  persistence=0.9661  nu=6.29
-[14:32:23] Drift: sample=0.545+/-0.156  CAPM prior=0.146  posterior=0.328+/-0.124
-[14:32:23] Earnings steps=[np.int64(1), np.int64(67), np.int64(131), np.int64(193), np.int64(252)]  next report=2026-11-17 (implied used: True)  next scale=0.0781 hist scale=0.0546
-[14:32:27] M0_legacy_GBM: 1,000,000 paths x 252 days in 3.3s  median@126=173.50
-[14:32:30] M1_calibrated_GBM: 1,000,000 paths x 252 days in 3.1s  median@126=176.39
-[14:32:38] M2_merton: 1,000,000 paths x 252 days in 8.1s  median@126=172.52
-[14:32:44] M3_regime_switch: 1,000,000 paths x 252 days in 6.1s  median@126=171.29
-[14:33:07] M4_flagship: 1,000,000 paths x 252 days in 23.0s  median@126=173.67
-[14:33:07] Flagship path risk: {'p_touch_below_120': 0.510489, 'p_touch_below_100': 0.323021, 'p_touch_below_80': 0.183688, 'mdd_median': 0.3893954522783944, 'mdd_q95': 0.7523309953213898, 'p_mdd_gt_50': 0.287244, 'p_any_black_swan': 0.344921, 'p_any_systemic_crash': 0.113616, 'p_any_geopolitical_supply': 0.039223, 'p_any_governance_regulatory': 0.231059, 'p_any_systemic_or_geopolitical': 0.148284, 'drawdown_definition': 'max peak-to-trough decline along each simulated path, peaks measured from S0 onward (not from the $239 all-time high)', 'median_252_given_swan': 164.0965037747115, 'median_252_no_swan': 204.97682614255754, 'p_recover_ath_252': 0.34179, 'all_time_high': 239.2400054931641, 'earnings_reaction_step': 1, 'post_earnings_day_abs_move_median': 0.06530767765018317, 'p_252_up_given_positive_reaction': 0.6982379313940152, 'p_252_up_given_negative_reaction': 0.588567585743107}
-[14:33:11] ablation A1_no_black_swans: median@126=173.65  q05=85.57
-[14:33:16] ablation A2_no_drift_uncertainty: median@126=174.09  q05=78.12
-[14:33:22] ablation A3_uncompensated_swans: median@126=167.81  q05=74.86
-[14:33:27] ablation A4_governance_hazard_x2: median@126=173.30  q05=75.49
-[14:33:33] ablation A5_no_earnings_jumps: median@126=175.48  q05=80.56
-[14:33:39] ablation A7_prior_sd_0.10_only: median@126=168.30  q05=75.35
-[14:33:44] ablation A7_prior_sd_0.20_only: median@126=179.54  q05=80.14
-[14:33:50] ablation A8_no_garch_param_uncertainty: median@126=173.69  q05=78.13
-[14:33:55] ablation A6_drift_00pct_zero: median@126=147.64  q05=66.24
-[14:34:01] ablation A6_drift_capm_prior: median@126=158.95  q05=71.56
-[14:34:07] ablation A6_drift_30pct: median@126=171.41  q05=77.03
-[14:34:12] ablation A6_drift_sample_mean_no_shrink: median@126=193.81  q05=87.28
-[14:34:18] Done.
+[22:24:47] Calibrating ...
+[22:24:50] S0=145.98  GARCH h0 vol(ann)=0.621  persistence=0.9662  nu=6.31
+[22:24:50] Drift: sample=0.538+/-0.156  CAPM prior=0.146  posterior=0.325+/-0.124
+[22:24:50] Earnings steps=[np.int64(65), np.int64(129), np.int64(191), np.int64(250)]  next report=2027-02-24 (implied used: False)  next scale=0.0550 hist scale=0.0550
+[22:24:54] M0_legacy_GBM: 1,000,000 paths x 252 days in 3.5s  median@126=162.92
+[22:24:57] M1_calibrated_GBM: 1,000,000 paths x 252 days in 3.4s  median@126=165.37
+[22:25:06] M2_merton: 1,000,000 paths x 252 days in 9.1s  median@126=161.82
+[22:25:13] M3_regime_switch: 1,000,000 paths x 252 days in 6.6s  median@126=161.77
+[22:25:41] M4_flagship: 1,000,000 paths x 252 days in 27.7s  median@126=164.32
+[22:25:41] Flagship path risk: {'p_touch_below_120': 0.567049, 'p_touch_below_100': 0.35529, 'p_touch_below_80': 0.20027, 'mdd_median': 0.38188350609415495, 'mdd_q95': 0.7448190851684972, 'p_mdd_gt_50': 0.274292, 'p_any_black_swan': 0.344438, 'p_any_systemic_crash': 0.112739, 'p_any_geopolitical_supply': 0.038962, 'p_any_governance_regulatory': 0.23109, 'p_any_systemic_or_geopolitical': 0.147327, 'drawdown_definition': 'max peak-to-trough decline along each simulated path, peaks measured from S0 onward (not from the $239 all-time high)', 'median_252_given_swan': 155.14108024172774, 'median_252_no_swan': 193.57790023032243, 'p_recover_ath_252': 0.298514, 'all_time_high': 239.2400054931641, 'earnings_reaction_step': 65, 'post_earnings_day_abs_move_median': 0.04655538499355316, 'p_252_up_given_positive_reaction': 0.6920669979753359, 'p_252_up_given_negative_reaction': 0.6122341154139679}
+[22:25:45] ablation A1_no_black_swans: median@126=164.37  q05=84.09
+[22:25:52] ablation A2_no_drift_uncertainty: median@126=164.60  q05=76.22
+[22:25:58] ablation A3_uncompensated_swans: median@126=158.51  q05=73.36
+[22:26:04] ablation A4_governance_hazard_x2: median@126=163.98  q05=74.58
+[22:26:09] ablation A5_no_earnings_jumps: median@126=164.81  q05=76.66
+[22:26:15] ablation A7_prior_sd_0.10_only: median@126=158.98  q05=73.87
+[22:26:21] ablation A7_prior_sd_0.20_only: median@126=169.88  q05=78.78
+[22:26:26] ablation A8_no_garch_param_uncertainty: median@126=164.61  q05=77.09
+[22:26:36] ablation A6_drift_00pct_zero: median@126=140.00  q05=64.96
+[22:26:45] ablation A6_drift_capm_prior: median@126=150.56  q05=69.85
+[22:26:52] ablation A6_drift_30pct: median@126=162.43  q05=75.53
+[22:26:57] ablation A6_drift_sample_mean_no_shrink: median@126=182.98  q05=85.08
+[22:27:02] Done.
