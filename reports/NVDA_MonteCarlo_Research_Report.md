@@ -14,43 +14,45 @@
 | 16 Nov 2026 | $156.14 | $158.4 | $174.2 | $192.4 | 64.2% | 51% | 17 Nov 2026 |
 | 17 Nov 2026 | $155.46 | $157.7 | $173.7 | $191.4 | 64.1% | 51% | 17 Nov 2026 |
 | 19 Nov 2026 | $145.98 | $149.4 | $164.3 | $180.9 | 64.9% | 57% | 24 Feb 2027 |
+| 20 Nov 2026 | $125.53 | $126.6 | $136.7 | $149.2 | 60.6% | 87% | 24 Feb 2027 |
 <!-- DAILY-RERUNS:END -->
 
-## Latest update: re-run on the 19 November 2026 close
+## Latest update: re-run on the 20 November 2026 close
 
-The pipeline was re-run on 20 Nov 2026 on the **19 Nov close of $145.98**, down 6.1% from the 17 Nov close of $155.46 used in the previous run. The 18 Nov session carries the reaction to the 17 Nov after-close report (modelled as a −2.9% next-day move), so the model now treats the February 2027 report as the next scheduled jump.
+The pipeline was re-run on 23 Nov 2026 on the **20 Nov close of $125.53**, down 14.0% from the 19 Nov close of $145.98 used in the previous run. The model's current volatility estimate rose sharply after this session, so the medians fell by more than the price change.
 
-**Market context.** The sources found are partly inconsistent on dates, and none explains the fall from 17 to 19 Nov.
+**Market context.** The sources found cover 19 Nov but not the 20 Nov session, so the cause of the 20 Nov fall is not established here.
 
-* Q3 FY2027 results beat expectations: EPS $2.68 against $2.49 expected, with next-quarter revenue guidance of about $130 billion ([Shacknews](https://www.shacknews.com/article/151384/nvidia-nvda-q3-2027-earnings-results)). Shares rose about 4–5% after hours ([247 Wall St](https://247wallst.com/cards/a-blowout-quarter-moved-the-stock-only-about-4-after-hours-amd-podcast-episode-01m7nzctzt5hr5bksyv7bcd12w)), so the reported −2.9% next-day move and the further fall to 19 Nov are not explained by these sources.
-* Leadership: Jensen Huang's resignation as CEO and the appointment of CFO Colette Kress as interim CEO were reported as weighing on the stock ([Fox Business](https://www.foxbusiness.com/markets/nvidia-releases-quarterly-earnings-after-jensen-huangs-resignation-ceo)). One source says the board does not intend to reinstate Huang ([Stocktwits](https://stocktwits.com/news-articles/markets/equity/nvidia-board-chairman-harvey-jones-confirms-huang-will-not-be-reinstated-nvidia-outlook-beats/cNbO96fR9hW)); this is a single-source claim.
+* **19 Nov:** NVIDIA fell 3.3% to $145.98, as investors weighed the CEO transition after Jensen Huang's resignation ([Yahoo Finance](https://finance.yahoo.com/markets/stocks/articles/stock-market-today-nov-19-222025646.html); [Motley Fool](https://www.fool.com/investing/2026/11/19/jensen-huang-stepped-away-from-nvidia-the-stock-has-crashed-instead-of-rushing-to-buy-the-dip-here-are-2-ai-stocks-down-more-than-15-to-buy-instead/)). Wedbush raised its price target to $293 and argued that demand for the chips has not changed ([Trefis](https://www.trefis.com/stock/nvda/articles/627190/does-huang-s-exit-sink-nvidia-stock-history-is-split/2026-11-20)).
+* **20 Nov (from price data, not news):** NVDA closed at $125.53 (intraday low $124.50) on about 626 million shares, roughly twice the previous day's volume. The same day SMH fell about 10.6%, SPY about 3.6%, and VIX closed at 35.9, up from 28.4. This pattern suggests a broad semiconductor and AI sell-off, but I found no report of the 20 Nov session to confirm it.
+* **Earnings context:** the 17 Nov after-close report beat expectations (EPS $2.68 against $2.49 expected; next-quarter revenue guidance of about $130 billion) ([Shacknews](https://www.shacknews.com/article/151384/nvidia-nvda-q3-2027-earnings-results)). The realised next-day move was −2.9%.
 
-**Flagship forecast (1,000,000 paths), compared with the 17 Nov run:**
+**Flagship forecast (1,000,000 paths), compared with the 19 Nov run:**
 
-| Horizon | Median (17 Nov run) | **Median (19 Nov run)** | 90% interval | P(above $145.98) |
+| Horizon | Median (19 Nov run) | **Median (20 Nov run)** | 90% interval | P(above $125.53) |
 |---|---|---|---|---|
-| 1 month (21 Dec 2026) | $157.7 | **$149.4** | $109.1 – $192.7 | 55.9% |
-| 3 months (19 Mar 2027) | $164.5 | **$155.9** | $90.2 – $234.2 | 59.8% |
-| 6 months (24 May 2027) | $173.7 | **$164.3** | $76.0 – $292.1 | 62.3% |
-| 12 months (22 Nov 2027) | $191.4 | **$180.9** | $59.8 – $421.4 | 64.9% |
+| 1 month (22 Dec 2026) | $149.4 | **$126.6** | $77.2 – $187.7 | 51.4% |
+| 3 months | $155.9 | **$130.6** | $59.5 – $228.8 | 54.4% |
+| 6 months (25 May 2027) | $164.3 | **$136.7** | $50.0 – $278.1 | 57.3% |
+| 12 months (23 Nov 2027) | $180.9 | **$149.2** | $40.2 – $388.2 | 60.6% |
 
-**Earnings (next report, 24 Feb 2027), as modelled:**
+**Earnings (next report, 24 Feb 2027, an estimate), as modelled:**
 
-* No options-implied move is used: the report is outside the five-trading-day window, and no quote was found. The model uses the 12-quarter historical reaction (mean |move| 6.2%).
-* There is an 18% chance of a move larger than 10%.
+* No options-implied move is used: the report is outside the five-trading-day window. The model uses the 12-quarter historical reaction (mean |move| 6.4%).
+* There is a 19% chance of a move larger than 10%.
 
 **12-month path risk:**
 
-* 57% probability of touching $120 (36% for $100);
-* median drawdown of 38%;
-* 34% probability of at least one black-swan event.
+* 87% probability of touching $120 (previously 57%); 62% for $100 (previously 36%);
+* median drawdown of 43% (previously 38%);
+* 34% probability of at least one black-swan event (unchanged).
 
 **What changed:**
 
-* **The lower close moved the medians down about 5.5%** (1 month −5.3%, 6 months −5.4%, 12 months −5.5%), roughly the size of the price change.
-* **P(touch $120) rose from 51% to 57%**, because the price is now closer to that level.
-* **The earnings jump has moved out of the horizon's first step.** The next scheduled jump is in February 2027, so the earnings-day distribution now uses the historical scale.
-* **Python vs R** agree to within 0.24% on every reported quantile.
+* **Medians fell 15–18%,** against a 14% fall in the close. The model's volatility estimate rose after the session, which widens the distribution.
+* **P(touch $120) rose from 57% to 87%,** because the price is now close to that level.
+* **P(up) at 12 months fell from 64.9% to 60.6%,** because the starting point is lower.
+* **Python vs R** agree to within 0.27% on every reported quantile.
 
 ---
 

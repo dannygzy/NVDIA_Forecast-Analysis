@@ -346,6 +346,15 @@ v3's R engine failed with `vcov(fit)[pn, pn]: no 'dimnames' attribute`.
 * **Trial and error.** Market-context searches returned mixed November 2025 (fiscal Q3 2026) coverage and inconsistent dates. Those items were excluded. The sources do not explain the 17–19 Nov decline, and the write-up says so.
 * **Open item.** The report header (line 3) still shows the 13 Nov valuation date from the original write-up. It is outside the generated and narrative blocks, so it was left unchanged.
 
+## E23 · 23 Nov 2026: daily re-run on the 20 Nov close
+
+* **Inputs.** Close $125.53 on 20 Nov 2026 (previous run: 19 Nov, $145.98). The pipeline set the valuation date to 20 Nov. Next report modelled: 24 Feb 2027 (estimate; not confirmed by NVIDIA). Calendar check: four future report dates present; NYSE holiday list runs past Dec 2027; no options-implied move (next report more than five trading days away). Config changes: none.
+* **Headline.** Flagship medians $126.6 / $136.7 / $149.2 at 1, 6 and 12 months (previous run $149.4 / $164.3 / $180.9). P(up) at 12 months 60.6% (64.9%). P(touch $120) 87% (57%). P(at least one black swan) 34%.
+* **Python vs R.** Max relative difference 0.27% (pipeline gate below 1%). q05 < median < q95 at all horizons. `docs/data.js` carries valuation_date 2026-11-20.
+* **Pipeline.** Exit code 0 with no errors or retries.
+* **Market context gap.** Searches found coverage of 17–19 Nov but nothing on the 20 Nov session. The close is corroborated by the price files only: NVDA volume about twice the prior day, SMH about −10.6%, SPY about −3.6%, VIX 35.9. Cause not established; the report says so.
+* **Trial and error.** Two extended searches and three standard searches returned mostly November 2025 items; those were excluded.
+
 ## E17 · What I would do next
 
 1. **Panel validation** of the drift prior and the dispersion: the same pipeline on the 30 largest SMH constituents. This avoids tuning on one realised winner.

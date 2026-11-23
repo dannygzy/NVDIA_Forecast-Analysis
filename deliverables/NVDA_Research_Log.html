@@ -87,6 +87,8 @@ re-run on the 16 Nov close</a></li>
 <li><a href="#e21--18-nov-2026-daily-re-run-on-the-17-nov-close-and-two-bugs-found-by-the-first-automated-run" id="toc-e21--18-nov-2026-daily-re-run-on-the-17-nov-close-and-two-bugs-found-by-the-first-automated-run">E21
 · 18 Nov 2026: daily re-run on the 17 Nov close, and two bugs found by
 the first automated run</a></li>
+<li><a href="#e22--20-nov-2026-daily-re-run-on-the-19-nov-close" id="toc-e22--20-nov-2026-daily-re-run-on-the-19-nov-close">E22 · 20 Nov
+2026: daily re-run on the 19 Nov close</a></li>
 <li><a href="#e17--what-i-would-do-next" id="toc-e17--what-i-would-do-next">E17 · What I would do next</a></li>
 </ul></li>
 </ul>
@@ -1051,6 +1053,33 @@ step 1). Flagship medians are $157.7, $173.7 and $191.4 at 1, 6 and 12
 months, with P(up at 12 months) of 64.1%. Python vs R max relative
 difference: 0.55%. The scheduled task had appended an estimated
 2027-11-17 report date (task step 2a); I kept it.</p>
+<h2 id="e22--20-nov-2026-daily-re-run-on-the-19-nov-close">E22 · 20 Nov
+2026: daily re-run on the 19 Nov close</h2>
+<ul>
+<li><strong>Inputs.</strong> Close $145.98 on 19 Nov 2026 (previous run:
+17 Nov, $155.46). The pipeline set the valuation date to 19 Nov. Next
+report modelled: 24 Feb 2027 (estimate; not confirmed by NVIDIA).
+Calendar check: four future report dates present; NYSE holiday list runs
+past Dec 2027; no options-implied move (next report more than five
+trading days away).</li>
+<li><strong>Config changes.</strong> None.</li>
+<li><strong>Headline.</strong> Flagship medians $149.4 / $164.3 / $180.9
+at 1, 6 and 12 months (previous run $157.7 / $173.7 / $191.4). P(up) at
+12 months 64.9% (64.1%). P(touch $120) 57% (51%). P(at least one black
+swan) 34%.</li>
+<li><strong>Python vs R.</strong> Max relative difference 0.24%
+(pipeline gate below 1%). q05 &lt; median &lt; q95 at all horizons.
+<code>docs/data.js</code> carries valuation_date 2026-11-19.</li>
+<li><strong>Pipeline.</strong> Exit code 0 with no errors or
+retries.</li>
+<li><strong>Trial and error.</strong> Market-context searches returned
+mixed November 2025 (fiscal Q3 2026) coverage and inconsistent dates.
+Those items were excluded. The sources do not explain the 17–19 Nov
+decline, and the write-up says so.</li>
+<li><strong>Open item.</strong> The report header (line 3) still shows
+the 13 Nov valuation date from the original write-up. It is outside the
+generated and narrative blocks, so it was left unchanged.</li>
+</ul>
 <h2 id="e17--what-i-would-do-next">E17 · What I would do next</h2>
 <ol type="1">
 <li><strong>Panel validation</strong> of the drift prior and the
