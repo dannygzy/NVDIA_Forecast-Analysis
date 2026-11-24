@@ -355,6 +355,18 @@ v3's R engine failed with `vcov(fit)[pn, pn]: no 'dimnames' attribute`.
 * **Market context gap.** Searches found coverage of 17–19 Nov but nothing on the 20 Nov session. The close is corroborated by the price files only: NVDA volume about twice the prior day, SMH about −10.6%, SPY about −3.6%, VIX 35.9. Cause not established; the report says so.
 * **Trial and error.** Two extended searches and three standard searches returned mostly November 2025 items; those were excluded.
 
+## E24 · 24 Nov 2026: daily re-run on the 23 Nov close (blank Yahoo close, filled from a second source)
+
+* **Problem.** The 07:30 SGT scheduled run exited 3 ("no new close"). Yahoo's 23 Nov daily rows for NVDA, SPY and SMH had open, high and volume but a blank close, so `fetch_data.py` dropped them. ^VIX already had 23 Nov. This is the same failure mode as 17 Nov (E21).
+* **[FIX] `fetch_data.py` fallback.** When the latest completed session's daily close is blank, the script now fills it from Yahoo's regular-market quote (`get_history_metadata`). It does so only if the quote is stamped at or after 16:00 ET on that date and agrees with the last 5-minute bar to within 0.5%. Missing open, high and low values are filled from the intraday bars. Each fill is printed to `outputs/daily/logs/fetch_data.txt`; otherwise the row is still dropped.
+* **First attempt failed.** `regularMarketTime` comes back as a tz-aware datetime, not epoch seconds (yfinance 1.8.0). The script now handles both.
+* **Filled values.** All three quotes were stamped 16:00 ET. NVDA $165.05 (last 5m bar $165.18), SPY $722.29 ($722.39), SMH $460.18 ($460.16). The NVDA close (+31.5%) is corroborated by news: the board reinstated Jensen Huang as CEO and the stock closed up about 31% (Fortune, CNN, Yahoo Finance).
+* **Inputs.** Close $165.05 on 23 Nov 2026 (previous run: 20 Nov, $125.53). Valuation date 23 Nov. Next report modelled: 24 Feb 2027 (estimate). Calendar check: four future report dates present; holidays run to 24 Dec 2027; no options-implied move. Config changes: valuation_date only.
+* **Headline.** Flagship medians $164.3 / $175.9 / $192.4 at 1, 6 and 12 months (previous $126.6 / $136.7 / $149.2). P(up) at 12 months 58.7% (60.6%). P(touch $120) 57% (87%). Median drawdown 47%. Current volatility 132% annualised (103%).
+* **Python vs R.** Max relative difference 0.73% (gate below 1%; the widest of the daily runs so far, in line with higher volatility). q05 < median < q95 at all horizons. `docs/data.js` carries valuation_date 2026-11-23.
+* **Pipeline.** `daily_update.py` (re-fetching through the patched code) exited 0.
+* **Watch item.** The fallback trusts a single vendor's two endpoints. If Yahoo later publishes a different official close for 23 Nov, the next fetch overwrites the filled row with that value.
+
 ## E17 · What I would do next
 
 1. **Panel validation** of the drift prior and the dispersion: the same pipeline on the 30 largest SMH constituents. This avoids tuning on one realised winner.

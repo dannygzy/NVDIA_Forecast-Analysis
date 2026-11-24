@@ -89,6 +89,11 @@ re-run on the 16 Nov close</a></li>
 the first automated run</a></li>
 <li><a href="#e22--20-nov-2026-daily-re-run-on-the-19-nov-close" id="toc-e22--20-nov-2026-daily-re-run-on-the-19-nov-close">E22 · 20 Nov
 2026: daily re-run on the 19 Nov close</a></li>
+<li><a href="#e23--23-nov-2026-daily-re-run-on-the-20-nov-close" id="toc-e23--23-nov-2026-daily-re-run-on-the-20-nov-close">E23 · 23 Nov
+2026: daily re-run on the 20 Nov close</a></li>
+<li><a href="#e24--24-nov-2026-daily-re-run-on-the-23-nov-close-blank-yahoo-close-filled-from-a-second-source" id="toc-e24--24-nov-2026-daily-re-run-on-the-23-nov-close-blank-yahoo-close-filled-from-a-second-source">E24
+· 24 Nov 2026: daily re-run on the 23 Nov close (blank Yahoo close,
+filled from a second source)</a></li>
 <li><a href="#e17--what-i-would-do-next" id="toc-e17--what-i-would-do-next">E17 · What I would do next</a></li>
 </ul></li>
 </ul>
@@ -1079,6 +1084,77 @@ decline, and the write-up says so.</li>
 <li><strong>Open item.</strong> The report header (line 3) still shows
 the 13 Nov valuation date from the original write-up. It is outside the
 generated and narrative blocks, so it was left unchanged.</li>
+</ul>
+<h2 id="e23--23-nov-2026-daily-re-run-on-the-20-nov-close">E23 · 23 Nov
+2026: daily re-run on the 20 Nov close</h2>
+<ul>
+<li><strong>Inputs.</strong> Close $125.53 on 20 Nov 2026 (previous run:
+19 Nov, $145.98). The pipeline set the valuation date to 20 Nov. Next
+report modelled: 24 Feb 2027 (estimate; not confirmed by NVIDIA).
+Calendar check: four future report dates present; NYSE holiday list runs
+past Dec 2027; no options-implied move (next report more than five
+trading days away). Config changes: none.</li>
+<li><strong>Headline.</strong> Flagship medians $126.6 / $136.7 / $149.2
+at 1, 6 and 12 months (previous run $149.4 / $164.3 / $180.9). P(up) at
+12 months 60.6% (64.9%). P(touch $120) 87% (57%). P(at least one black
+swan) 34%.</li>
+<li><strong>Python vs R.</strong> Max relative difference 0.27%
+(pipeline gate below 1%). q05 &lt; median &lt; q95 at all horizons.
+<code>docs/data.js</code> carries valuation_date 2026-11-20.</li>
+<li><strong>Pipeline.</strong> Exit code 0 with no errors or
+retries.</li>
+<li><strong>Market context gap.</strong> Searches found coverage of
+17–19 Nov but nothing on the 20 Nov session. The close is corroborated
+by the price files only: NVDA volume about twice the prior day, SMH
+about −10.6%, SPY about −3.6%, VIX 35.9. Cause not established; the
+report says so.</li>
+<li><strong>Trial and error.</strong> Two extended searches and three
+standard searches returned mostly November 2025 items; those were
+excluded.</li>
+</ul>
+<h2 id="e24--24-nov-2026-daily-re-run-on-the-23-nov-close-blank-yahoo-close-filled-from-a-second-source">E24
+· 24 Nov 2026: daily re-run on the 23 Nov close (blank Yahoo close,
+filled from a second source)</h2>
+<ul>
+<li><strong>Problem.</strong> The 07:30 SGT scheduled run exited 3 (&quot;no
+new close&quot;). Yahoo&#39;s 23 Nov daily rows for NVDA, SPY and SMH had open,
+high and volume but a blank close, so <code>fetch_data.py</code> dropped
+them. ^VIX already had 23 Nov. This is the same failure mode as 17 Nov
+(E21).</li>
+<li><strong>[FIX] <code>fetch_data.py</code> fallback.</strong> When the
+latest completed session&#39;s daily close is blank, the script now fills it
+from Yahoo&#39;s regular-market quote (<code>get_history_metadata</code>).
+It does so only if the quote is stamped at or after 16:00 ET on that
+date and agrees with the last 5-minute bar to within 0.5%. Missing open,
+high and low values are filled from the intraday bars. Each fill is
+printed to <code>outputs/daily/logs/fetch_data.txt</code>; otherwise the
+row is still dropped.</li>
+<li><strong>First attempt failed.</strong>
+<code>regularMarketTime</code> comes back as a tz-aware datetime, not
+epoch seconds (yfinance 1.8.0). The script now handles both.</li>
+<li><strong>Filled values.</strong> All three quotes were stamped 16:00
+ET. NVDA $165.05 (last 5m bar $165.18), SPY $722.29 ($722.39), SMH
+$460.18 ($460.16). The NVDA close (+31.5%) is corroborated by news: the
+board reinstated Jensen Huang as CEO and the stock closed up about 31%
+(Fortune, CNN, Yahoo Finance).</li>
+<li><strong>Inputs.</strong> Close $165.05 on 23 Nov 2026 (previous run:
+20 Nov, $125.53). Valuation date 23 Nov. Next report modelled: 24 Feb
+2027 (estimate). Calendar check: four future report dates present;
+holidays run to 24 Dec 2027; no options-implied move. Config changes:
+valuation_date only.</li>
+<li><strong>Headline.</strong> Flagship medians $164.3 / $175.9 / $192.4
+at 1, 6 and 12 months (previous $126.6 / $136.7 / $149.2). P(up) at 12
+months 58.7% (60.6%). P(touch $120) 57% (87%). Median drawdown 47%.
+Current volatility 132% annualised (103%).</li>
+<li><strong>Python vs R.</strong> Max relative difference 0.73% (gate
+below 1%; the widest of the daily runs so far, in line with higher
+volatility). q05 &lt; median &lt; q95 at all horizons.
+<code>docs/data.js</code> carries valuation_date 2026-11-23.</li>
+<li><strong>Pipeline.</strong> <code>daily_update.py</code> (re-fetching
+through the patched code) exited 0.</li>
+<li><strong>Watch item.</strong> The fallback trusts a single vendor&#39;s
+two endpoints. If Yahoo later publishes a different official close for
+23 Nov, the next fetch overwrites the filled row with that value.</li>
 </ul>
 <h2 id="e17--what-i-would-do-next">E17 · What I would do next</h2>
 <ol type="1">

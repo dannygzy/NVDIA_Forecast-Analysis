@@ -1,0 +1,41 @@
+{
+  "_comment": "Single source of truth for BOTH the Python and R engines. Values marked 'prior' are expert-judgement inputs (documented in reports/RESEARCH_LOG.md); everything else is estimated from data at run time.",
+  "valuation_date": "2026-11-20",
+  "ticker": "NVDA",
+  "n_paths": 1000000,
+  "chunk_size": 50000,
+  "horizon_days": 252,
+  "checkpoints_days": [21, 63, 126, 252],
+  "trading_days_per_year": 252,
+  "seed": 20261115,
+
+  "risk_free_rate": 0.040,
+  "equity_risk_premium": 0.050,
+  "drift_prior_sd": [0.10, 0.20],
+  "drift_prior_weights": [0.5, 0.5],
+  "_drift_comment": "Equal-weight MIXTURE over two prior SDs (a fixed hyper-prior, not marginal-likelihood-weighted BMA). v1 used SD 0.10 only. NOTE: the switch to the mixture was informed by the same 2018-2026 backtest (data snooping) - see RESEARCH_LOG.md E8/E14.",
+  "drift_history_years": 10,
+
+  "earnings": {
+    "_comment": "Scheduled jumps. Reports are after the close, so the jump lands on the NEXT trading day's close. Future dates are estimates from NVIDIA's usual late-Feb/May/Aug cadence.",
+    "report_dates": ["2026-11-17", "2027-02-24", "2027-05-26", "2027-08-25", "2027-11-17"],
+    "next_report_implied_abs_move": 0.085,
+    "implied_move_report_date": "2026-11-17",
+    "_implied_move_rule": "The implied move applies only while implied_move_report_date is the next report not yet reflected in the price; afterwards the next report uses the 12-quarter historical scale.",
+    "_implied_move_history": "13 Nov run: 0.096 (Benzinga, Thu-close straddle). 16 Nov run: 0.085 = middle of report-specific estimates on 16-17 Nov (Cboe ~8%, BigGo 8.27%, TipRanks 8.83%); the 10.3% Nov-20-expiry straddle spans extra days and is not used.",
+    "jump_t_df": 4
+  },
+
+  "nyse_holidays": ["2026-11-26", "2026-12-25", "2027-01-01", "2027-01-18", "2027-02-15", "2027-03-26", "2027-05-31", "2027-06-18", "2027-07-05", "2027-09-06", "2027-11-25", "2027-12-24"],
+
+  "black_swans": {
+    "_comment": "prior: compound-Poisson tail events NOT well represented in a 10-year sample. Log-jump sizes ~ Normal(mean, sd). lambda is per year. vol_multiplier multiplies VOLATILITY (variance x vm^2) and decays with the half-life. v3: systemic jump cut from -30% to -20% because GARCH-t already reproduces the -20% days of 2020-03-16 and 2025-01-27 (avoid double counting); the after-shock carries the rest of a crash.",
+    "systemic_crash": {"lambda": 0.12, "log_mean": -0.20, "log_sd": 0.08, "vol_multiplier": 2.5, "vol_halflife_days": 30},
+    "geopolitical_supply": {"lambda": 0.04, "log_mean": -0.45, "log_sd": 0.15, "vol_multiplier": 3.0, "vol_halflife_days": 60},
+    "governance_regulatory": {"lambda_first_90d": 0.60, "lambda_after": 0.15, "log_mean": -0.10, "log_sd": 0.07, "vol_multiplier": 1.5, "vol_halflife_days": 15}
+  },
+
+  "legacy_gbm": {"_comment": "Parameters used in the original 2025 report, kept for comparison.", "mu": 0.40, "sigma": 0.60},
+
+  "backtest": {"start": "2018-06-01", "step_days": 21, "horizon_days": 126, "paths_per_origin": 20000, "min_train_days": 750}
+}
