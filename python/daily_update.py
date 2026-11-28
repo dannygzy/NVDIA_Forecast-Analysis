@@ -227,6 +227,11 @@ def main():
     (DAILY / "latest_summary.md").write_text(head + "\n\n## Run history\n\n" + hist + "\n", encoding="utf-8")
     run_step("render HTML reports", [BASH, "render_html.sh"], LOGS / f"{tag}_render.txt", cwd=ROOT / "reports")
     run_step("standalone deliverables", [PY, "python/build_standalone.py"], LOGS / f"{tag}_standalone.txt")
+    # README/link-preview screenshots: refreshed on a best-effort basis (a failure here must not block a forecast)
+    with open(LOGS / f"{tag}_screenshots.txt", "w", encoding="utf-8") as fh:
+        rc = subprocess.run([PY, "python/capture_screenshots.py"], cwd=ROOT, stdout=fh, stderr=subprocess.STDOUT,
+                            env={**os.environ, "PYTHONIOENCODING": "utf-8"}).returncode
+    log("screenshots refreshed" if rc == 0 else f"WARNING: screenshot capture failed (exit {rc}); old screenshots kept")
     print(json.dumps(row, indent=1, default=str))
     log("UPDATED")
 

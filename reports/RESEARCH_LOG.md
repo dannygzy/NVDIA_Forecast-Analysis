@@ -377,6 +377,17 @@ v3's R engine failed with `vcov(fit)[pn, pn]: no 'dimnames' attribute`.
 * **Trend.** The gap has widened over the last three runs (0.27% → 0.73% → 1.28%) as volatility rose. The Python q05 Monte Carlo standard error is only about 0.2%, so this looks like a small difference between the engines in the left tail (the GARCH or black-swan interaction under very high current volatility), not sampling noise. To investigate before relying on lower-tail quantiles.
 * **Other checks.** q05 < median < q95 at all horizons. `docs/data.js` carries valuation_date 2026-11-24.
 
+## E26 · 28 Nov 2026: public showcase (GitHub Pages)
+
+* **Goal.** Make the repository public with the interactive deck, not the code, as its front page.
+* **Pages.** The site is served from `main:/docs`. `docs/index.html` is the deck. `build_standalone.py` now also copies the report (`report.html`), the log (`research-log.html`) and the PDF into `docs/`, and adds `.nojekyll`. The deck's buttons point there, plus a link to the repository. Previously they linked to `../reports/*.md`, which Pages cannot serve. Open Graph and Twitter-card tags plus a favicon were added for link previews.
+* **[FIX] Fan chart after the volatility spike.** The y-axis was fixed at $25–$760. With current GARCH volatility near 130%, the 1% path ends at $11, so its label fell outside the card and the bands spilled past the plot. The axis now adapts to the data, the bands are clipped to the plot, and the end labels are clamped inside it and kept at least 13 px apart.
+* **Stale deck text.** The title slide now mentions the CEO's reinstatement. The price-history chart marks the 20 Nov sell-off (−14%) and the 23 Nov reinstatement (+31%). The cross-check note shows the computed Python-vs-R gap (it said "within 0.2%"), and the "This week" card names the valuation date.
+* **Screenshots.** Headless Chrome with `--virtual-time-budget` captured slides mid-animation (faded title, missing bands). `python/capture_screenshots.py` instead drives Chrome through the DevTools protocol in real time and waits 4.5 s per slide. It writes `docs/assets/` (six slides, a 1200×630 preview and a tour GIF, 1.7 MB) and runs at the end of `daily_update.py` on a best-effort basis.
+* **README** now leads with the deck: an "Open" link, the tour GIF and a six-slide gallery, with each image linking to its slide. The code and reproduction steps sit below.
+* **Reproducibility note.** Rebuilding `data.js` with the same seed changed only the last digit of a few regime-switching histogram bins. The statsmodels Markov fit is not bit-exact across runs, so that statement in the README was softened.
+* **Pushed with it:** the 24 Nov re-run (E25), which a scheduled run had held back because Python vs R breached the 1% gate (1.28%, in the far left tail). It is published as documented; the investigation is still open.
+
 ## E17 · What I would do next
 
 1. **Panel validation** of the drift prior and the dispersion: the same pipeline on the 30 largest SMH constituents. This avoids tuning on one realised winner.

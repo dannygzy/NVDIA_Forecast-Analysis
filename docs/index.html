@@ -5,6 +5,13 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>NVDA: One Million Futures</title>
 <meta name="description" content="Interactive presentation of a 1,000,000-path Monte Carlo forecast of NVIDIA (NVDA) with GARCH volatility, earnings jumps and black-swan events, validated in Python and R.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="NVDA: One Million Futures">
+<meta property="og:description" content="A 1,000,000-path Monte Carlo forecast of NVIDIA with GARCH volatility, earnings jumps and black-swan events, re-run every trading day. Interactive slides, Python + R.">
+<meta property="og:url" content="https://dannygzy.github.io/NVDIA_Forecast-Analysis/">
+<meta property="og:image" content="https://dannygzy.github.io/NVDIA_Forecast-Analysis/assets/preview.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22%3E%3Ctext y=%22.9em%22 font-size=%2290%22%3E%F0%9F%93%88%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
@@ -202,7 +209,7 @@ a{color:var(--accent-2)}
   <div class="inner" style="position:relative">
     <div class="kicker rv">Quantitative research study · Python + R</div>
     <h1 class="rv">One million futures<br>for <span class="grad">NVIDIA</span></h1>
-    <p class="lead rv" style="margin-top:18px">A Monte Carlo forecast of NVDA after a <span data-v="dd_abs"></span> drawdown and a CEO resignation, <span data-v="hero_ctx"></span>. Every component is calibrated to data, tested out of sample and re-implemented independently.</p>
+    <p class="lead rv" style="margin-top:18px">A Monte Carlo forecast of NVDA after a <span data-v="dd_abs"></span> drawdown, a CEO resignation and his reinstatement 11 days later, <span data-v="hero_ctx"></span>. Every component is calibrated to data, tested out of sample and re-implemented independently.</p>
     <div class="row rv" style="margin-top:26px;align-items:center">
       <div><div class="counter mono" id="pathcount">0</div><div class="muted small">simulated price paths per model · 252 trading days each</div></div>
     </div>
@@ -368,7 +375,7 @@ a{color:var(--accent-2)}
     <p class="lead rv" style="margin-bottom:10px">96 walk-forward forecasts (2018–2026), with all parameters re-estimated using only data available at each date. A well-calibrated 90% band should contain 90% of outcomes.</p>
     <div class="grid g2 rv">
       <div class="card"><h3>90% coverage, with block-bootstrap CI</h3><div class="chart" id="ch-cov"></div><div class="small muted">Flagship 1-month CRPS <span data-v="crps21"></span> (legacy <span data-v="crps21_m0"></span>, calibrated GBM <span data-v="crps21_m1"></span>); vs the calibrated GBM at 6 months, HLN-DM p = <span data-v="dm_p"></span>. At 6 months every model, fable ARIMA/ETS included, is too narrow.</div></div>
-      <div class="card"><h3>Cross-checks</h3><div class="tablewrap"><table id="tbl-xcheck"></table></div><div class="small muted" style="margin-top:6px">Python and R engines agree within 0.2%. fable models bracket the MC median.</div></div>
+      <div class="card"><h3>Cross-checks</h3><div class="tablewrap"><table id="tbl-xcheck"></table></div><div class="small muted" style="margin-top:6px">Python and R engines agree within <span data-v="pyr_max"></span> on every reported quantile (largest gap in the far left tail). fable models bracket the MC median.</div></div>
     </div>
   </div>
 </section>
@@ -407,9 +414,10 @@ a{color:var(--accent-2)}
     </div>
     <div class="card rv"><p class="small">Research output describing a probability distribution under stated assumptions, not investment advice. Full method, research log, code (Python + R) and data are in the repository. Sources for market context: CNBC, Bloomberg, Motley Fool, Trefis, Benzinga, Equibles, EarningsWatcher, Investing.com, StoneX, OANDA (links in the report).</p></div>
     <div class="row rv" style="margin-top:16px;gap:10px">
-      <a class="pill" href="../reports/NVDA_MonteCarlo_Research_Report.md">📄 Research report</a>
-      <a class="pill" href="../reports/RESEARCH_LOG.md">🧪 Research log</a>
-      <a class="pill" href="../README.md">💻 Code & reproduce</a>
+      <a class="pill" href="report.html">📄 Research report</a>
+      <a class="pill" href="NVDA_MonteCarlo_Research_Report.pdf">⬇ Report (PDF)</a>
+      <a class="pill" href="research-log.html">🧪 Research log</a>
+      <a class="pill" href="https://github.com/dannygzy/NVDIA_Forecast-Analysis" target="_blank" rel="noopener">💻 Code & reproduce (GitHub)</a>
     </div>
   </div>
 </section>
@@ -488,14 +496,16 @@ function chartFan(showPaths = true) {
   const svg = svgBox(c, W, H);
   const hd = N.history.dates, hc = N.history.close; const hs = hd.findIndex(d => d >= '2026-06-01');
   const histD = hd.slice(hs), histC = hc.slice(hs); const fd = N.fan.dates; const nh = histD.length, nf = fd.length;
-  const x = lin(0, nh + nf - 1, L, W - R); const y = logs(25, 760, H - B, T);
-  yAxis(svg, y, [30, 50, 100, 150, 200, 300, 500], L, W - R);
+  const x = lin(0, nh + nf - 1, L, W - R);
+  const qmin = Math.min(...N.fan.q[0], ...histC), qmax = Math.max(...N.fan.q[6], ...histC);
+  const y0 = Math.min(25, qmin * 0.85), y1 = Math.max(760, qmax * 1.12); const y = logs(y0, y1, H - B, T);
+  yAxis(svg, y, [5, 10, 20, 30, 50, 100, 150, 200, 300, 500, 1000, 2000].filter(t => t >= y0 * 1.05 && t <= y1 / 1.05), L, W - R);
   const cid = 'clip' + Math.random().toString(36).slice(2); const cp = el('clipPath', {id:cid}, el('defs', {}, svg)); el('rect', {x:L, y:T, width:W - R - L, height:H - B - T}, cp);
   const gA = el('g', {class:'ax'}, svg);
   [...histD, ...fd].forEach((d, i, a) => { if (i && d.slice(5, 7) !== a[i - 1].slice(5, 7) && ['01','03','05','07','09','11'].includes(d.slice(5, 7))) el('text', {x:x(i), y:H - 8, 'text-anchor':'middle'}, gA).textContent = monthFmt(D(d)); });
   const fx = fd.map((_, i) => x(nh + i)); const q = N.fan.q.map(r => r.map(v => y(v)));
   const blue = css('--s1');
-  [[0, 6, .13], [1, 5, .2], [2, 4, .32]].forEach(([a, b, o], k) => { const ar = el('path', {d:areaD(fx, q[a], q[b]), fill:blue, opacity:o}, svg); ar.style.opacity = 0; ar.style.transition = `opacity 1s ${0.4 + k * .25}s`; requestAnimationFrame(() => setTimeout(() => ar.style.opacity = o, 30)); });
+  [[0, 6, .13], [1, 5, .2], [2, 4, .32]].forEach(([a, b, o], k) => { const ar = el('path', {d:areaD(fx, q[a], q[b]), fill:blue, opacity:o, 'clip-path':`url(#${cid})`}, svg); ar.style.opacity = 0; ar.style.transition = `opacity 1s ${0.4 + k * .25}s`; requestAnimationFrame(() => setTimeout(() => ar.style.opacity = o, 30)); });
   if (showPaths) { const gp = el('g', {opacity:.55, 'clip-path':`url(#${cid})`}, svg); N.sample_paths.slice(0, 26).forEach((p, k) => { const xs = p.map((_, i) => x(nh + i * 2)); const pp = el('path', {d:pathD(xs, p.map(v => y(v))), fill:'none', stroke:css('--text-muted'), 'stroke-width':.8}, gp); drawable(pp); pp.style.animationDelay = (k * 0.05) + 's'; }); }
   const med = el('path', {d:pathD(fx, q[3]), fill:'none', stroke:blue, 'stroke-width':2.6}, svg); drawable(med);
   const leg = el('path', {d:pathD(fx, N.legacy_median.map(v => y(v))), fill:'none', stroke:css('--legacy'), 'stroke-width':1.6, 'stroke-dasharray':'5 4', class:'fadein'}, svg);
@@ -503,7 +513,11 @@ function chartFan(showPaths = true) {
   el('line', {x1:L, x2:W - R, y1:y(S0), y2:y(S0), stroke:css('--text-muted'), 'stroke-dasharray':'2 4'}, svg);
   const ei = fd.indexOf(N.meta.next_reaction_date); if (ei >= 0) { el('line', {x1:x(nh + ei), x2:x(nh + ei), y1:T, y2:H - B, stroke:css('--accent'), 'stroke-dasharray':'4 3'}, svg); el('text', {x:x(nh + ei) + 6, y:T + 12, class:'lbl', fill:css('--accent')}, svg).textContent = 'earnings reaction'; }
   const lx = W - R + 6; const last = nf - 1;
-  [['median', 3, 'lbl-strong'], ['95%', 5, 'lbl'], ['5%', 1, 'lbl'], ['99%', 6, 'lbl'], ['1%', 0, 'lbl']].forEach(([t, k, cl]) => el('text', {x:lx, y:q[k][last] + 4, class:cl}, svg).textContent = `${t} ${fmt$(N.fan.q[k][last])}`);
+  const labs = [['99%', 6, 'lbl'], ['95%', 5, 'lbl'], ['median', 3, 'lbl-strong'], ['5%', 1, 'lbl'], ['1%', 0, 'lbl']]
+    .map(([t, k, cl]) => ({t, k, cl, y:Math.min(H - B - 2, Math.max(T + 10, q[k][last] + 4))}));
+  for (let i = 1; i < labs.length; i++) labs[i].y = Math.max(labs[i].y, labs[i - 1].y + 13);
+  for (let i = labs.length - 2; i >= 0; i--) labs[i].y = Math.min(labs[i].y, labs[i + 1].y - 13);
+  labs.forEach(({t, k, cl, y: ly}) => el('text', {x:lx, y:ly, class:cl}, svg).textContent = `${t} ${fmt$(N.fan.q[k][last])}`);
   el('text', {x:x(nh + 120), y:y(N.legacy_median[120]) - 10, class:'lbl', 'text-anchor':'middle'}, svg).textContent = 'legacy GBM median';
   hover(svg, c, W, H, L, R, i => { if (i < nh) return `<b>${dayFmt(histD[i])}</b><br>Close <b>$${histC[i].toFixed(2)}</b>`;
       const j = i - nh, Q = N.fan.q.map(r => r[j]); return `<b>${dayFmt(fd[j])}</b> <span class="k">(day ${j + 1})</span><br><span class="k">median</span> <b>${fmt$(Q[3])}</b><br><span class="k">50% band</span> ${fmt$(Q[2])} – ${fmt$(Q[4])}<br><span class="k">90% band</span> ${fmt$(Q[1])} – ${fmt$(Q[5])}<br><span class="k">98% band</span> ${fmt$(Q[0])} – ${fmt$(Q[6])}`; },
@@ -707,11 +721,12 @@ function fillText() {
     hero_ctx:post ? `just after the ${shortDay(M.last_report_date)} earnings report (${shortDay(M.last_reaction_date)} reaction ${lm})`
                   : `ahead of the next earnings report (${wkDay(M.next_report_date)})`,
     earn_pill:post ? `${shortDay(M.last_reaction_date)} reaction ${lm} · next ${shortDay(M.next_report_date)}` : `${wkDay(M.next_report_date)}, after close`});
+  V.pyr_max = pct(Math.max(...N.py_vs_r.flatMap(r => [r.rel_diff_q05, r.rel_diff_q50, r.rel_diff_q95].map(Math.abs))), 2);
   $$('[data-v]').forEach(e => { if (V[e.dataset.v] !== undefined) e.textContent = V[e.dataset.v]; });
   if (!M.implied_used) {
     $('#earn-lead').innerHTML = `${post ? `The ${shortDay(M.last_report_date)} report is out: the stock moved <b>${lm}</b> on ${shortDay(M.last_reaction_date)}, and that move is now part of the price history. ` : ''}`
       + `The next report is expected around <b>${wkDay(M.next_report_date)}</b> (estimated date). No options quote exists for it yet, so its jump size uses the 12-quarter average reaction of ${pct(N.calib.earn_hist_scale, 1)}. The panels below show what that report could do.`;
-    $('#wk-text').innerHTML = post ? `The stock moved <b>${lm}</b> on ${shortDay(M.last_reaction_date)} after the ${shortDay(M.last_report_date)} report; this run starts from the post-earnings close of $${S0.toFixed(2)}. The next report (~${shortDay(M.next_report_date)}) has a model median reaction of ~${V.earn_med}.`
+    $('#wk-text').innerHTML = post ? `The stock moved <b>${lm}</b> on ${shortDay(M.last_reaction_date)} after the ${shortDay(M.last_report_date)} report; this run starts from the ${shortDay(M.valuation_date)} close of $${S0.toFixed(2)}. The next report (~${shortDay(M.next_report_date)}) has a model median reaction of ~${V.earn_med}.`
       : `The next report (~${shortDay(M.next_report_date)}) has a model median reaction of ~${V.earn_med}. A ±12% move shifts the 6-month median from ${V.scen_m12} to ${V.scen_p12}.`;
   } else if (M.next_report_date !== '2026-11-17') {
     $('#earn-lead').innerHTML = `Options price a <b>${V.implied}</b> move for the ${shortDay(M.next_report_date)} report. The model's own reaction distribution is calibrated to match that.`;

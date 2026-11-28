@@ -52,7 +52,8 @@ def main():
     out["events"] = [
         {"date": "2025-01-27", "label": "DeepSeek shock"}, {"date": "2025-04-04", "label": "Tariff shock"},
         {"date": "2026-10-06", "label": "All-time high $239"}, {"date": "2026-11-05", "label": "AI-capex scare (-9.3%)"},
-        {"date": "2026-11-12", "label": "CEO resigns"}]
+        {"date": "2026-11-12", "label": "CEO resigns"},
+        {"date": "2026-11-20", "label": "Sell-off (-14%)"}, {"date": "2026-11-23", "label": "Huang reinstated (+31%)"}]
 
     bins = np.logspace(np.log10(30), np.log10(900), 91)
     out["hist_bins"] = [r(b) for b in bins]

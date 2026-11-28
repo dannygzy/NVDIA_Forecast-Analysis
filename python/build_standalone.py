@@ -9,6 +9,9 @@ script writes copies that open anywhere:
   deliverables/NVDA_Research_Log.html             research log, figures embedded
   deliverables/NVDA_MonteCarlo_Research_Report.pdf    PDF of the report (needs Chrome or Edge)
 
+It also copies the report, log and PDF into docs/ so the GitHub Pages site
+(docs/index.html = the deck) can link to them.
+
 Run from the project root after build_presentation_data.py and reports/render_html.sh:
   python python/build_standalone.py
 """
@@ -34,9 +37,8 @@ def main():
     tag = '<script src="data.js"></script>'
     assert html.count(tag) == 1, "data.js tag not found"
     html = html.replace(tag, "<script>\n" + data + "\n</script>")
-    for old, new in [('href="../reports/NVDA_MonteCarlo_Research_Report.md"', 'href="NVDA_MonteCarlo_Research_Report.html"'),
-                     ('href="../reports/RESEARCH_LOG.md"', 'href="NVDA_Research_Log.html"'),
-                     ('href="../README.md"', f'href="{REPO_URL}" target="_blank" rel="noopener"')]:
+    for old, new in [('href="report.html"', 'href="NVDA_MonteCarlo_Research_Report.html"'),
+                     ('href="research-log.html"', 'href="NVDA_Research_Log.html"')]:
         html = html.replace(old, new)
     (OUT / "NVDA_Presentation.html").write_text(html, encoding="utf-8")
     shutil.copy2(ROOT / "reports" / "NVDA_MonteCarlo_Research_Report.html", OUT / "NVDA_MonteCarlo_Research_Report.html")
@@ -46,6 +48,7 @@ def main():
     exe = next((b for b in BROWSERS if Path(b).exists()), None)
     if exe is None:
         print("no Chrome/Edge found; skipping PDF")
+        publish_to_docs()
         return
     pdf = OUT / "NVDA_MonteCarlo_Research_Report.pdf"
     src = (OUT / "NVDA_MonteCarlo_Research_Report.html").as_uri()
@@ -53,6 +56,18 @@ def main():
                     f"--print-to-pdf={pdf}", src], check=True, timeout=180,
                    stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
     print(f"wrote {pdf.name} ({pdf.stat().st_size / 1e6:.1f} MB)")
+    publish_to_docs(pdf)
+
+
+def publish_to_docs(pdf: Path | None = None):
+    """GitHub Pages serves only docs/: copy the report, log and PDF next to the deck."""
+    docs = ROOT / "docs"
+    shutil.copy2(ROOT / "reports" / "NVDA_MonteCarlo_Research_Report.html", docs / "report.html")
+    shutil.copy2(ROOT / "reports" / "RESEARCH_LOG.html", docs / "research-log.html")
+    if pdf is not None and pdf.exists():
+        shutil.copy2(pdf, docs / pdf.name)
+    (docs / ".nojekyll").touch()
+    print("published report.html, research-log.html and the PDF to docs/ (GitHub Pages)")
 
 
 if __name__ == "__main__":

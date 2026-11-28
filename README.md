@@ -1,19 +1,37 @@
-# NVIDIA (NVDA) Share-Price Forecasting: 1,000,000-Path Monte Carlo in Python & R
+<div align="center">
 
-A research-grade stochastic forecast of NVDA, 12 months ahead, **re-run automatically every weekday on the latest US close** (`python/daily_update.py`, 07:30 Singapore time Mon–Fri, so Friday's close is picked up on Monday). Every previous run's tables, deck data and config are archived in `outputs/archive/<valuation date>/`, and the run history is in `outputs/daily/history.csv`.
+# One million futures for NVIDIA
 
-* **Engines:** two independent implementations (Python and R), each simulating 1,000,000 paths.
-* **Volatility:** GJR-GARCH-t for clustering and the leverage effect.
-* **Events:** scheduled earnings jumps and three explicitly modelled black-swan processes.
-* **Drift:** Bayesian, with posterior uncertainty carried into every path.
-* **Validation:** a 96-origin walk-forward backtest, unit tests, and cross-checks against the R `fable` forecasting framework and an independent model review.
+**A 1,000,000-path Monte Carlo forecast of the NVDA share price: GARCH volatility, earnings jumps and black-swan events, built twice (Python and R), tested out of sample, and re-run every trading day.**
 
-| Document | What it contains |
-|---|---|
-| [**docs/index.html**](docs/index.html) | **Interactive presentation**: 14 animated slides, fan chart, probability calculator, earnings-scenario slider (open locally, or via GitHub Pages) |
-| [**reports/NVDA_MonteCarlo_Research_Report.md**](reports/NVDA_MonteCarlo_Research_Report.md) | The full research report: method, results, validation, conclusions |
-| [**reports/RESEARCH_LOG.md**](reports/RESEARCH_LOG.md) | Chronological log of every step, trial, error and fix |
-| `NVDA_analysis_report.Rmd`, `NVDIA_Project.R`, `*.docx` | The original 2025 study this work extends (kept unchanged) |
+### [▶ Open the interactive presentation](https://dannygzy.github.io/NVDIA_Forecast-Analysis/)
+
+[Research report](https://dannygzy.github.io/NVDIA_Forecast-Analysis/report.html) · [Report (PDF)](https://dannygzy.github.io/NVDIA_Forecast-Analysis/NVDA_MonteCarlo_Research_Report.pdf) · [Research log](https://dannygzy.github.io/NVDIA_Forecast-Analysis/research-log.html) · [How to reproduce](#reproduce)
+
+[![A tour of the interactive presentation](docs/assets/tour.gif)](https://dannygzy.github.io/NVDIA_Forecast-Analysis/)
+
+<sub>14 animated slides: fan chart, probability calculator, earnings-scenario slider, drift and black-swan explorers. Click the preview to open it. Use the arrow keys or swipe to move between slides, and press T for dark mode.</sub>
+
+</div>
+
+---
+
+## Inside the presentation
+
+<table>
+<tr>
+<td width="50%"><a href="https://dannygzy.github.io/NVDIA_Forecast-Analysis/#4"><img src="docs/assets/slide-04.png" alt="Fan chart of one million simulated price paths"></a><br><b>The fan of possible futures.</b> Where 50%, 90% and 98% of the paths lie on each day, with the earnings jump and sample paths.</td>
+<td width="50%"><a href="https://dannygzy.github.io/NVDIA_Forecast-Analysis/#7"><img src="docs/assets/slide-07.png" alt="Probability calculator"></a><br><b>Ask the simulation.</b> Pick a price and a horizon and read the probability straight from the 1,000,000 paths.</td>
+</tr>
+<tr>
+<td><a href="https://dannygzy.github.io/NVDIA_Forecast-Analysis/#8"><img src="docs/assets/slide-08.png" alt="Earnings reaction distribution and scenario slider"></a><br><b>What the next report could do.</b> The model's reaction-day distribution, and how each reaction would shift the 1-, 6- and 12-month outlook.</td>
+<td><a href="https://dannygzy.github.io/NVDIA_Forecast-Analysis/#10"><img src="docs/assets/slide-10.png" alt="Drift scenarios"></a><br><b>The assumption that matters most.</b> How far the centre of the forecast moves under each drift belief, while the tail barely moves.</td>
+</tr>
+<tr>
+<td><a href="https://dannygzy.github.io/NVDIA_Forecast-Analysis/#12"><img src="docs/assets/slide-12.png" alt="Out-of-sample validation"></a><br><b>Does it work?</b> 96 walk-forward forecasts (2018–2026), interval coverage with bootstrap confidence intervals, and the Python, R and fable cross-checks.</td>
+<td><a href="https://dannygzy.github.io/NVDIA_Forecast-Analysis/"><img src="docs/assets/slide-01.png" alt="Title slide"></a><br><b>Updated every trading day.</b> A scheduled job fetches the latest close and re-runs all of it in Python and R. It then rebuilds the slides, report and screenshots.</td>
+</tr>
+</table>
 
 <!-- DAILY-HEADLINE:START -->
 ## Headline (flagship model v3, 1,000,000 paths, 24 Nov 2026 close of $155.38)
@@ -55,29 +73,57 @@ These are research outputs describing a probability distribution under stated as
 | 24 Nov 2026 | $155.38 | $154.9 | $165.2 | $181.0 | 58.7% | 62% | 24 Feb 2027 |
 <!-- DAILY-HEADLINE:END -->
 
+## How the model works
+
+| Ingredient | What it does | Calibrated from |
+|---|---|---|
+| **Volatility:** GJR-GARCH(1,1), Student-t | Volatility clusters, and bad news raises it more than good news | 10 years of daily returns, earnings days removed |
+| **Earnings jumps:** Student-t(4) | A fat-tailed jump on the day after each report | Options-implied move when quoted, else the 12-quarter average reaction |
+| **Black swans:** 3 compound-Poisson processes | Systemic crash, geopolitical/supply shock, governance/regulatory shock, each with a decaying volatility after-shock | Documented priors, ablated in the report |
+| **Drift:** Bayesian mixture | The 10-year return, shrunk towards a CAPM prior; uncertainty carried into every path | NVDA and SPY returns |
+| **Parameter uncertainty** | Each path draws its own GARCH parameters | The MLE covariance matrix |
+
+**Validation:**
+
+* 96-origin walk-forward backtest (PIT, interval coverage, CRPS, Diebold-Mariano with HLN correction);
+* an independent re-implementation in R;
+* a cross-check against R's `fable` ARIMA/ETS models;
+* unit tests;
+* an independent model review.
+
+The [research log](reports/RESEARCH_LOG.md) records every step, error and fix.
+
 ## Repository layout
 
-```
-config/model_config.json   single source of truth for both engines (priors, horizon, seed, calendar)
-data/                      Yahoo Finance prices (NVDA, SPY, VIX, SMH), earnings calendar, financials
-python/nvda_mc/            engine: data.py, calibrate.py, simulate.py
-python/run_forecast.py     calibrate -> 5 models x 1M paths -> ablations -> tables -> figures
-python/run_backtest.py     walk-forward out-of-sample scoring (PIT, coverage, CRPS, Diebold-Mariano)
-python/tests/              unit tests (closed forms, mean preservation, seeding, calendar, CRPS)
-R/nvda_mc_engine.R         independent R implementation (rugarch), 1M paths, Python-vs-R comparison
-R/fable_crosscheck.R       fable ARIMA / ETS / RW-drift cross-check + walk-forward CRPS
-outputs/figures/           all figures
-outputs/python, outputs/r  all tables and run logs
-.vscode/tasks.json         one-click tasks for VS Code (Terminal -> Run Task)
-```
+| Path | What it contains |
+|---|---|
+| [`docs/`](docs/) | The website: `index.html` (the deck), `data.js`, the report, log and PDF, and screenshots |
+| [`reports/`](reports/) | Research report and research log (Markdown sources and rendered HTML) |
+| [`deliverables/`](deliverables/) | Single-file copies that open with a double-click: deck, report (HTML and PDF), log |
+| [`python/`](python/) | Engine (`nvda_mc/`), forecast, backtest, earnings scenarios, daily driver, tests |
+| [`R/`](R/) | Independent R engine (rugarch) and fable cross-check |
+| [`config/model_config.json`](config/model_config.json) | Single source of truth for both engines (priors, horizon, seed, calendar) |
+| [`outputs/`](outputs/) | Tables, figures, run logs, daily history and archived runs |
+| `NVDA_analysis_report.Rmd`, `NVDIA_Project.R`, `*.docx` | The original 2025 study this work extends, kept unchanged |
 
 ## Reproduce
+
+<details>
+<summary>Install and run (Python 3.13, R 4.5)</summary>
 
 ```bash
 python -m pip install -r requirements.txt
 ```
 
 In R: `install.packages(c("rugarch","fable","fabletools","tsibble","feasts","jsonlite","dplyr","ggplot2"))`
+
+Everything in one go (fetch the latest close, run tests, Python and R engines, backtest, scenarios, deck, reports, screenshots):
+
+```bash
+python python/daily_update.py
+```
+
+Or step by step:
 
 ```bash
 python -m pytest python/tests -q
@@ -107,14 +153,20 @@ python python/earnings_scenarios.py
 python python/build_presentation_data.py
 ```
 
-Or all of the above in one go, after fetching the latest close (skips if there is no new session):
+```bash
+python python/build_standalone.py
+```
 
 ```bash
-python python/daily_update.py
+python python/capture_screenshots.py
 ```
 
 In VS Code: **Terminal → Run Task → "Run full pipeline"**.
 
-**Publishing the presentation.** On GitHub, open **Settings → Pages**, set *Source* to "Deploy from a branch", pick `main` and `/docs`, and save. The deck will be served at `https://<your-username>.github.io/<repo-name>/`. Its "Research report / log / code" buttons link to `../`, so they work when the deck is opened from a local clone; on Pages, use the repository links instead. To refresh the data, run `python python/fetch_data.py`, then update `valuation_date` and the earnings fields in `config/model_config.json`.
+Runtime on a 12-core laptop: Python forecast ≈ 2.5 min, backtest ≈ 1.7 min, R engine ≈ 1.5 min, fable ≈ 1 min. Results are reproducible from the fixed seed.
 
-Runtime on a 12-core laptop: Python forecast ≈ 2.5 min, backtest ≈ 1.7 min, R engine ≈ 1.5 min, fable ≈ 1 min. Results are bit-for-bit reproducible from the fixed seed.
+</details>
+
+---
+
+<sub>Research output describing a probability distribution under stated assumptions. It is not investment advice, and the author is not a licensed financial adviser. Market data comes from Yahoo Finance via `yfinance`.</sub>
