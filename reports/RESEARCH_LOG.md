@@ -367,6 +367,16 @@ v3's R engine failed with `vcov(fit)[pn, pn]: no 'dimnames' attribute`.
 * **Pipeline.** `daily_update.py` (re-fetching through the patched code) exited 0.
 * **Watch item.** The fallback trusts a single vendor's two endpoints. If Yahoo later publishes a different official close for 23 Nov, the next fetch overwrites the filled row with that value.
 
+## E25 · 28 Nov 2026: daily re-run on the 24 Nov close (Python-vs-R gate breached)
+
+* **Run.** The scheduled run on 25 Nov completed `daily_update.py` (exit 0) on the 24 Nov close, but its narrative, research-log entry and commit were never written. The 28 Nov scheduled run found the uncommitted outputs and stopped. On the user's instruction, the 25 Nov outputs were kept unchanged and the write-up was completed on 28 Nov. Closes for 25 and 27 Nov are not yet analysed.
+* **Inputs.** Close $155.38 on 24 Nov 2026 (previous run: 23 Nov, $165.05, −5.9%). Valuation date 24 Nov. Next report modelled: 24 Feb 2027 (estimate); no options-implied move. Config changes: valuation_date only.
+* **Market context.** This was the session after Huang's reinstatement (NVIDIA 8-K, 23 Nov). Reports describe an intraday low near $150.58 before a statement from Huang briefly lifted the stock (FourWeekMBA). No source found here explains the full-day fall.
+* **Headline.** Flagship medians $154.9 / $165.2 / $181.0 at 1, 6 and 12 months (previous $164.3 / $175.9 / $192.4). P(up) at 12 months 58.7% (58.7%). P(touch $120) 62% (57%). Median drawdown 47%. Current volatility 129% annualised (132%).
+* **Python vs R: gate breached.** Max relative difference 1.28% (gate: below 1%). The breach is the flagship 6-month q05: R $50.09 vs Python $49.46. The 12-month q05 differs by 0.65% and the 3-month q05 by 0.45%. Medians and q95 agree to within 0.2%.
+* **Trend.** The gap has widened over the last three runs (0.27% → 0.73% → 1.28%) as volatility rose. The Python q05 Monte Carlo standard error is only about 0.2%, so this looks like a small difference between the engines in the left tail (the GARCH or black-swan interaction under very high current volatility), not sampling noise. To investigate before relying on lower-tail quantiles.
+* **Other checks.** q05 < median < q95 at all horizons. `docs/data.js` carries valuation_date 2026-11-24.
+
 ## E17 · What I would do next
 
 1. **Panel validation** of the drift prior and the dispersion: the same pipeline on the 30 largest SMH constituents. This avoids tuning on one realised winner.

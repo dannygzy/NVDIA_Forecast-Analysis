@@ -16,27 +16,28 @@
 | 19 Nov 2026 | $145.98 | $149.4 | $164.3 | $180.9 | 64.9% | 57% | 24 Feb 2027 |
 | 20 Nov 2026 | $125.53 | $126.6 | $136.7 | $149.2 | 60.6% | 87% | 24 Feb 2027 |
 | 23 Nov 2026 | $165.05 | $164.2 | $175.9 | $192.4 | 58.7% | 57% | 24 Feb 2027 |
+| 24 Nov 2026 | $155.38 | $154.9 | $165.2 | $181.0 | 58.7% | 62% | 24 Feb 2027 |
 <!-- DAILY-RERUNS:END -->
 
-## Latest update: re-run on the 23 November 2026 close
+## Latest update: re-run on the 24 November 2026 close
 
-The pipeline was re-run on 24 Nov 2026 on the **23 Nov close of $165.05**, up 31.5% from the 20 Nov close of $125.53 used in the previous run. Yahoo's daily history row for 23 Nov had a blank close. The close was therefore taken from Yahoo's regular-market quote, stamped 16:00 ET, which agrees with the last 5-minute bar ($165.18) to within 0.1%. See research log E24.
+The pipeline ran on 25 Nov 2026 on the **24 Nov close of $155.38**, down 5.9% from the 23 Nov close of $165.05 used in the previous run. The narrative and commit were completed on 28 Nov.
 
-**Market context.** NVIDIA's board reinstated Jensen Huang as CEO, eleven days after his resignation on 12 Nov ([Al Jazeera](https://aljazeera.com/news/2026/11/12/ai-titan-jensen-huang-out-as-nvidia-ceo)).
+**Market context.** The session followed the 23 Nov reinstatement of Jensen Huang as CEO ([NVIDIA 8-K](https://www.sec.gov/Archives/edgar/data/0001045810/000104581026000090/nov23pressrelease.htm)).
 
-* The stock rose as much as about 35% intraday and closed up about 31%, adding about $1 trillion of market value ([Fortune](https://fortune.com/2026/11/23/wall-street-1-trillion-jensen-huang-nvidia-stock-market-cap/); [CNN](https://www.cnn.com/2026/11/23/markets/us-stocks-rebound-intl)).
-* Reports describe public pressure for the reversal from President Trump and other tech leaders. They also report that the board cited input from senior US government officials ([Yahoo Finance](https://finance.yahoo.com/markets/stocks/article/nvidia-stock-soars-as-trump-makes-u-turn-on-jensen-huang-cheers-huangs-return-as-ceo-142239117.html); [Motley Fool](https://www.fool.com/investing/2026/11/23/nvidia-stock-soars-on-news-of-jensen-huang-s-return-here-s-what-it-means-for-investors/)).
-* The wider market had its best day since April 2025 ([Yahoo Finance live](https://sg.finance.yahoo.com/news/live/stock-market-today-monday-november-23-dow-sp-500-nasdaq-surge-after-nvidia-reinstates-jensen-huang-182039397.html); [Washington Post](https://www.washingtonpost.com/business/2026/11/23/markets-soar-huang-returns-nvidia-ceo/)). In the project's price files, SPY rose 4.7% and SMH 15.0%, and VIX fell from 35.9 to 26.6.
-* No news source found here explains the 20 Nov fall (−14.0%), so the cause of that session is still not established.
+* The stock gave back part of the previous day's 31% gain.
+* Reports describe a sharp intraday swing around a statement from Huang on Tuesday morning. The stock was at about $150.58, down 3.6% and at its low, shortly before 11 a.m. ET. It then added about $90 billion in market value within minutes, before giving part of that back ([FourWeekMBA](https://fourweekmba.com/ai-nvidias-118b-swing-in-27-minutes-around-huangs-statement/)).
+* The day's low in the project's price file ($150.50) matches that report.
+* No mainstream source found here explains the full-day decline, so the session's cause is only partly established.
 
-**Flagship forecast (1,000,000 paths), compared with the 20 Nov run:**
+**Flagship forecast (1,000,000 paths), compared with the 23 Nov run:**
 
-| Horizon | Median (20 Nov run) | **Median (23 Nov run)** | 90% interval | P(above $165.05) |
+| Horizon | Median (23 Nov run) | **Median (24 Nov run)** | 90% interval | P(above $155.38) |
 |---|---|---|---|---|
-| 1 month (23 Dec 2026) | $126.6 | **$164.3** | $87.5 – $268.6 | 49.4% |
-| 3 months | $130.6 | **$167.6** | $62.1 – $332.3 | 51.4% |
-| 6 months (26 May 2027) | $136.7 | **$175.9** | $52.0 – $397.0 | 54.7% |
-| 12 months (24 Nov 2027) | $149.2 | **$192.4** | $42.8 – $548.1 | 58.7% |
+| 1 month (24 Dec 2026) | $164.3 | **$154.9** | $83.5 – $250.6 | 49.5% |
+| 3 months | $167.6 | **$158.1** | $59.5 – $309.9 | 51.6% |
+| 6 months (27 May 2027) | $175.9 | **$165.2** | $49.5 – $373.4 | 54.6% |
+| 12 months (26 Nov 2027) | $192.4 | **$181.0** | $41.1 – $511.1 | 58.7% |
 
 **Earnings (next report, 24 Feb 2027, an estimate), as modelled:**
 
@@ -45,17 +46,17 @@ The pipeline was re-run on 24 Nov 2026 on the **23 Nov close of $165.05**, up 31
 
 **12-month path risk:**
 
-* 57% probability of touching $120 (previously 87%); 41% for $100 (previously 62%);
-* median drawdown of 47% (previously 43%);
+* 62% probability of touching $120 (previously 57%); 45% for $100 (previously 41%);
+* median drawdown of 47% (unchanged);
 * 34% probability of at least one black-swan event (unchanged);
-* 37% probability of regaining the $239.24 all-time high within 12 months.
+* 34% probability of regaining the $239.24 all-time high within 12 months (previously 37%).
 
 **What changed:**
 
-* **Medians rose 29–30%,** slightly less than the 31.5% rise in the close. The current volatility estimate rose again, from 103% to 132% annualised, after two consecutive extreme days (−14.0% then +31.5%). This widens the distribution: the 12-month 90% interval is now $43 – $548.
-* **P(up) fell at every horizon** (12 months: 60.6% → 58.7%; 1 month: 51.4% → 49.4%). With higher volatility, the median sits closer to or below the starting price.
-* **P(touch $120) fell from 87% to 57%,** because the price is now well above that level.
-* **Python vs R** agree to within 0.73% on every reported quantile (gate: 1%). This is wider than in recent runs (0.24–0.55%), which is consistent with the higher volatility.
+* **Medians fell 6%,** in line with the 5.9% fall in the close.
+* **P(up) was essentially unchanged** (12 months: 58.7% → 58.7%). The current volatility estimate eased slightly, from 132% to 129% annualised.
+* **P(touch $120) rose from 57% to 62%,** because the price is now closer to that level.
+* **Python vs R** agree to within 1.28% on the reported quantiles, which **exceeds the 1% gate**. The breach is in the 6-month 5% quantile (R $50.09 vs Python $49.46). Medians and 95% quantiles agree to within 0.2% at every horizon. See research log E25.
 
 ---
 

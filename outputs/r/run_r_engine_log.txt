@@ -1,10 +1,10 @@
 Warning messages:
 1: package 'rugarch' was built under R version 4.5.3 
 2: package 'ggplot2' was built under R version 4.5.1 
-[08:27:09] S0 = 165.05, 48 earnings reactions
-[08:27:11] GJR-GARCH-t (rugarch): alpha=0.0409 gamma=0.0850 beta=0.8842 nu=6.10  h0 vol=1.321
-[08:27:11] Drift: sample=0.555 (se 0.159) CAPM prior=0.157 (beta 2.33) -> BMA posterior mean 0.335
-[08:27:11] Earnings steps: 63,127,189,248  scales: 0.055,0.055,0.055,0.055
+[08:53:08] S0 = 155.38, 48 earnings reactions
+[08:53:10] GJR-GARCH-t (rugarch): alpha=0.0407 gamma=0.0850 beta=0.8844 nu=6.11  h0 vol=1.292
+[08:53:10] Drift: sample=0.548 (se 0.159) CAPM prior=0.155 (beta 2.29) -> BMA posterior mean 0.331
+[08:53:10] Earnings steps: 62,126,188,247  scales: 0.055,0.055,0.055,0.055
 Warning messages:
 1: In matrix(g_point, sum(bad(th)), 5, byrow = TRUE) :
   non-empty data for zero-extent matrix
@@ -26,27 +26,27 @@ Warning messages:
   non-empty data for zero-extent matrix
 10: In matrix(g_point, sum(bad(th)), 5, byrow = TRUE) :
   non-empty data for zero-extent matrix
-[08:28:44] Flagship: 1,000,000 paths x 252 days in 88.8s
-[08:28:58] Legacy GBM: 1,000,000 paths in 14.0s
+[08:54:54] Flagship: 1,000,000 paths x 252 days in 100.4s
+[08:55:10] Legacy GBM: 1,000,000 paths in 15.3s
           model day mean_R  q05_R q50_R q95_R p_up_R mean_Py q05_Py q50_Py
-1 M0_legacy_GBM  21  170.7 126.38 168.1 223.6 0.5420   170.6 126.44  168.1
-2 M0_legacy_GBM  63  182.5 106.43 174.5 286.1 0.5734   182.4 106.56  174.4
-3 M0_legacy_GBM 126  201.7  91.89 184.2 370.3 0.6021   201.6  91.76  184.2
-4 M0_legacy_GBM 252  246.6  76.77 205.9 553.0 0.6437   246.2  76.67  205.8
-5   M4_flagship  21  169.8  87.53 164.2 268.8 0.4932   169.7  87.52  164.3
-6   M4_flagship  63  179.6  62.22 167.6 332.3 0.5140   179.5  62.13  167.6
-7   M4_flagship 126  195.5  52.35 176.1 396.6 0.5483   195.5  51.97  175.9
-8   M4_flagship 252  232.5  43.10 192.6 548.5 0.5867   232.5  42.83  192.4
+1 M0_legacy_GBM  21  160.7 118.97 158.3 210.5 0.5425   160.6 119.03  158.2
+2 M0_legacy_GBM  63  171.7 100.12 164.1 268.9 0.5723   171.7 100.32  164.2
+3 M0_legacy_GBM 126  189.7  86.39 173.4 348.1 0.6028   189.8  86.38  173.4
+4 M0_legacy_GBM 252  231.8  72.16 193.9 519.3 0.6436   231.7  72.18  193.7
+5   M4_flagship  21  159.7  83.58 154.8 250.9 0.4951   159.7  83.54  154.9
+6   M4_flagship  63  168.8  59.82 158.0 310.0 0.5152   168.9  59.55  158.1
+7   M4_flagship 126  183.6  50.09 165.3 373.0 0.5462   183.6  49.46  165.2
+8   M4_flagship 252  217.9  41.35 181.2 510.1 0.5877   217.9  41.08  181.0
   q95_Py p_up_Py rel_diff_q50 rel_diff_q05 rel_diff_q95
-1  223.5  0.5415    3.314e-04   -0.0004657    0.0008223
-2  285.4  0.5724    6.040e-04   -0.0012160    0.0022188
-3  369.9  0.6021    2.052e-04    0.0013748    0.0009517
-4  550.7  0.6437    6.824e-04    0.0012915    0.0040935
-5  268.6  0.4935   -2.485e-04    0.0001635    0.0006110
-6  332.3  0.5139    6.284e-05    0.0015105    0.0000637
-7  397.0  0.5475    9.828e-04    0.0073067   -0.0009135
-8  548.1  0.5868    8.786e-04    0.0062368    0.0007852
+1  210.4  0.5415    6.582e-04   -5.025e-04    0.0005825
+2  268.7  0.5724   -9.412e-05   -1.977e-03    0.0005891
+3  348.2  0.6021   -7.678e-05    3.155e-05   -0.0003491
+4  518.5  0.6437    8.281e-04   -3.640e-04    0.0016113
+5  250.6  0.4954   -3.106e-04    4.380e-04    0.0012713
+6  309.9  0.5158   -5.552e-04    4.497e-03    0.0004183
+7  373.4  0.5459    3.303e-04    1.275e-02   -0.0009513
+8  511.1  0.5869    1.162e-03    6.462e-03   -0.0018498
 Warning message:
-Removed 36050 rows containing non-finite outside the scale range
+Removed 36919 rows containing non-finite outside the scale range
 (`stat_density()`). 
-[08:29:03] R engine done in 1.9 min
+[08:55:15] R engine done in 2.1 min

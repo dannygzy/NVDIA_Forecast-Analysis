@@ -1,39 +1,39 @@
 {
  "report_date": "2027-02-24",
  "reaction_date": "2027-02-25",
- "reaction_step": 63,
+ "reaction_step": 62,
  "options_implied_abs_move": null,
  "implied_used": false,
  "scale_source": "12-quarter average reaction (no options quote yet)",
- "model_mean_abs_move": 0.06595712771784577,
- "model_median_abs_move": 0.049879037671069104,
- "p_move_gt_10pct": 0.206322,
- "p_up_gt_10pct": 0.107142,
- "p_down_gt_10pct": 0.09918,
- "p_up": 0.486453,
+ "model_mean_abs_move": 0.06578915398575735,
+ "model_median_abs_move": 0.04969053933715667,
+ "p_move_gt_10pct": 0.205063,
+ "p_up_gt_10pct": 0.106663,
+ "p_down_gt_10pct": 0.0984,
+ "p_up": 0.486658,
  "quantiles": {
-  "q05": -0.1338011029173033,
-  "q10": -0.0996077932446712,
-  "q25": -0.051032219184647565,
-  "q50": -0.002450711814698525,
-  "q75": 0.048575967032061684,
-  "q90": 0.10403544864207508,
-  "q95": 0.1464343330739295
+  "q05": -0.13329774060688176,
+  "q10": -0.09922598932682657,
+  "q25": -0.05086547053303464,
+  "q50": -0.0024079861522577906,
+  "q75": 0.04839450140369589,
+  "q90": 0.10387348408503859,
+  "q95": 0.14626215990429192
  },
  "scenario_bucket_probability": {
-  "-20%": 0.029755,
-  "-12%": 0.091274,
-  "-6%": 0.228543,
-  "+0%": 0.320388,
-  "+6%": 0.203394,
-  "+12%": 0.086242,
-  "+20%": 0.040404
+  "-20%": 0.029499,
+  "-12%": 0.090663,
+  "-6%": 0.229016,
+  "+0%": 0.320858,
+  "+6%": 0.203602,
+  "+12%": 0.085951,
+  "+20%": 0.040411
  }
 }
--20%: 6m median 141.6  12m median 154.3  P(up 12m) 0.46
--12%: 6m median 155.2  12m median 169.6  P(up 12m) 0.52
--6%: 6m median 166.0  12m median 181.2  P(up 12m) 0.55
-+0%: 6m median 177.1  12m median 193.4  P(up 12m) 0.59
-+6%: 6m median 186.9  12m median 204.4  P(up 12m) 0.62
-+12%: 6m median 198.2  12m median 216.8  P(up 12m) 0.65
-+20%: 6m median 212.4  12m median 232.6  P(up 12m) 0.68
+-20%: 6m median 132.6  12m median 145.0  P(up 12m) 0.46
+-12%: 6m median 145.9  12m median 160.4  P(up 12m) 0.52
+-6%: 6m median 156.2  12m median 171.0  P(up 12m) 0.56
++0%: 6m median 165.8  12m median 182.0  P(up 12m) 0.59
++6%: 6m median 175.8  12m median 192.4  P(up 12m) 0.62
++12%: 6m median 185.6  12m median 203.8  P(up 12m) 0.65
++20%: 6m median 199.4  12m median 218.5  P(up 12m) 0.68

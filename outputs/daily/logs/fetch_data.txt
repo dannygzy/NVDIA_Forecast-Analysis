@@ -1,8 +1,8 @@
-NVDA: 2026-11-23 close FILLED from Yahoo regular-market quote 165.05 (stamped 2026-11-23 16:00 ET; last 5m bar 165.18)
-NVDA: 2991 rows, last 2026-11-23
-SPY: 2026-11-23 close FILLED from Yahoo regular-market quote 722.29 (stamped 2026-11-23 16:00 ET; last 5m bar 722.39)
-SPY: 2991 rows, last 2026-11-23
-^VIX: 2993 rows, last 2026-11-23
-SMH: 2026-11-23 close FILLED from Yahoo regular-market quote 460.18 (stamped 2026-11-23 16:00 ET; last 5m bar 460.16)
-SMH: 2991 rows, last 2026-11-23
+NVDA: 2026-11-24 close FILLED from Yahoo regular-market quote 155.38 (stamped 2026-11-24 16:00 ET; last 5m bar 155.48)
+NVDA: 2992 rows, last 2026-11-24
+SPY: 2026-11-24 close FILLED from Yahoo regular-market quote 718.78 (stamped 2026-11-24 16:00 ET; last 5m bar 718.79)
+SPY: 2992 rows, last 2026-11-24
+^VIX: 2994 rows, last 2026-11-24
+SMH: 2026-11-24 close FILLED from Yahoo regular-market quote 426.75 (stamped 2026-11-24 16:00 ET; last 5m bar 427.58)
+SMH: 2992 rows, last 2026-11-24
 earnings + financials saved
