@@ -1,0 +1,6 @@
+# Generated pages and outputs: exclude from GitHub's language statistics so the bar reflects the code (Python, R)
+docs/** linguist-documentation
+deliverables/** linguist-documentation
+reports/*.html linguist-generated
+outputs/** linguist-generated
+*.Rmd linguist-detectable
