@@ -388,6 +388,15 @@ v3's R engine failed with `vcov(fit)[pn, pn]: no 'dimnames' attribute`.
 * **Reproducibility note.** Rebuilding `data.js` with the same seed changed only the last digit of a few regime-switching histogram bins. The statsmodels Markov fit is not bit-exact across runs, so that statement in the README was softened.
 * **Pushed with it:** the 24 Nov re-run (E25), which a scheduled run had held back because Python vs R breached the 1% gate (1.28%, in the far left tail). It is published as documented; the investigation is still open.
 
+## E27 · 30 Nov 2026: daily re-run on the 27 Nov close
+
+* **Inputs.** Close $150.49 on 27 Nov 2026, a shortened post-Thanksgiving session (previous run: 24 Nov, $155.38, −3.1%). Valuation date 27 Nov. The 25 Nov close ($149.30) was never run on its own; it enters only as history. No blank closes; no fallback fills.
+* **Calendar check.** Four future report dates present (24 Feb, 26 May, 25 Aug, 17 Nov 2027, all estimates). A search found no announcement yet of the Q4 FY2027 date (last year's was announced on 28 Jan). Holidays run to 24 Dec 2027, which covers 13 months. No options-implied move (next report is outside 5 trading days). Config changes: valuation_date only.
+* **Market context.** NVDA underperformed on both sessions: −3.9% on 25 Nov (SPY −0.3%, SMH −1.0%) and +0.8% on 27 Nov (SPY +1.6%, SMH +4.2%). No mainstream source found explaining either move. Open items in the news: the reported SEC investigation and Huang's 1 Dec appearance (Star-Advertiser, citing the WSJ).
+* **Headline.** Flagship medians $151.1 / $162.3 / $178.1 at 1, 6 and 12 months (previous $154.9 / $165.2 / $181.0). P(up) at 12 months 60.0% (58.7%). P(touch $120) 64% (62%). Median drawdown 45% (47%). Current volatility 116% annualised (129%).
+* **Python vs R.** Max relative difference 0.88%, back under the 1% gate (1.28% on 24 Nov). This fits the E25 reading that the left-tail gap scales with current volatility. The investigation stays open because the gap is still wider than the 0.2–0.3% seen at normal volatility. q05 < median < q95 at all horizons. `docs/data.js` carries valuation_date 2026-11-27.
+* **Pipeline.** `daily_update.py` exited 0 on the first attempt, in about 10 minutes.
+
 ## E17 · What I would do next
 
 1. **Panel validation** of the drift prior and the dispersion: the same pipeline on the 30 largest SMH constituents. This avoids tuning on one realised winner.

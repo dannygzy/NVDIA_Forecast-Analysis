@@ -99,6 +99,8 @@ filled from a second source)</a></li>
 breached)</a></li>
 <li><a href="#e26--28-nov-2026-public-showcase-github-pages" id="toc-e26--28-nov-2026-public-showcase-github-pages">E26 · 28 Nov
 2026: public showcase (GitHub Pages)</a></li>
+<li><a href="#e27--30-nov-2026-daily-re-run-on-the-27-nov-close" id="toc-e27--30-nov-2026-daily-re-run-on-the-27-nov-close">E27 · 30 Nov
+2026: daily re-run on the 27 Nov close</a></li>
 <li><a href="#e17--what-i-would-do-next" id="toc-e17--what-i-would-do-next">E17 · What I would do next</a></li>
 </ul></li>
 </ul>
@@ -1241,6 +1243,37 @@ softened.</li>
 scheduled run had held back because Python vs R breached the 1% gate
 (1.28%, in the far left tail). It is published as documented; the
 investigation is still open.</li>
+</ul>
+<h2 id="e27--30-nov-2026-daily-re-run-on-the-27-nov-close">E27 · 30 Nov
+2026: daily re-run on the 27 Nov close</h2>
+<ul>
+<li><strong>Inputs.</strong> Close $150.49 on 27 Nov 2026, a shortened
+post-Thanksgiving session (previous run: 24 Nov, $155.38, −3.1%).
+Valuation date 27 Nov. The 25 Nov close ($149.30) was never run on its
+own; it enters only as history. No blank closes; no fallback fills.</li>
+<li><strong>Calendar check.</strong> Four future report dates present
+(24 Feb, 26 May, 25 Aug, 17 Nov 2027, all estimates). A search found no
+announcement yet of the Q4 FY2027 date (last year&#39;s was announced on 28
+Jan). Holidays run to 24 Dec 2027, which covers 13 months. No
+options-implied move (next report is outside 5 trading days). Config
+changes: valuation_date only.</li>
+<li><strong>Market context.</strong> NVDA underperformed on both
+sessions: −3.9% on 25 Nov (SPY −0.3%, SMH −1.0%) and +0.8% on 27 Nov
+(SPY +1.6%, SMH +4.2%). No mainstream source found explaining either
+move. Open items in the news: the reported SEC investigation and Huang&#39;s
+1 Dec appearance (Star-Advertiser, citing the WSJ).</li>
+<li><strong>Headline.</strong> Flagship medians $151.1 / $162.3 / $178.1
+at 1, 6 and 12 months (previous $154.9 / $165.2 / $181.0). P(up) at 12
+months 60.0% (58.7%). P(touch $120) 64% (62%). Median drawdown 45%
+(47%). Current volatility 116% annualised (129%).</li>
+<li><strong>Python vs R.</strong> Max relative difference 0.88%, back
+under the 1% gate (1.28% on 24 Nov). This fits the E25 reading that the
+left-tail gap scales with current volatility. The investigation stays
+open because the gap is still wider than the 0.2–0.3% seen at normal
+volatility. q05 &lt; median &lt; q95 at all horizons.
+<code>docs/data.js</code> carries valuation_date 2026-11-27.</li>
+<li><strong>Pipeline.</strong> <code>daily_update.py</code> exited 0 on
+the first attempt, in about 10 minutes.</li>
 </ul>
 <h2 id="e17--what-i-would-do-next">E17 · What I would do next</h2>
 <ol type="1">

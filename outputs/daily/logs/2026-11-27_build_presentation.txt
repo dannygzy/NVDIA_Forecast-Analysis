@@ -1,0 +1,6 @@
+re-simulated M0_legacy_GBM: 6m median 167.95
+re-simulated M1_calibrated_GBM: 6m median 166.50
+re-simulated M2_merton: 6m median 166.57
+re-simulated M3_regime_switch: 6m median 165.68
+re-simulated M4_flagship: 6m median 162.25
+wrote docs/data.js (120 KB)

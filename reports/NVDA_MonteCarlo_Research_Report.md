@@ -17,46 +17,46 @@
 | 20 Nov 2026 | $125.53 | $126.6 | $136.7 | $149.2 | 60.6% | 87% | 24 Feb 2027 |
 | 23 Nov 2026 | $165.05 | $164.2 | $175.9 | $192.4 | 58.7% | 57% | 24 Feb 2027 |
 | 24 Nov 2026 | $155.38 | $154.9 | $165.2 | $181.0 | 58.7% | 62% | 24 Feb 2027 |
+| 27 Nov 2026 | $150.49 | $151.1 | $162.2 | $178.1 | 60.0% | 64% | 24 Feb 2027 |
 <!-- DAILY-RERUNS:END -->
 
-## Latest update: re-run on the 24 November 2026 close
+## Latest update: re-run on the 27 November 2026 close
 
-The pipeline ran on 25 Nov 2026 on the **24 Nov close of $155.38**, down 5.9% from the 23 Nov close of $165.05 used in the previous run. The narrative and commit were completed on 28 Nov.
+The pipeline ran on 30 Nov 2026 on the **27 Nov close of $150.49** (a shortened post-Thanksgiving session), down 3.1% from the 24 Nov close of $155.38 used in the previous run. The 25 Nov close ($149.30, −3.9% on the day) was not run separately; it is in the price history.
 
-**Market context.** The session followed the 23 Nov reinstatement of Jensen Huang as CEO ([NVIDIA 8-K](https://www.sec.gov/Archives/edgar/data/0001045810/000104581026000090/nov23pressrelease.htm)).
+**Market context.**
 
-* The stock gave back part of the previous day's 31% gain.
-* Reports describe a sharp intraday swing around a statement from Huang on Tuesday morning. The stock was at about $150.58, down 3.6% and at its low, shortly before 11 a.m. ET. It then added about $90 billion in market value within minutes, before giving part of that back ([FourWeekMBA](https://fourweekmba.com/ai-nvidias-118b-swing-in-27-minutes-around-huangs-statement/)).
-* The day's low in the project's price file ($150.50) matches that report.
-* No mainstream source found here explains the full-day decline, so the session's cause is only partly established.
+* NVDA lagged its benchmarks over both sessions. On 25 Nov it fell 3.9% while SPY fell 0.3% and SMH 1.0%. On 27 Nov it rose 0.8% while SPY rose 1.6% and SMH 4.2% (project price files).
+* No mainstream source found here explains either session. The governance overhang remains: the board accepted Huang's resignation on 12 Nov and initially ruled out his return ([Euronews](https://www.euronews.com/2026/11/18/nvidia-beats-forecasts-and-rules-out-huangs-return-as-ceo), [Stocktwits](https://stocktwits.com/news-articles/markets/equity/nvidia-board-chairman-harvey-jones-confirms-huang-will-not-be-reinstated-nvidia-outlook-beats/cNbO96fR9hW)) before reinstating him on 23 Nov.
+* The Wall Street Journal reported an SEC investigation of the company, with Huang due to appear on 1 December ([Honolulu Star-Advertiser](https://www.staradvertiser.com/2026/11/18/breaking-news/nvidia-retreats-as-strong-outlook-fails-to-dispel-uncertainty/)).
 
-**Flagship forecast (1,000,000 paths), compared with the 23 Nov run:**
+**Flagship forecast (1,000,000 paths), compared with the 24 Nov run:**
 
-| Horizon | Median (23 Nov run) | **Median (24 Nov run)** | 90% interval | P(above $155.38) |
+| Horizon | Median (24 Nov run) | **Median (27 Nov run)** | 90% interval | P(above $150.49) |
 |---|---|---|---|---|
-| 1 month (24 Dec 2026) | $164.3 | **$154.9** | $83.5 – $250.6 | 49.5% |
-| 3 months | $167.6 | **$158.1** | $59.5 – $309.9 | 51.6% |
-| 6 months (27 May 2027) | $175.9 | **$165.2** | $49.5 – $373.4 | 54.6% |
-| 12 months (26 Nov 2027) | $192.4 | **$181.0** | $41.1 – $511.1 | 58.7% |
+| 1 month (29 Dec 2026) | $154.9 | **$151.1** | $86.6 – $233.8 | 50.6% |
+| 3 months | $158.1 | **$154.9** | $64.0 – $288.7 | 52.9% |
+| 6 months (1 Jun 2027) | $165.2 | **$162.3** | $53.7 – $349.2 | 55.9% |
+| 12 months (30 Nov 2027) | $181.0 | **$178.1** | $44.0 – $481.1 | 60.0% |
 
 **Earnings (next report, 24 Feb 2027, an estimate), as modelled:**
 
-* No options-implied move is used: the report is outside the five-trading-day window. The model uses the 12-quarter historical reaction (mean |move| 6.6%).
-* There is a 21% chance of a move larger than 10%.
+* No options-implied move is used: the report is outside the five-trading-day window, and NVIDIA has not yet announced the date. The model uses the 12-quarter historical reaction (mean |move| 6.5%).
+* There is a 20% chance of a move larger than 10%.
 
 **12-month path risk:**
 
-* 62% probability of touching $120 (previously 57%); 45% for $100 (previously 41%);
-* median drawdown of 47% (unchanged);
+* 64% probability of touching $120 (previously 62%); 45% for $100 (unchanged);
+* median drawdown of 45% (previously 47%);
 * 34% probability of at least one black-swan event (unchanged);
-* 34% probability of regaining the $239.24 all-time high within 12 months (previously 37%).
+* 32% probability of regaining the $239.24 all-time high within 12 months (previously 34%).
 
 **What changed:**
 
-* **Medians fell 6%,** in line with the 5.9% fall in the close.
-* **P(up) was essentially unchanged** (12 months: 58.7% → 58.7%). The current volatility estimate eased slightly, from 132% to 129% annualised.
-* **P(touch $120) rose from 57% to 62%,** because the price is now closer to that level.
-* **Python vs R** agree to within 1.28% on the reported quantiles, which **exceeds the 1% gate**. The breach is in the 6-month 5% quantile (R $50.09 vs Python $49.46). Medians and 95% quantiles agree to within 0.2% at every horizon. See research log E25.
+* **Medians fell 2–3%,** slightly less than the 3.1% fall in the close.
+* **P(up) rose slightly** (12 months: 58.7% → 60.0%) and the 90% intervals narrowed, because the current volatility estimate fell from 129% to 116% annualised as the 20–23 Nov shocks decay in the GARCH filter.
+* **P(touch $120) rose from 62% to 64%,** because the price is closer to that level; the lower volatility partly offsets this.
+* **Python vs R** agree to within 0.88% on the reported quantiles, back inside the 1% gate (1.28% in the previous run). The narrowing matches the fall in volatility. See research log E27.
 
 ---
 
