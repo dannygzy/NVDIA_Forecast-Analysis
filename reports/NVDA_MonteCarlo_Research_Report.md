@@ -18,26 +18,26 @@
 | 23 Nov 2026 | $165.05 | $164.2 | $175.9 | $192.4 | 58.7% | 57% | 24 Feb 2027 |
 | 24 Nov 2026 | $155.38 | $154.9 | $165.2 | $181.0 | 58.7% | 62% | 24 Feb 2027 |
 | 27 Nov 2026 | $150.49 | $151.1 | $162.2 | $178.1 | 60.0% | 64% | 24 Feb 2027 |
+| 30 Nov 2026 | $152.55 | $153.7 | $165.8 | $182.4 | 60.8% | 61% | 24 Feb 2027 |
 <!-- DAILY-RERUNS:END -->
 
-## Latest update: re-run on the 27 November 2026 close
+## Latest update: re-run on the 30 November 2026 close
 
-The pipeline ran on 30 Nov 2026 on the **27 Nov close of $150.49** (a shortened post-Thanksgiving session), down 3.1% from the 24 Nov close of $155.38 used in the previous run. The 25 Nov close ($149.30, −3.9% on the day) was not run separately; it is in the price history.
+The pipeline ran on 1 Dec 2026 on the **30 Nov close of $152.55**, up 1.4% from the 27 Nov close of $150.49 used in the previous run.
 
 **Market context.**
 
-* NVDA lagged its benchmarks over both sessions. On 25 Nov it fell 3.9% while SPY fell 0.3% and SMH 1.0%. On 27 Nov it rose 0.8% while SPY rose 1.6% and SMH 4.2% (project price files).
-* No mainstream source found here explains either session. The governance overhang remains: the board accepted Huang's resignation on 12 Nov and initially ruled out his return ([Euronews](https://www.euronews.com/2026/11/18/nvidia-beats-forecasts-and-rules-out-huangs-return-as-ceo), [Stocktwits](https://stocktwits.com/news-articles/markets/equity/nvidia-board-chairman-harvey-jones-confirms-huang-will-not-be-reinstated-nvidia-outlook-beats/cNbO96fR9hW)) before reinstating him on 23 Nov.
-* The Wall Street Journal reported an SEC investigation of the company, with Huang due to appear on 1 December ([Honolulu Star-Advertiser](https://www.staradvertiser.com/2026/11/18/breaking-news/nvidia-retreats-as-strong-outlook-fails-to-dispel-uncertainty/)).
+* NVDA rose 1.4% but again lagged the semiconductor ETF: SMH rose 2.1%, SPY 0.6%, and the VIX fell from 23.8 to 22.0 (project price files). Volume of about 280 million shares was well above the 186 million of the shortened 27 Nov session.
+* No mainstream source found here explains the session. The governance and regulatory overhang remains: the SEC has opened a civil investigation into whether NVIDIA's disclosures gave investors an accurate picture of the business ([InvestmentNews](https://www.investmentnews.com/equities/embattled-nvidia-faces-sec-probe-as-california-attorney-general-mulls-action/269054), [TweakTown](https://www.tweaktown.com/news/114760/sec-opens-investigation-into-nvidia-over-whether-investors-were-misled-to-boost-earnings/index.html)). Huang's appearance reported for 1 December falls after this close.
 
-**Flagship forecast (1,000,000 paths), compared with the 24 Nov run:**
+**Flagship forecast (1,000,000 paths), compared with the 27 Nov run:**
 
-| Horizon | Median (24 Nov run) | **Median (27 Nov run)** | 90% interval | P(above $150.49) |
+| Horizon | Median (27 Nov run) | **Median (30 Nov run)** | 90% interval | P(above $152.55) |
 |---|---|---|---|---|
-| 1 month (29 Dec 2026) | $154.9 | **$151.1** | $86.6 – $233.8 | 50.6% |
-| 3 months | $158.1 | **$154.9** | $64.0 – $288.7 | 52.9% |
-| 6 months (1 Jun 2027) | $165.2 | **$162.3** | $53.7 – $349.2 | 55.9% |
-| 12 months (30 Nov 2027) | $181.0 | **$178.1** | $44.0 – $481.1 | 60.0% |
+| 1 month (30 Dec 2026) | $151.1 | **$153.7** | $91.1 – $232.1 | 51.2% |
+| 3 months | $154.9 | **$158.0** | $68.5 – $286.3 | 53.6% |
+| 6 months (2 Jun 2027) | $162.3 | **$165.7** | $57.6 – $347.4 | 56.8% |
+| 12 months (1 Dec 2027) | $178.1 | **$182.4** | $47.1 – $482.4 | 60.8% |
 
 **Earnings (next report, 24 Feb 2027, an estimate), as modelled:**
 
@@ -46,17 +46,17 @@ The pipeline ran on 30 Nov 2026 on the **27 Nov close of $150.49** (a shortened 
 
 **12-month path risk:**
 
-* 64% probability of touching $120 (previously 62%); 45% for $100 (unchanged);
-* median drawdown of 45% (previously 47%);
+* 61% probability of touching $120 (previously 64%); 42% for $100 (previously 45%);
+* median drawdown of 44% (previously 45%);
 * 34% probability of at least one black-swan event (unchanged);
-* 32% probability of regaining the $239.24 all-time high within 12 months (previously 34%).
+* 33% probability of regaining the $239.24 all-time high within 12 months (previously 32%).
 
 **What changed:**
 
-* **Medians fell 2–3%,** slightly less than the 3.1% fall in the close.
-* **P(up) rose slightly** (12 months: 58.7% → 60.0%) and the 90% intervals narrowed, because the current volatility estimate fell from 129% to 116% annualised as the 20–23 Nov shocks decay in the GARCH filter.
-* **P(touch $120) rose from 62% to 64%,** because the price is closer to that level; the lower volatility partly offsets this.
-* **Python vs R** agree to within 0.88% on the reported quantiles, back inside the 1% gate (1.28% in the previous run). The narrowing matches the fall in volatility. See research log E27.
+* **Medians rose 1.7–2.4%,** slightly more than the 1.4% rise in the close.
+* **The intervals narrowed again at the low end** (12-month 5th percentile $44.0 → $47.1), because the current volatility estimate fell from 116% to 109% annualised as the 20–23 Nov shocks keep decaying in the GARCH filter. P(up) at 12 months rose from 60.0% to 60.8%.
+* **P(touch $120) fell from 64% to 61%,** from the higher price and lower volatility together.
+* **Python vs R** agree to within 0.33% on the reported quantiles (0.88% previously), the tightest since the 20 Nov shock. This supports the E25/E27 reading that the left-tail gap scales with current volatility. See research log E28.
 
 ---
 

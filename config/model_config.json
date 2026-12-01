@@ -1,6 +1,6 @@
 {
   "_comment": "Single source of truth for BOTH the Python and R engines. Values marked 'prior' are expert-judgement inputs (documented in reports/RESEARCH_LOG.md); everything else is estimated from data at run time.",
-  "valuation_date": "2026-11-27",
+  "valuation_date": "2026-11-30",
   "ticker": "NVDA",
   "n_paths": 1000000,
   "chunk_size": 50000,

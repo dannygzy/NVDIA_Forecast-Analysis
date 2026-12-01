@@ -397,6 +397,15 @@ v3's R engine failed with `vcov(fit)[pn, pn]: no 'dimnames' attribute`.
 * **Python vs R.** Max relative difference 0.88%, back under the 1% gate (1.28% on 24 Nov). This fits the E25 reading that the left-tail gap scales with current volatility. The investigation stays open because the gap is still wider than the 0.2–0.3% seen at normal volatility. q05 < median < q95 at all horizons. `docs/data.js` carries valuation_date 2026-11-27.
 * **Pipeline.** `daily_update.py` exited 0 on the first attempt, in about 10 minutes.
 
+## E28 · 1 Dec 2026: daily re-run on the 30 Nov close
+
+* **Inputs.** Close $152.55 on 30 Nov 2026 (previous run: 27 Nov, $150.49, +1.4%). Valuation date 30 Nov. No blank closes; no fallback fills. The full-history Yahoo re-download again changed old adjusted prices only in the last floating-point digits.
+* **Calendar check.** Four future report dates present (24 Feb, 26 May, 25 Aug, 17 Nov 2027, all estimates). The weekly date search was not repeated (done 30 Nov; the next report is more than 30 days away). Holidays run to 24 Dec 2027, and no NYSE holiday falls between then and 1 Jan 2028 (13 months out; New Year's Day 2028 is a Saturday and is not observed). 2028 holidays should be appended before mid-December, when MLK Day (17 Jan 2028) enters the 13-month window. No options-implied move. Config changes: valuation_date only.
+* **Market context.** NVDA +1.4%, again behind SMH (+2.1%), with SPY +0.6% and the VIX down from 23.8 to 22.0 (project price files). Volume was about 280m shares. No mainstream source explaining the session was found. The SEC disclosure investigation remains the main open item.
+* **Headline.** Flagship medians $153.7 / $165.7 / $182.4 at 1, 6 and 12 months (previous $151.1 / $162.3 / $178.1). P(up) at 12 months 60.8% (60.0%). P(touch $120) 61% (64%). Median drawdown 44% (45%). Current volatility 109% annualised (116%).
+* **Python vs R.** Max relative difference 0.33% (0.88% previously; 1.28% on 24 Nov), close to the 0.2–0.3% seen at normal volatility. This is further support for the volatility-scaling explanation in E25/E27. q05 < median < q95 at all horizons. `docs/data.js` carries valuation_date 2026-11-30.
+* **Pipeline.** `daily_update.py` exited 0 on the first attempt, in about 10 minutes.
+
 ## E17 · What I would do next
 
 1. **Panel validation** of the drift prior and the dispersion: the same pipeline on the 30 largest SMH constituents. This avoids tuning on one realised winner.

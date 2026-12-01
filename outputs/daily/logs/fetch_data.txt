@@ -1,5 +1,5 @@
-NVDA: 2994 rows, last 2026-11-27
-SPY: 2994 rows, last 2026-11-27
-^VIX: 2997 rows, last 2026-11-27
-SMH: 2994 rows, last 2026-11-27
+NVDA: 2995 rows, last 2026-11-30
+SPY: 2995 rows, last 2026-11-30
+^VIX: 2998 rows, last 2026-11-30
+SMH: 2995 rows, last 2026-11-30
 earnings + financials saved
