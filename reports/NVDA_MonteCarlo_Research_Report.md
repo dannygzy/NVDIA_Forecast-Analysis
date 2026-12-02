@@ -19,44 +19,44 @@
 | 24 Nov 2026 | $155.38 | $154.9 | $165.2 | $181.0 | 58.7% | 62% | 24 Feb 2027 |
 | 27 Nov 2026 | $150.49 | $151.1 | $162.2 | $178.1 | 60.0% | 64% | 24 Feb 2027 |
 | 30 Nov 2026 | $152.55 | $153.7 | $165.8 | $182.4 | 60.8% | 61% | 24 Feb 2027 |
+| 1 Dec 2026 | $156.67 | $158.3 | $171.6 | $189.0 | 61.6% | 56% | 24 Feb 2027 |
 <!-- DAILY-RERUNS:END -->
 
-## Latest update: re-run on the 30 November 2026 close
+## Latest update: re-run on the 1 December 2026 close
 
-The pipeline ran on 1 Dec 2026 on the **30 Nov close of $152.55**, up 1.4% from the 27 Nov close of $150.49 used in the previous run.
+The pipeline ran on 2 Dec 2026 on the **1 Dec close of $156.67**, up 2.7% from the 30 Nov close of $152.55 used in the previous run.
 
 **Market context.**
 
-* NVDA rose 1.4% but again lagged the semiconductor ETF: SMH rose 2.1%, SPY 0.6%, and the VIX fell from 23.8 to 22.0 (project price files). Volume of about 280 million shares was well above the 186 million of the shortened 27 Nov session.
-* No mainstream source found here explains the session. The governance and regulatory overhang remains: the SEC has opened a civil investigation into whether NVIDIA's disclosures gave investors an accurate picture of the business ([InvestmentNews](https://www.investmentnews.com/equities/embattled-nvidia-faces-sec-probe-as-california-attorney-general-mulls-action/269054), [TweakTown](https://www.tweaktown.com/news/114760/sec-opens-investigation-into-nvidia-over-whether-investors-were-misled-to-boost-earnings/index.html)). Huang's appearance reported for 1 December falls after this close.
+* NVDA rose 2.7% in a broad chip rally but again lagged the semiconductor ETF: SMH rose 4.0%, SPY 0.8%, and the VIX fell from 22.0 to 19.3 (project price files). Volume was about 232 million shares, down from 283 million on 30 Nov.
+* No mainstream report of the session itself was found here. The day's company-specific event was former CEO Jensen Huang's scheduled closed-door, transcribed interviews with three House committees (China Select, Foreign Affairs, Intelligence), with NVIDIA's general counsel due on 2 Dec and a Senate Banking request for 3 Dec ([Axios](https://axios.com/2026/11/17/nvidia-jensen-huang-congress-testify-dates), [Al Jazeera](https://www.aljazeera.com/economy/2026/11/17/jensen-huang-to-testify-before-us-house-committees-next-month), [Newsquawk](https://www.newsquawk.com/headlines/former-nvidia-nvda-ceo-jensen-huang-will-appear-before-us-house-panels-on-december-1)). The SEC disclosure investigation remains open ([InvestmentNews](https://www.investmentnews.com/equities/embattled-nvidia-faces-sec-probe-as-california-attorney-general-mulls-action/269054)). No outcome of the interviews was reported in the sources found.
 
-**Flagship forecast (1,000,000 paths), compared with the 27 Nov run:**
+**Flagship forecast (1,000,000 paths), compared with the 30 Nov run:**
 
-| Horizon | Median (27 Nov run) | **Median (30 Nov run)** | 90% interval | P(above $152.55) |
+| Horizon | Median (30 Nov run) | **Median (1 Dec run)** | 90% interval | P(above $156.67) |
 |---|---|---|---|---|
-| 1 month (30 Dec 2026) | $151.1 | **$153.7** | $91.1 – $232.1 | 51.2% |
-| 3 months | $154.9 | **$158.0** | $68.5 – $286.3 | 53.6% |
-| 6 months (2 Jun 2027) | $162.3 | **$165.7** | $57.6 – $347.4 | 56.8% |
-| 12 months (1 Dec 2027) | $178.1 | **$182.4** | $47.1 – $482.4 | 60.8% |
+| 1 month (31 Dec 2026) | $153.7 | **$158.3** | $96.4 – $234.0 | 51.7% |
+| 3 months | $158.0 | **$163.2** | $73.5 – $288.4 | 54.5% |
+| 6 months (3 Jun 2027) | $165.7 | **$171.6** | $62.1 – $351.7 | 57.6% |
+| 12 months (2 Dec 2027) | $182.4 | **$189.0** | $50.7 – $490.7 | 61.6% |
 
 **Earnings (next report, 24 Feb 2027, an estimate), as modelled:**
 
-* No options-implied move is used: the report is outside the five-trading-day window, and NVIDIA has not yet announced the date. The model uses the 12-quarter historical reaction (mean |move| 6.5%).
+* No options-implied move is used: the report is outside the five-trading-day window, and NVIDIA has not yet announced the date. The model uses the 12-quarter historical reaction (mean |move| 6.4%).
 * There is a 20% chance of a move larger than 10%.
 
 **12-month path risk:**
 
-* 61% probability of touching $120 (previously 64%); 42% for $100 (previously 45%);
-* median drawdown of 44% (previously 45%);
+* 56% probability of touching $120 (previously 61%); 39% for $100 (previously 42%);
+* median drawdown of 43% (previously 44%);
 * 34% probability of at least one black-swan event (unchanged);
-* 33% probability of regaining the $239.24 all-time high within 12 months (previously 32%).
+* 35% probability of regaining the $239.24 all-time high within 12 months (previously 33%).
 
 **What changed:**
 
-* **Medians rose 1.7–2.4%,** slightly more than the 1.4% rise in the close.
-* **The intervals narrowed again at the low end** (12-month 5th percentile $44.0 → $47.1), because the current volatility estimate fell from 116% to 109% annualised as the 20–23 Nov shocks keep decaying in the GARCH filter. P(up) at 12 months rose from 60.0% to 60.8%.
-* **P(touch $120) fell from 64% to 61%,** from the higher price and lower volatility together.
-* **Python vs R** agree to within 0.33% on the reported quantiles (0.88% previously), the tightest since the 20 Nov shock. This supports the E25/E27 reading that the left-tail gap scales with current volatility. See research log E28.
+* **Medians rose 3.0–3.6%,** a little more than the 2.7% rise in the close, as the drift posterior mean edged up (33.0% → 33.4% a year).
+* **Volatility kept decaying:** the current estimate fell from 109% to 103% annualised, so the 12-month 5th percentile rose from $47.1 to $50.7 and P(touch $120) fell from 61% to 56%. P(up) at 12 months rose from 60.8% to 61.6%.
+* **Python vs R** agree to within 0.99% (0.33% previously), only just inside the 1% gate. The whole gap sits in one quantile, the 12-month 5th percentile (R $51.16, Python $50.66); every other reported quantile agrees within 0.22%. This does not fit the E25/E27 volatility-scaling reading, since volatility fell. See research log E29.
 
 ---
 

@@ -1,0 +1,3 @@
+wrote presentation, report and log HTML to C:\Users\User\OneDrive\Desktop\DeltaG_content\R Programming\NVDIA_Forecast&Analysis\deliverables
+wrote NVDA_MonteCarlo_Research_Report.pdf (1.3 MB)
+published report.html, research-log.html and the PDF to docs/ (GitHub Pages)

@@ -1,0 +1,39 @@
+{
+ "report_date": "2027-02-24",
+ "reaction_date": "2027-02-25",
+ "reaction_step": 59,
+ "options_implied_abs_move": null,
+ "implied_used": false,
+ "scale_source": "12-quarter average reaction (no options quote yet)",
+ "model_mean_abs_move": 0.06459271702747527,
+ "model_median_abs_move": 0.04894332094005216,
+ "p_move_gt_10pct": 0.198653,
+ "p_up_gt_10pct": 0.103953,
+ "p_down_gt_10pct": 0.0947,
+ "p_up": 0.48668,
+ "quantiles": {
+  "q05": -0.13058707751191223,
+  "q10": -0.09740338917826005,
+  "q25": -0.050035030370708805,
+  "q50": -0.0023690638750226145,
+  "q75": 0.04775103312910356,
+  "q90": 0.10229988286143647,
+  "q95": 0.14364766793118894
+ },
+ "scenario_bucket_probability": {
+  "-20%": 0.027349,
+  "-12%": 0.088962,
+  "-6%": 0.229706,
+  "+0%": 0.326025,
+  "+6%": 0.204474,
+  "+12%": 0.084901,
+  "+20%": 0.038583
+ }
+}
+-20%: 6m median 133.1  12m median 146.5  P(up 12m) 0.47
+-12%: 6m median 146.2  12m median 161.0  P(up 12m) 0.53
+-6%: 6m median 156.4  12m median 171.7  P(up 12m) 0.57
++0%: 6m median 166.3  12m median 183.0  P(up 12m) 0.61
++6%: 6m median 176.3  12m median 194.1  P(up 12m) 0.64
++12%: 6m median 186.6  12m median 204.8  P(up 12m) 0.67
++20%: 6m median 199.9  12m median 219.8  P(up 12m) 0.71

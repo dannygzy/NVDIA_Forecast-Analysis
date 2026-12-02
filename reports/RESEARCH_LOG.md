@@ -406,6 +406,15 @@ v3's R engine failed with `vcov(fit)[pn, pn]: no 'dimnames' attribute`.
 * **Python vs R.** Max relative difference 0.33% (0.88% previously; 1.28% on 24 Nov), close to the 0.2–0.3% seen at normal volatility. This is further support for the volatility-scaling explanation in E25/E27. q05 < median < q95 at all horizons. `docs/data.js` carries valuation_date 2026-11-30.
 * **Pipeline.** `daily_update.py` exited 0 on the first attempt, in about 10 minutes.
 
+## E29 · 2 Dec 2026: daily re-run on the 1 Dec close
+
+* **Inputs.** Close $156.67 on 1 Dec 2026 (previous run: 30 Nov, $152.55, +2.7%). Valuation date 1 Dec. No blank closes; no fallback fills.
+* **Calendar check.** Four future report dates present (24 Feb, 26 May, 25 Aug, 17 Nov 2027, all estimates). The weekly date search was not repeated (done 30 Nov; next report more than 30 days away). Holidays run to 24 Dec 2027; no NYSE holiday falls between then and 2 Jan 2028 (13 months out). 2028 holidays still need appending before mid-December (MLK Day, 17 Jan 2028). No options-implied move. Config changes: valuation_date only.
+* **Market context.** NVDA +2.7%, behind SMH (+4.0%), with SPY +0.8% and the VIX down from 22.0 to 19.3 (project price files). Volume about 232m shares. The company-specific event was Jensen Huang's scheduled closed-door House committee interviews on 1 Dec (Axios, Al Jazeera, Newsquawk); no report of their outcome was found.
+* **Headline.** Flagship medians $158.3 / $171.6 / $189.0 at 1, 6 and 12 months (previous $153.7 / $165.7 / $182.4). P(up) at 12 months 61.6% (60.8%). P(touch $120) 56% (61%). Median drawdown 43% (44%). Current volatility 103% annualised (109%).
+* **Python vs R.** Max relative difference 0.995%, only just inside the 1% gate (0.33% on 30 Nov). The gap is confined to the flagship 12-month q05 (R $51.16 vs Python $50.66, about 3.5 Python MCSEs); all other flagship quantiles agree within 0.22% and the GBM benchmark within 0.20%. Because current volatility fell, this does not fit the E25/E27 volatility-scaling explanation; a likely cause is the two engines' different random streams interacting with the black-swan/drawdown left tail, but that is not verified. Worth watching: if the next run breaches 1%, investigate the q05 tail directly rather than re-running. q05 < median < q95 at all horizons. `docs/data.js` carries valuation_date 2026-12-01.
+* **Pipeline.** `daily_update.py` exited 0 on the first attempt, in about 9 minutes.
+
 ## E17 · What I would do next
 
 1. **Panel validation** of the drift prior and the dispersion: the same pipeline on the 30 largest SMH constituents. This avoids tuning on one realised winner.

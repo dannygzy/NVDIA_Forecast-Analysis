@@ -1,0 +1,14 @@
+127.0.0.1 - - [02/Dec/2026 09:12:41] "GET /index.html HTTP/1.1" 200 -
+127.0.0.1 - - [02/Dec/2026 09:12:41] "GET /data.js HTTP/1.1" 200 -
+captured slide 1
+captured slide 2
+captured slide 4
+captured slide 6
+captured slide 7
+captured slide 8
+captured slide 9
+captured slide 10
+captured slide 11
+captured slide 12
+captured slide 14
+wrote 8 files to docs/assets (1.7 MB)
