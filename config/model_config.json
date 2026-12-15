@@ -1,6 +1,6 @@
 {
   "_comment": "Single source of truth for BOTH the Python and R engines. Values marked 'prior' are expert-judgement inputs (documented in reports/RESEARCH_LOG.md); everything else is estimated from data at run time.",
-  "valuation_date": "2026-12-01",
+  "valuation_date": "2026-12-14",
   "ticker": "NVDA",
   "n_paths": 1000000,
   "chunk_size": 50000,
@@ -26,7 +26,7 @@
     "jump_t_df": 4
   },
 
-  "nyse_holidays": ["2026-11-26", "2026-12-25", "2027-01-01", "2027-01-18", "2027-02-15", "2027-03-26", "2027-05-31", "2027-06-18", "2027-07-05", "2027-09-06", "2027-11-25", "2027-12-24"],
+  "nyse_holidays": ["2026-11-26", "2026-12-25", "2027-01-01", "2027-01-18", "2027-02-15", "2027-03-26", "2027-05-31", "2027-06-18", "2027-07-05", "2027-09-06", "2027-11-25", "2027-12-24", "2028-01-17", "2028-02-21", "2028-04-14", "2028-05-29", "2028-06-19", "2028-07-04", "2028-09-04", "2028-11-23", "2028-12-25"],
 
   "black_swans": {
     "_comment": "prior: compound-Poisson tail events NOT well represented in a 10-year sample. Log-jump sizes ~ Normal(mean, sd). lambda is per year. vol_multiplier multiplies VOLATILITY (variance x vm^2) and decays with the half-life. v3: systemic jump cut from -30% to -20% because GARCH-t already reproduces the -20% days of 2020-03-16 and 2025-01-27 (avoid double counting); the after-shock carries the rest of a crash.",

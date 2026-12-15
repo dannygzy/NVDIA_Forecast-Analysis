@@ -105,6 +105,8 @@ breached)</a></li>
 2026: daily re-run on the 30 Nov close</a></li>
 <li><a href="#e29--2-dec-2026-daily-re-run-on-the-1-dec-close" id="toc-e29--2-dec-2026-daily-re-run-on-the-1-dec-close">E29 · 2 Dec
 2026: daily re-run on the 1 Dec close</a></li>
+<li><a href="#e30--15-dec-2026-daily-re-run-on-the-14-dec-close" id="toc-e30--15-dec-2026-daily-re-run-on-the-14-dec-close">E30 · 15 Dec
+2026: daily re-run on the 14 Dec close</a></li>
 <li><a href="#e17--what-i-would-do-next" id="toc-e17--what-i-would-do-next">E17 · What I would do next</a></li>
 </ul></li>
 </ul>
@@ -1346,6 +1348,52 @@ than re-running. q05 &lt; median &lt; q95 at all horizons.
 <code>docs/data.js</code> carries valuation_date 2026-12-01.</li>
 <li><strong>Pipeline.</strong> <code>daily_update.py</code> exited 0 on
 the first attempt, in about 9 minutes.</li>
+</ul>
+<h2 id="e30--15-dec-2026-daily-re-run-on-the-14-dec-close">E30 · 15 Dec
+2026: daily re-run on the 14 Dec close</h2>
+<ul>
+<li><strong>Gap.</strong> The 3 Dec run (for the 2 Dec close) was cut
+off during the Python forecast step. It left uncommitted data, config
+(valuation_date 2026-12-02), partial outputs and
+<code>outputs/archive/2026-12-01/</code>. Each scheduled run from 4 to
+14 Dec stopped at the pre-check on those files, so no closes from 2 to
+11 Dec were analysed. On 15 Dec, with the owner&#39;s approval, the partial
+run was set aside with <code>git stash -u</code> (kept as
+<code>stash@{0}</code>, &quot;partial 2 Dec run&quot;). OneDrive locked the empty
+archive folders, so the stash saved everything but did not clean the
+tree. The tracked files were restored with <code>git checkout</code> and
+the empty folders removed by hand; otherwise <code>archive()</code>
+would have skipped archiving the 1 Dec run.</li>
+<li><strong>Inputs.</strong> Close $123.62 on 14 Dec 2026 (previous run:
+1 Dec, $156.67, −21.1%; −21.0% adjusted). Valuation date 14 Dec. The
+Yahoo re-download rescaled pre-2 Dec prices by about 0.998 for the $0.25
+dividend that went ex on 2 Dec. No blank closes; no fallback fills.</li>
+<li><strong>Calendar.</strong> Appended the nine 2028 NYSE holidays (17
+Jan, 21 Feb, 14 Apr, 29 May, 19 Jun, 4 Jul, 4 Sep, 23 Nov, 25 Dec; no
+New Year holiday, since 1 Jan 2028 is a Saturday). Source: the NYSE
+Group 2026–2028 holiday calendar (<a href="https://www.businesswire.com/news/home/20251223981478/en/NYSE-Group-Announces-2026-2027-and-2028-Holiday-and-Early-Closings-Calendar">Business
+Wire, 23 Dec 2025</a>). Weekly date search: NVIDIA has not announced its
+Q4 FY2027 date, so 24 Feb 2027 stays an estimate; four future report
+dates are present. No options-implied move. Config changes: the holidays
+above and valuation_date.</li>
+<li><strong>Market context.</strong> NVDA −21% over nine sessions vs SMH
+−11.2%, SPY −5.6%; VIX 19.3 → 24.6. Delayed 10-Q filed 9 Dec with
+material control weaknesses and possibly material export-control fines
+(SCMP, Newsquawk, Finimize); −5.5% on 10 Dec. The 14 Dec close is the
+2026 low.</li>
+<li><strong>Headline.</strong> Flagship medians $125.8 / $136.7 / $150.3
+at 1, 6 and 12 months (previous $158.3 / $171.6 / $189.0). P(up) at 12
+months 62.8% (61.6%). P(touch $120) 88% (56%; mechanical, $120 is 2.9%
+below the close). Median drawdown 41% (43%). Current volatility 84%
+annualised (103%); drift posterior mean 31.9% (33.4%).</li>
+<li><strong>Python vs R.</strong> Max relative difference 0.45%
+(legacy-GBM 12-month q95); the flagship 12-month q05 that sat at 0.99%
+in E29 now agrees to 0.24%. That supports reading E29 as a random-stream
+tail fluctuation, not a systematic gap. q05 &lt; median &lt; q95 at all
+horizons. <code>docs/data.js</code> carries valuation_date
+2026-12-14.</li>
+<li><strong>Pipeline.</strong> <code>daily_update.py</code> exited 0 on
+the first attempt, in about 8.5 minutes.</li>
 </ul>
 <h2 id="e17--what-i-would-do-next">E17 · What I would do next</h2>
 <ol type="1">
