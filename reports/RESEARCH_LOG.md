@@ -425,6 +425,16 @@ v3's R engine failed with `vcov(fit)[pn, pn]: no 'dimnames' attribute`.
 * **Python vs R.** Max relative difference 0.45% (legacy-GBM 12-month q95); the flagship 12-month q05 that sat at 0.99% in E29 now agrees to 0.24%. That supports reading E29 as a random-stream tail fluctuation, not a systematic gap. q05 < median < q95 at all horizons. `docs/data.js` carries valuation_date 2026-12-14.
 * **Pipeline.** `daily_update.py` exited 0 on the first attempt, in about 8.5 minutes.
 
+## E31 · 16 Dec 2026: daily re-run on the 15 Dec close
+
+* **Inputs.** Close $119.22 on 15 Dec 2026 (previous run: 14 Dec, $123.62, −3.6%). Valuation date 15 Dec. No blank closes; no fallback fills.
+* **Calendar check.** Four future report dates present (24 Feb, 26 May, 25 Aug, 17 Nov 2027, all estimates). The weekly date search was not repeated (done 15 Dec; the next report is more than 30 days away). Holidays run to 25 Dec 2028. No options-implied move. Config changes: valuation_date only.
+* **Market context.** NVDA −3.6% vs SMH −1.3% and SPY −1.3%; VIX 24.6 → 25.4 (project price files). Hot November core PPI (+0.4% vs 0.2% expected), fears of 2027 Fed rate rises and AI-financing worries (CNBC); scrutiny since Huang's reinstatement and concern about chips reaching China (Yahoo Finance). Bank of America cut its target from $280 to $180 on 14 Dec (IBTimes), which E30 had not found. Lowest close since May 2025.
+* **Headline.** Flagship medians $121.4 / $131.8 / $144.6 at 1, 6 and 12 months (previous $125.8 / $136.7 / $150.3). P(up) at 12 months 62.7% (62.8%). P(touch $100) 64% (59%). Median drawdown 41% (41%). Current volatility 82% annualised (84%); drift posterior mean 31.7% (31.9%).
+* **Touch level now degenerate.** The close is below $120, so P(touch $120) is 100% by construction. The generated README and report blocks, the history table and the deck still show it as a headline risk. The fixed levels ($120, $100, $80) were left alone because changing them is a design decision; levels set relative to the close would avoid the problem.
+* **Python vs R.** Max relative difference 0.50% (legacy-GBM 12-month q95); largest flagship gap 0.48% (12-month q05). q05 < median < q95 at all horizons. `docs/data.js` carries valuation_date 2026-12-15.
+* **Pipeline.** `daily_update.py` exited 0 on the first attempt, in about 8.5 minutes.
+
 ## E17 · What I would do next
 
 1. **Panel validation** of the drift prior and the dispersion: the same pipeline on the 30 largest SMH constituents. This avoids tuning on one realised winner.

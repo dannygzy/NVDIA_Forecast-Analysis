@@ -107,6 +107,8 @@ breached)</a></li>
 2026: daily re-run on the 1 Dec close</a></li>
 <li><a href="#e30--15-dec-2026-daily-re-run-on-the-14-dec-close" id="toc-e30--15-dec-2026-daily-re-run-on-the-14-dec-close">E30 · 15 Dec
 2026: daily re-run on the 14 Dec close</a></li>
+<li><a href="#e31--16-dec-2026-daily-re-run-on-the-15-dec-close" id="toc-e31--16-dec-2026-daily-re-run-on-the-15-dec-close">E31 · 16 Dec
+2026: daily re-run on the 15 Dec close</a></li>
 <li><a href="#e17--what-i-would-do-next" id="toc-e17--what-i-would-do-next">E17 · What I would do next</a></li>
 </ul></li>
 </ul>
@@ -1392,6 +1394,42 @@ in E29 now agrees to 0.24%. That supports reading E29 as a random-stream
 tail fluctuation, not a systematic gap. q05 &lt; median &lt; q95 at all
 horizons. <code>docs/data.js</code> carries valuation_date
 2026-12-14.</li>
+<li><strong>Pipeline.</strong> <code>daily_update.py</code> exited 0 on
+the first attempt, in about 8.5 minutes.</li>
+</ul>
+<h2 id="e31--16-dec-2026-daily-re-run-on-the-15-dec-close">E31 · 16 Dec
+2026: daily re-run on the 15 Dec close</h2>
+<ul>
+<li><strong>Inputs.</strong> Close $119.22 on 15 Dec 2026 (previous run:
+14 Dec, $123.62, −3.6%). Valuation date 15 Dec. No blank closes; no
+fallback fills.</li>
+<li><strong>Calendar check.</strong> Four future report dates present
+(24 Feb, 26 May, 25 Aug, 17 Nov 2027, all estimates). The weekly date
+search was not repeated (done 15 Dec; the next report is more than 30
+days away). Holidays run to 25 Dec 2028. No options-implied move. Config
+changes: valuation_date only.</li>
+<li><strong>Market context.</strong> NVDA −3.6% vs SMH −1.3% and SPY
+−1.3%; VIX 24.6 → 25.4 (project price files). Hot November core PPI
+(+0.4% vs 0.2% expected), fears of 2027 Fed rate rises and AI-financing
+worries (CNBC); scrutiny since Huang&#39;s reinstatement and concern about
+chips reaching China (Yahoo Finance). Bank of America cut its target
+from $280 to $180 on 14 Dec (IBTimes), which E30 had not found. Lowest
+close since May 2025.</li>
+<li><strong>Headline.</strong> Flagship medians $121.4 / $131.8 / $144.6
+at 1, 6 and 12 months (previous $125.8 / $136.7 / $150.3). P(up) at 12
+months 62.7% (62.8%). P(touch $100) 64% (59%). Median drawdown 41%
+(41%). Current volatility 82% annualised (84%); drift posterior mean
+31.7% (31.9%).</li>
+<li><strong>Touch level now degenerate.</strong> The close is below
+$120, so P(touch $120) is 100% by construction. The generated README and
+report blocks, the history table and the deck still show it as a
+headline risk. The fixed levels ($120, $100, $80) were left alone
+because changing them is a design decision; levels set relative to the
+close would avoid the problem.</li>
+<li><strong>Python vs R.</strong> Max relative difference 0.50%
+(legacy-GBM 12-month q95); largest flagship gap 0.48% (12-month q05).
+q05 &lt; median &lt; q95 at all horizons. <code>docs/data.js</code>
+carries valuation_date 2026-12-15.</li>
 <li><strong>Pipeline.</strong> <code>daily_update.py</code> exited 0 on
 the first attempt, in about 8.5 minutes.</li>
 </ul>

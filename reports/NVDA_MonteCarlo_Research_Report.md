@@ -21,45 +21,47 @@
 | 30 Nov 2026 | $152.55 | $153.7 | $165.8 | $182.4 | 60.8% | 61% | 24 Feb 2027 |
 | 1 Dec 2026 | $156.67 | $158.3 | $171.6 | $189.0 | 61.6% | 56% | 24 Feb 2027 |
 | 14 Dec 2026 | $123.62 | $125.8 | $136.8 | $150.3 | 62.8% | 88% | 24 Feb 2027 |
+| 15 Dec 2026 | $119.22 | $121.4 | $131.8 | $144.6 | 62.7% | 100% | 24 Feb 2027 |
 <!-- DAILY-RERUNS:END -->
 
-## Latest update: re-run on the 14 December 2026 close
+## Latest update: re-run on the 15 December 2026 close
 
-The pipeline ran on 15 Dec 2026 on the **14 Dec close of $123.62**, down 21.1% from the 1 Dec close of $156.67 used in the previous run (21.0% on the dividend-adjusted series; a $0.25 dividend went ex on 2 Dec). The scheduled runs for the 2–11 Dec closes did not happen: an interrupted run on 3 Dec left uncommitted files that blocked them (research log E30). This run therefore jumps nine sessions.
+The pipeline ran on 16 Dec 2026 on the **15 Dec close of $119.22**, down 3.6% from the 14 Dec close of $123.62 used in the previous run. It is the lowest close since May 2025.
 
 **Market context.**
 
-* Over the nine sessions NVDA fell 21%, about twice the semiconductor ETF (SMH −11.2%), with SPY −5.6% and the VIX up from 19.3 to 24.6 (project price files). The largest daily falls were 4 Dec (−7.8%), 7 Dec (−5.7%) and 10 Dec (−5.5%). The 14 Dec close is the lowest of 2026, below the 20 Nov close of $125.33 (adjusted).
-* NVIDIA filed its delayed quarterly 10-Q on 9 Dec. It reported material weaknesses in disclosure controls and said possible export-control fines could be material, though it cannot yet estimate them ([SCMP](https://www.scmp.com/tech/big-tech/article/3376975/nvidia-crisis-deepens-material-weaknesses-financial-controls-emerge-delays-filing), [Newsquawk](https://www.newsquawk.com/headlines/nvidia-nvda-files-10-q-no-restatement-required-but-prior-icfr-and-auditor-reports-are-no-longer-reliable), [Finimize](https://finimize.com/content/nvidia-missed-its-10-q-deadline-and-flagged-control-weaknesses)). The filing also shows that Jensen Huang forfeited about $189m of stock awards ([News Tribune](https://www.newstribune.com/news/2026/dec/10/nvidias-delayed-filing-shows-huang-forfeited-189m/)).
-* Reports link the 10 Dec fall to the filing's disclosure of possible fines, to Huang's House Intelligence Committee appearance that day, and to AI-financing worries; sources differ on the weight of each ([Gotrade](https://www.heygotrade.com/en/news/nvidia-nvda-stock-news-december-11-2026/), [InsiderFinance](https://www.insiderfinance.io/news/nvidia-shares-fall-5-5-amid-ai-financing-worries), [24/7 Wall St.](https://247wallst.com/investing/2026/12/11/nvidia-stock-is-now-back-where-it-was-before-huang-returned/)). No report explaining the 14 Dec session itself (−3.1%, with SMH −2.8% and SPY −1.1%) was found here.
+* NVDA fell more than the sector and the market: SMH −1.3%, SPY −1.3%, VIX up from 24.6 to 25.4 (project price files). NVDA volume was about 296m shares, against 213m on 14 Dec.
+* The broad sell-off followed a hot core producer-price reading (November core PPI +0.4%, against 0.2% expected), which raised expectations of Federal Reserve rate rises in 2027. Worries about AI-infrastructure financing added to it. The Dow fell 1.6%, the S&P 500 1.3% and the Nasdaq 0.9% ([CNBC](https://www.cnbc.com/2026/12/14/stock-market-today-live-updates.html)).
+* For NVIDIA itself, Yahoo Finance points to scrutiny since Jensen Huang's reinstatement and to congressional concern about its chips reaching China ([Yahoo Finance](https://finance.yahoo.com/markets/live/stock-market-today-dow-erases-2026-gains-sp-500-and-nasdaq-sink-as-nvidia-stock-falls-fed-angst-grips-markets-213218523.html)).
+* Analysts have been cutting price targets while keeping Buy ratings. Bank of America went from $280 to $180 on 14 Dec, after StoneX ($270 to $200) and UBS ($220 to $170) ([IBTimes](https://www.ibtimes.com/nvidia-shares-fall-analysts-cut-price-targets-3810916)). No new cut dated 15 Dec was found.
 
-**Flagship forecast (1,000,000 paths), compared with the 1 Dec run:**
+**Flagship forecast (1,000,000 paths), compared with the 14 Dec run:**
 
-| Horizon | Median (1 Dec run) | **Median (14 Dec run)** | 90% interval | P(above $123.62) |
+| Horizon | Median (14 Dec run) | **Median (15 Dec run)** | 90% interval | P(above $119.22) |
 |---|---|---|---|---|
-| 1 month (14 Jan 2027) | $158.3 | **$125.8** | $83.6 – $173.7 | 53.5% |
-| 3 months (17 Mar 2027) | $163.2 | **$130.1** | $66.1 – $213.9 | 56.3% |
-| 6 months (16 Jun 2027) | $171.6 | **$136.7** | $55.8 – $262.0 | 59.3% |
-| 12 months (15 Dec 2027) | $189.0 | **$150.3** | $44.8 – $367.8 | 62.8% |
+| 1 month (15 Jan 2027) | $125.8 | **$121.4** | $81.3 – $166.7 | 53.7% |
+| 3 months (18 Mar 2027) | $130.1 | **$125.5** | $64.3 – $205.1 | 56.4% |
+| 6 months (17 Jun 2027) | $136.7 | **$131.8** | $54.3 – $251.4 | 59.3% |
+| 12 months (16 Dec 2027) | $150.3 | **$144.6** | $43.6 – $352.5 | 62.7% |
 
 **Earnings (next report, 24 Feb 2027, an estimate), as modelled:**
 
-* No options-implied move is used: the report is outside the five-trading-day window, and NVIDIA has not yet announced the date. The model uses the 12-quarter historical reaction (mean |move| 6.3%).
+* No options-implied move is used, because the report is outside the five-trading-day window. The model uses the 12-quarter historical reaction (mean |move| 6.3%).
 * There is a 19% chance of a move larger than 10%.
 
 **12-month path risk:**
 
-* 88% probability of touching $120 (previously 56%); 60% for $100 (previously 39%); 36% for $80;
-* median drawdown of 41% (previously 43%);
+* 64% probability of touching $100 (previously 59%); 39% for $80 (previously 36%);
+* the $120 level no longer carries information: the close is already below it, so its touch probability is 100% by construction;
+* median drawdown of 41% (unchanged);
 * 34% probability of at least one black-swan event (unchanged);
-* 20% probability of regaining the $238.86 all-time high (adjusted) within 12 months (previously 35%).
+* 18% probability of regaining the $238.86 all-time high (adjusted) within 12 months (previously 20%).
 
 **What changed:**
 
-* **Medians fell 20.3–20.5%,** slightly less than the 21.1% fall in the close. Lower volatility reduces the volatility drag on the median, and this more than offsets a small fall in the drift posterior mean (33.4% → 31.9% a year).
-* **Volatility fell further despite the sell-off:** the current estimate is 84% annualised (103% previously). The nine sessions had large down days but no moves on the scale of 20–23 Nov, so the GARCH variance kept decaying. P(up) at 12 months rose from 61.6% to 62.8%.
-* **The touch probabilities are mostly mechanical:** $120 is now only 2.9% below the close, so P(touch $120) jumped to 88%. The median drawdown, which is measured from the new close, edged down.
-* **Python vs R** agree to within 0.45% (0.99% previously). The largest gap is the legacy-GBM 12-month 95th percentile; the flagship 12-month 5th percentile flagged in E29 now agrees to 0.24%.
+* **Medians fell 3.5–3.8%,** broadly in line with the 3.6% fall in the close. The 12-month median fell slightly more because the drift posterior mean slipped from 31.9% to 31.7% a year.
+* **Volatility kept easing:** the current estimate is 82% annualised (84% previously). A 3.6% fall is smaller than a typical daily move at that volatility (about 5%), so the GARCH variance continued to decay.
+* **Python vs R** agree to within 0.50% (0.45% previously). The largest gap is again the legacy-GBM 12-month 95th percentile; the largest flagship gap is 0.48%, at the 12-month 5th percentile.
 
 ---
 
