@@ -435,6 +435,18 @@ v3's R engine failed with `vcov(fit)[pn, pn]: no 'dimnames' attribute`.
 * **Python vs R.** Max relative difference 0.50% (legacy-GBM 12-month q95); largest flagship gap 0.48% (12-month q05). q05 < median < q95 at all horizons. `docs/data.js` carries valuation_date 2026-12-15.
 * **Pipeline.** `daily_update.py` exited 0 on the first attempt, in about 8.5 minutes.
 
+## E32 · 17 Dec 2026: daily re-run on the 16 Dec close
+
+* **Inputs.** Close $123.28 on 16 Dec 2026 (previous run: 15 Dec, $119.22, +3.4%). Valuation date 16 Dec. No blank closes; no fallback fills. Yahoo revised the 15 Dec NVDA volume from 296m to 304m shares; the 15 Dec close did not change.
+* **Late start.** The 07:30 task ran at 22:55 Singapore time (09:55 New York), while the 17 Dec session was open. `fetch_data.py` discards unfinished sessions, and all four price files end on 16 Dec, so no live price entered the run.
+* **Calendar check.** Four future report dates present (24 Feb, 26 May, 25 Aug, 17 Nov 2027, all estimates). A search found no announced Q4 FY2027 date. Holidays run to 25 Dec 2028. No options-implied move. Config changes: valuation_date only.
+* **Market context.** NVDA +3.4% vs SMH +5.5% and SPY +1.1%; VIX 25.4 → 23.8 (project price files). Chip-led rebound: Apple–Micron $8.5bn memory deal (CNBC), and China's readout that the US is willing to export more chips (Gotrade). Intraday 52-week low of $118.25. No company-specific cause found.
+* **Source problem.** One search summary dated a Fed rate rise to 16 Dec. The articles behind it are from 9 Dec, so it was not used. Session coverage came from reading the recap pages directly.
+* **Headline.** Flagship medians $125.7 / $136.7 / $150.2 at 1, 6 and 12 months (previous $121.4 / $131.8 / $144.6). P(up) at 12 months 63.2% (62.7%). P(touch $100) 59% (64%). Median drawdown 40% (41%). Current volatility 78% annualised (82%); drift posterior mean 31.8% (31.7%).
+* **Touch level.** P(touch $120) is 89%, down from 100% by construction in E31, because the close is back above $120. It remains mostly a proximity effect; the fixed-level issue raised in E31 is still open.
+* **Python vs R.** Max relative difference 0.46% (legacy-GBM 12-month q95); largest flagship gap 0.29% (12-month q95). q05 < median < q95 at all horizons. `docs/data.js` carries valuation_date 2026-12-16.
+* **Pipeline.** `daily_update.py` exited 0 on the first attempt, in about 8 minutes.
+
 ## E17 · What I would do next
 
 1. **Panel validation** of the drift prior and the dispersion: the same pipeline on the 30 largest SMH constituents. This avoids tuning on one realised winner.

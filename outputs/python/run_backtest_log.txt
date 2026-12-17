@@ -1,25 +1,25 @@
 origin 1/97 2018-06-01  elapsed 1s
-origin 11/97 2019-04-03  elapsed 8s
+origin 11/97 2019-04-03  elapsed 7s
 origin 21/97 2020-02-03  elapsed 14s
 origin 31/97 2020-12-01  elapsed 21s
-origin 41/97 2021-10-01  elapsed 28s
-origin 51/97 2022-08-03  elapsed 35s
+origin 41/97 2021-10-01  elapsed 27s
+origin 51/97 2022-08-03  elapsed 34s
 origin 61/97 2023-06-05  elapsed 41s
-origin 71/97 2024-04-05  elapsed 48s
-origin 81/97 2025-02-06  elapsed 55s
-origin 91/97 2025-12-08  elapsed 62s
+origin 71/97 2024-04-05  elapsed 47s
+origin 81/97 2025-02-06  elapsed 54s
+origin 91/97 2025-12-08  elapsed 61s
                model    h   n     cov50     cov90  cov90_ci90_lo  cov90_ci90_hi  miss_below_q05  miss_above_q95      crps  mean_pit  ks_p_naive  rel_width90  median_bias_log
 0      M0_legacy_GBM   21  97  0.597938  0.927835       0.886598       0.969072        0.041237        0.030928  0.083236  0.536541    0.045674     0.588400        -0.017562
 1      M0_legacy_GBM  126  97  0.515464  0.938144       0.886598       0.979381        0.020619        0.041237  0.230384  0.579211    0.005210     1.686934        -0.103329
 2  M1_calibrated_GBM   21  97  0.494845  0.865979       0.804124       0.917526        0.072165        0.061856  0.083041  0.540899    0.113729     0.491439        -0.018426
 3  M1_calibrated_GBM  126  97  0.412371  0.804124       0.731959       0.917526        0.103093        0.092784  0.243844  0.583158    0.003491     1.376396        -0.108658
-4        M4_flagship   21  97  0.432990  0.907216       0.855670       0.948454        0.030928        0.061856  0.081556  0.535782    0.285978     0.456906        -0.009730
-5        M4_flagship  126  97  0.402062  0.793814       0.701031       0.907216        0.061856        0.144330  0.235014  0.582602    0.002624     1.350995        -0.079499
+4        M4_flagship   21  97  0.432990  0.907216       0.855670       0.948454        0.030928        0.061856  0.081547  0.535876    0.285978     0.456790        -0.009734
+5        M4_flagship  126  97  0.402062  0.793814       0.701031       0.907216        0.061856        0.144330  0.235018  0.582578    0.002624     1.350444        -0.079465
      h                          comparison  mean_crps_diff   dm_stat  p_value_normal  hln_stat  p_value_hln
-0   21        M4_flagship vs M0_legacy_GBM       -0.001680 -1.454057        0.145931 -1.446542     0.151282
-1   21    M4_flagship vs M1_calibrated_GBM       -0.001485 -1.798638        0.072076 -1.789342     0.076713
-2   21  M1_calibrated_GBM vs M0_legacy_GBM       -0.000195 -0.219692        0.826111 -0.218557     0.827459
-3  126        M4_flagship vs M0_legacy_GBM        0.004630  1.104840        0.269229  1.042179     0.299946
-4  126    M4_flagship vs M1_calibrated_GBM       -0.008830 -3.196900        0.001389 -3.015587     0.003282
-5  126  M1_calibrated_GBM vs M0_legacy_GBM        0.013460  2.398082        0.016481  2.262075     0.025948
-done in 66s
+0   21        M4_flagship vs M0_legacy_GBM       -0.001689 -1.464226        0.143132 -1.456659     0.148473
+1   21    M4_flagship vs M1_calibrated_GBM       -0.001494 -1.808903        0.070466 -1.799555     0.075072
+2   21  M1_calibrated_GBM vs M0_legacy_GBM       -0.000195 -0.219689        0.826113 -0.218554     0.827461
+3  126        M4_flagship vs M0_legacy_GBM        0.004634  1.105662        0.268873  1.042954     0.299589
+4  126    M4_flagship vs M1_calibrated_GBM       -0.008826 -3.193996        0.001403 -3.012848     0.003309
+5  126  M1_calibrated_GBM vs M0_legacy_GBM        0.013460  2.398083        0.016481  2.262075     0.025948
+done in 65s

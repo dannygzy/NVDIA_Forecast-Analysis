@@ -22,27 +22,28 @@
 | 1 Dec 2026 | $156.67 | $158.3 | $171.6 | $189.0 | 61.6% | 56% | 24 Feb 2027 |
 | 14 Dec 2026 | $123.62 | $125.8 | $136.8 | $150.3 | 62.8% | 88% | 24 Feb 2027 |
 | 15 Dec 2026 | $119.22 | $121.4 | $131.8 | $144.6 | 62.7% | 100% | 24 Feb 2027 |
+| 16 Dec 2026 | $123.28 | $125.7 | $136.7 | $150.2 | 63.2% | 89% | 24 Feb 2027 |
 <!-- DAILY-RERUNS:END -->
 
-## Latest update: re-run on the 15 December 2026 close
+## Latest update: re-run on the 16 December 2026 close
 
-The pipeline ran on 16 Dec 2026 on the **15 Dec close of $119.22**, down 3.6% from the 14 Dec close of $123.62 used in the previous run. It is the lowest close since May 2025.
+The pipeline ran on 17 Dec 2026 on the **16 Dec close of $123.28**, up 3.4% from the 15 Dec close of $119.22 used in the previous run. The stock traded as low as $118.25 during the session, a new 52-week low, before recovering.
 
 **Market context.**
 
-* NVDA fell more than the sector and the market: SMH −1.3%, SPY −1.3%, VIX up from 24.6 to 25.4 (project price files). NVDA volume was about 296m shares, against 213m on 14 Dec.
-* The broad sell-off followed a hot core producer-price reading (November core PPI +0.4%, against 0.2% expected), which raised expectations of Federal Reserve rate rises in 2027. Worries about AI-infrastructure financing added to it. The Dow fell 1.6%, the S&P 500 1.3% and the Nasdaq 0.9% ([CNBC](https://www.cnbc.com/2026/12/14/stock-market-today-live-updates.html)).
-* For NVIDIA itself, Yahoo Finance points to scrutiny since Jensen Huang's reinstatement and to congressional concern about its chips reaching China ([Yahoo Finance](https://finance.yahoo.com/markets/live/stock-market-today-dow-erases-2026-gains-sp-500-and-nasdaq-sink-as-nvidia-stock-falls-fed-angst-grips-markets-213218523.html)).
-* Analysts have been cutting price targets while keeping Buy ratings. Bank of America went from $280 to $180 on 14 Dec, after StoneX ($270 to $200) and UBS ($220 to $170) ([IBTimes](https://www.ibtimes.com/nvidia-shares-fall-analysts-cut-price-targets-3810916)). No new cut dated 15 Dec was found.
+* NVDA rose with the sector but by less: SMH +5.5%, SPY +1.1%, VIX down from 25.4 to 23.8 (project price files). NVDA volume was about 309m shares, against 304m on 15 Dec.
+* Chip stocks led a rebound from Tuesday's sell-off. Micron rose nearly 8% after Apple announced an $8.5 billion memory deal with it, and AMD rose about 9%. The S&P 500 gained 1.2%, the Nasdaq 1.5% and the Dow 0.4% ([CNBC](https://www.cnbc.com/2026/12/15/stock-market-today-live-updates.html); index moves also in [La Nacion](https://www.lanacion.com.ar/usa/how-major-us-stock-indexes-fared-wednesday-12162026-nid16122026/)).
+* Hopes of looser export limits helped. China's readout of the Trump–Xi meeting said the US is willing to export more chips to China, without saying which; the White House had not yet given its own account ([Gotrade](https://www.heygotrade.com/en/news/nvidia-nvda-stock-news-december-17-2026/)).
+* The same Gotrade article cites a Reuters report of 15 Dec that NVIDIA had halted shipments of four China-compliant chips, with no reason given. No source read gives a company-specific cause for the rise.
 
-**Flagship forecast (1,000,000 paths), compared with the 14 Dec run:**
+**Flagship forecast (1,000,000 paths), compared with the 15 Dec run:**
 
-| Horizon | Median (14 Dec run) | **Median (15 Dec run)** | 90% interval | P(above $119.22) |
+| Horizon | Median (15 Dec run) | **Median (16 Dec run)** | 90% interval | P(above $123.28) |
 |---|---|---|---|---|
-| 1 month (15 Jan 2027) | $125.8 | **$121.4** | $81.3 – $166.7 | 53.7% |
-| 3 months (18 Mar 2027) | $130.1 | **$125.5** | $64.3 – $205.1 | 56.4% |
-| 6 months (17 Jun 2027) | $136.7 | **$131.8** | $54.3 – $251.4 | 59.3% |
-| 12 months (16 Dec 2027) | $150.3 | **$144.6** | $43.6 – $352.5 | 62.7% |
+| 1 month (19 Jan 2027) | $121.4 | **$125.7** | $85.6 – $170.3 | 54.1% |
+| 3 months (19 Mar 2027) | $125.5 | **$130.1** | $68.1 – $209.5 | 56.9% |
+| 6 months (21 Jun 2027) | $131.8 | **$136.7** | $57.5 – $257.4 | 59.8% |
+| 12 months (17 Dec 2027) | $144.6 | **$150.2** | $46.0 – $362.2 | 63.2% |
 
 **Earnings (next report, 24 Feb 2027, an estimate), as modelled:**
 
@@ -51,17 +52,17 @@ The pipeline ran on 16 Dec 2026 on the **15 Dec close of $119.22**, down 3.6% fr
 
 **12-month path risk:**
 
-* 64% probability of touching $100 (previously 59%); 39% for $80 (previously 36%);
-* the $120 level no longer carries information: the close is already below it, so its touch probability is 100% by construction;
-* median drawdown of 41% (unchanged);
+* 59% probability of touching $100 (previously 64%); 35% for $80 (previously 39%);
+* 89% for $120, which is only 2.7% below the close, so this mostly reflects proximity (it was 100% by construction in the previous run, when the close was below $120);
+* median drawdown of 40% (previously 41%);
 * 34% probability of at least one black-swan event (unchanged);
-* 18% probability of regaining the $238.86 all-time high (adjusted) within 12 months (previously 20%).
+* 20% probability of regaining the $238.86 all-time high (adjusted) within 12 months (previously 18%).
 
 **What changed:**
 
-* **Medians fell 3.5–3.8%,** broadly in line with the 3.6% fall in the close. The 12-month median fell slightly more because the drift posterior mean slipped from 31.9% to 31.7% a year.
-* **Volatility kept easing:** the current estimate is 82% annualised (84% previously). A 3.6% fall is smaller than a typical daily move at that volatility (about 5%), so the GARCH variance continued to decay.
-* **Python vs R** agree to within 0.50% (0.45% previously). The largest gap is again the legacy-GBM 12-month 95th percentile; the largest flagship gap is 0.48%, at the 12-month 5th percentile.
+* **Medians rose 3.5–3.9%,** slightly more than the 3.4% rise in the close. The drift posterior mean was almost unchanged (31.7% to 31.8% a year); lower volatility is the likely reason for the rest, since it reduces the drag on the median.
+* **Volatility eased again:** the current estimate is 78% annualised (82% previously). A 3.4% move is smaller than a typical daily move at that volatility (about 5%), so the GARCH variance continued to decay.
+* **Python vs R** agree to within 0.46% (0.50% previously). The largest gap is again the legacy-GBM 12-month 95th percentile; the largest flagship gap is 0.29%, also at the 12-month 95th percentile.
 
 ---
 
