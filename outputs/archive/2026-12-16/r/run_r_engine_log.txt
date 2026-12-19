@@ -1,0 +1,52 @@
+Warning messages:
+1: package 'rugarch' was built under R version 4.5.3 
+2: package 'ggplot2' was built under R version 4.5.1 
+[22:59:00] S0 = 123.28, 48 earnings reactions
+[22:59:01] GJR-GARCH-t (rugarch): alpha=0.0361 gamma=0.0881 beta=0.8853 nu=6.13  h0 vol=0.782
+[22:59:01] Drift: sample=0.520 (se 0.160) CAPM prior=0.155 (beta 2.29) -> BMA posterior mean 0.317
+[22:59:01] Earnings steps: 47,111,173,232  scales: 0.055,0.055,0.055,0.055
+Warning messages:
+1: In matrix(g_point, sum(bad(th)), 5, byrow = TRUE) :
+  non-empty data for zero-extent matrix
+2: In matrix(g_point, sum(bad(th)), 5, byrow = TRUE) :
+  non-empty data for zero-extent matrix
+3: In matrix(g_point, sum(bad(th)), 5, byrow = TRUE) :
+  non-empty data for zero-extent matrix
+4: In matrix(g_point, sum(bad(th)), 5, byrow = TRUE) :
+  non-empty data for zero-extent matrix
+5: In matrix(g_point, sum(bad(th)), 5, byrow = TRUE) :
+  non-empty data for zero-extent matrix
+6: In matrix(g_point, sum(bad(th)), 5, byrow = TRUE) :
+  non-empty data for zero-extent matrix
+7: In matrix(g_point, sum(bad(th)), 5, byrow = TRUE) :
+  non-empty data for zero-extent matrix
+8: In matrix(g_point, sum(bad(th)), 5, byrow = TRUE) :
+  non-empty data for zero-extent matrix
+9: In matrix(g_point, sum(bad(th)), 5, byrow = TRUE) :
+  non-empty data for zero-extent matrix
+10: In matrix(g_point, sum(bad(th)), 5, byrow = TRUE) :
+  non-empty data for zero-extent matrix
+[23:00:12] Flagship: 1,000,000 paths x 252 days in 68.0s
+[23:00:23] Legacy GBM: 1,000,000 paths in 10.5s
+          model day mean_R q05_R q50_R q95_R p_up_R mean_Py q05_Py q50_Py
+1 M0_legacy_GBM  21  127.5 94.42 125.6 166.9 0.5425   127.4  94.44  125.5
+2 M0_legacy_GBM  63  136.3 79.53 130.3 213.5 0.5735   136.2  79.59  130.2
+3 M0_legacy_GBM 126  150.7 68.63 137.7 276.8 0.6024   150.6  68.54  137.6
+4 M0_legacy_GBM 252  184.2 57.38 153.8 413.2 0.6437   183.9  57.27  153.7
+5   M4_flagship  21  126.6 85.55 125.7 170.3 0.5404   126.6  85.59  125.7
+6   M4_flagship  63  133.4 68.22 130.0 208.9 0.5689   133.5  68.10  130.1
+7   M4_flagship 126  144.7 57.63 136.7 256.9 0.5980   144.8  57.54  136.7
+8   M4_flagship 252  170.6 45.98 150.1 361.2 0.6307   170.7  46.03  150.2
+  q95_Py p_up_Py rel_diff_q50 rel_diff_q05 rel_diff_q95
+1  166.9  0.5415    3.471e-04   -0.0001591    1.861e-04
+2  213.2  0.5724    6.519e-04   -0.0008216    1.348e-03
+3  276.3  0.6021    4.796e-04    0.0013519    1.768e-03
+4  411.4  0.6437    9.944e-04    0.0019648    4.560e-03
+5  170.3  0.5410   -1.817e-04   -0.0005746   -8.897e-05
+6  209.5  0.5693   -9.203e-05    0.0017897   -2.791e-03
+7  257.4  0.5985   -1.373e-05    0.0015927   -1.913e-03
+8  362.2  0.6319   -6.140e-04   -0.0012387   -2.898e-03
+Warning message:
+Removed 20007 rows containing non-finite outside the scale range
+(`stat_density()`). 
+[23:00:26] R engine done in 1.4 min

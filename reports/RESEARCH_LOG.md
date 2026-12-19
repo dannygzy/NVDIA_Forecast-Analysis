@@ -447,6 +447,16 @@ v3's R engine failed with `vcov(fit)[pn, pn]: no 'dimnames' attribute`.
 * **Python vs R.** Max relative difference 0.46% (legacy-GBM 12-month q95); largest flagship gap 0.29% (12-month q95). q05 < median < q95 at all horizons. `docs/data.js` carries valuation_date 2026-12-16.
 * **Pipeline.** `daily_update.py` exited 0 on the first attempt, in about 8 minutes.
 
+## E33 · 19 Dec 2026: daily re-run on the 18 Dec close
+
+* **Inputs.** Close $141.22 on 18 Dec 2026 (previous run: 16 Dec, $123.28, +14.6%). Valuation date 18 Dec. The 17 Dec close ($137.77, +11.8%) has no run of its own: the task scheduled for 07:30 on 18 Dec fired at 09:26 on 19 Dec, after the 18 Dec close was in.
+* **Calendar check.** Four future report dates present (24 Feb, 26 May, 25 Aug, 17 Nov 2027, all estimates). A search found no announced Q4 FY2027 date. Holidays run to 25 Dec 2028. No options-implied move. Config changes: valuation_date only (set by the pipeline).
+* **Market context.** 17 Dec was a broad rally: SMH +8.3%, SPY +3.3%, VIX 23.8 → 20.4. On 18 Dec: SMH +0.5%, SPY +1.1%, VIX 17.4 (project price files). Lutnick's Senate Banking session on NVIDIA's China exports was scheduled for 17 Dec (CBS). Several searches found no article that explains the 17 Dec rally; many results were 2025 pages with matching dates and were not used.
+* **Headline.** Flagship medians $144.0 / $157.1 / $173.1 at 1, 6 and 12 months (previous $125.7 / $136.7 / $150.2). P(up) at 12 months 63.5% (63.2%). P(touch $120) 65% (89%); P(touch $100) 43% (59%). Median drawdown 40%. P(regain ATH in 12 months) 28% (20%). Volatility 77.6% (78.2%); drift posterior mean 32.4% (31.8%).
+* **Python vs R.** Max relative difference 0.47% (0.46% previously). q05 < median < q95 at all horizons. `docs/data.js` carries valuation_date 2026-12-18.
+* **Pipeline.** `daily_update.py` exited 0 on the first attempt, in about 10 minutes.
+* **Data note.** The 18 Dec row in `nvda_daily_yf.csv` has a round close (141.22) and a non-round volume (375,444,553). This may be a provisional Yahoo figure; the next fetch should confirm it.
+
 ## E17 · What I would do next
 
 1. **Panel validation** of the drift prior and the dispersion: the same pipeline on the 30 largest SMH constituents. This avoids tuning on one realised winner.

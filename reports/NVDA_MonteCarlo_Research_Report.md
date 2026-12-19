@@ -23,46 +23,47 @@
 | 14 Dec 2026 | $123.62 | $125.8 | $136.8 | $150.3 | 62.8% | 88% | 24 Feb 2027 |
 | 15 Dec 2026 | $119.22 | $121.4 | $131.8 | $144.6 | 62.7% | 100% | 24 Feb 2027 |
 | 16 Dec 2026 | $123.28 | $125.7 | $136.7 | $150.2 | 63.2% | 89% | 24 Feb 2027 |
+| 18 Dec 2026 | $141.22 | $144.0 | $157.2 | $173.1 | 63.5% | 65% | 24 Feb 2027 |
 <!-- DAILY-RERUNS:END -->
 
-## Latest update: re-run on the 16 December 2026 close
+## Latest update: re-run on the 18 December 2026 close
 
-The pipeline ran on 17 Dec 2026 on the **16 Dec close of $123.28**, up 3.4% from the 15 Dec close of $119.22 used in the previous run. The stock traded as low as $118.25 during the session, a new 52-week low, before recovering.
+The pipeline ran on 19 Dec 2026 on the **18 Dec close of $141.22**, up 14.6% from the 16 Dec close of $123.28 used in the previous run. The 17 Dec close ($137.77, +11.8% on the day) was not run separately: the scheduled 18 Dec run fired a day late, after the 18 Dec close (+2.5%) was available.
 
 **Market context.**
 
-* NVDA rose with the sector but by less: SMH +5.5%, SPY +1.1%, VIX down from 25.4 to 23.8 (project price files). NVDA volume was about 309m shares, against 304m on 15 Dec.
-* Chip stocks led a rebound from Tuesday's sell-off. Micron rose nearly 8% after Apple announced an $8.5 billion memory deal with it, and AMD rose about 9%. The S&P 500 gained 1.2%, the Nasdaq 1.5% and the Dow 0.4% ([CNBC](https://www.cnbc.com/2026/12/15/stock-market-today-live-updates.html); index moves also in [La Nacion](https://www.lanacion.com.ar/usa/how-major-us-stock-indexes-fared-wednesday-12162026-nid16122026/)).
-* Hopes of looser export limits helped. China's readout of the Trump–Xi meeting said the US is willing to export more chips to China, without saying which; the White House had not yet given its own account ([Gotrade](https://www.heygotrade.com/en/news/nvidia-nvda-stock-news-december-17-2026/)).
-* The same Gotrade article cites a Reuters report of 15 Dec that NVIDIA had halted shipments of four China-compliant chips, with no reason given. No source read gives a company-specific cause for the rise.
+* The 17 Dec move was part of a broad rally: SMH +8.3%, SPY +3.3%, VIX down from 23.8 to 20.4 (project price files). On 18 Dec SMH rose 0.5%, SPY 1.1%, and VIX fell to 17.4. NVDA volume was about 391m shares on 17 Dec and 375m on 18 Dec, against 313m on 16 Dec.
+* Commerce Secretary Lutnick was scheduled to appear before the Senate Banking Committee on 17 Dec over NVIDIA's China chip exports ([CBS News](https://cbsnews.com/news/howard-lutnick-testify-senate-banking-nvidia-jensen-huang)).
+* The backdrop is the 50% fall from the 6 Oct record ([StockAnalysis](https://stockanalysis.com/news/nvidia-stock-halves-from-october-record/)) and the reported 15 Dec halt of US-approved chip shipments to China ([Finviz](https://finviz.com/news/433498/nvidia-reportedly-suspends-shipments-of-us-approved-ai-chips-to-china-amid-regulatory-scrutiny)).
+* No source found in this run explains the 17 Dec rally. Because SPY rose 3.3%, a market-wide catalyst seems likely, but that is not confirmed.
 
-**Flagship forecast (1,000,000 paths), compared with the 15 Dec run:**
+**Flagship forecast (1,000,000 paths), compared with the 16 Dec run:**
 
-| Horizon | Median (15 Dec run) | **Median (16 Dec run)** | 90% interval | P(above $123.28) |
+| Horizon | Median (16 Dec run) | **Median (18 Dec run)** | 90% interval | P(above $141.22) |
 |---|---|---|---|---|
-| 1 month (19 Jan 2027) | $121.4 | **$125.7** | $85.6 – $170.3 | 54.1% |
-| 3 months (19 Mar 2027) | $125.5 | **$130.1** | $68.1 – $209.5 | 56.9% |
-| 6 months (21 Jun 2027) | $131.8 | **$136.7** | $57.5 – $257.4 | 59.8% |
-| 12 months (17 Dec 2027) | $144.6 | **$150.2** | $46.0 – $362.2 | 63.2% |
+| 1 month (21 Jan 2027) | $125.7 | **$144.0** | $98.3 – $195.0 | 54.2% |
+| 3 months (23 Mar 2027) | $130.1 | **$149.3** | $78.2 – $240.3 | 57.1% |
+| 6 months (23 Jun 2027) | $136.7 | **$157.1** | $66.0 – $295.8 | 60.1% |
+| 12 months (21 Dec 2027) | $150.2 | **$173.1** | $52.8 – $417.4 | 63.5% |
 
-**Earnings (next report, 24 Feb 2027, an estimate), as modelled:**
+**Earnings (next report, 24 Feb 2027, an estimate; no official date found yet):**
 
 * No options-implied move is used, because the report is outside the five-trading-day window. The model uses the 12-quarter historical reaction (mean |move| 6.3%).
 * There is a 19% chance of a move larger than 10%.
 
 **12-month path risk:**
 
-* 59% probability of touching $100 (previously 64%); 35% for $80 (previously 39%);
-* 89% for $120, which is only 2.7% below the close, so this mostly reflects proximity (it was 100% by construction in the previous run, when the close was below $120);
-* median drawdown of 40% (previously 41%);
+* 65% probability of touching $120 (previously 89%); 43% for $100 (previously 59%); 25% for $80;
+* median drawdown of 40% (unchanged);
 * 34% probability of at least one black-swan event (unchanged);
-* 20% probability of regaining the $238.86 all-time high (adjusted) within 12 months (previously 18%).
+* 28% probability of regaining the $238.86 all-time high (adjusted) within 12 months (previously 20%).
 
 **What changed:**
 
-* **Medians rose 3.5–3.9%,** slightly more than the 3.4% rise in the close. The drift posterior mean was almost unchanged (31.7% to 31.8% a year); lower volatility is the likely reason for the rest, since it reduces the drag on the median.
-* **Volatility eased again:** the current estimate is 78% annualised (82% previously). A 3.4% move is smaller than a typical daily move at that volatility (about 5%), so the GARCH variance continued to decay.
-* **Python vs R** agree to within 0.46% (0.50% previously). The largest gap is again the legacy-GBM 12-month 95th percentile; the largest flagship gap is 0.29%, also at the 12-month 95th percentile.
+* **Medians rose 14.6–15.2%,** in line with the 14.6% rise in the close. The model scales with the starting price, so most of the change is mechanical. The drift posterior mean rose slightly, from 31.8% to 32.4% a year.
+* **The volatility estimate barely moved,** at 77.6% annualised (78.2% previously). The large up-move on 17 Dec offset the GARCH variance's normal decay.
+* **The touch probabilities for $100 and $120 fell sharply** because those levels are now 29% and 15% below the close. P(up) changed little at every horizon.
+* **Python vs R** agree to within 0.47% (0.46% previously).
 
 ---
 
