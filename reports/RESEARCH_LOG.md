@@ -457,6 +457,17 @@ v3's R engine failed with `vcov(fit)[pn, pn]: no 'dimnames' attribute`.
 * **Pipeline.** `daily_update.py` exited 0 on the first attempt, in about 10 minutes.
 * **Data note.** The 18 Dec row in `nvda_daily_yf.csv` has a round close (141.22) and a non-round volume (375,444,553). This may be a provisional Yahoo figure; the next fetch should confirm it.
 
+## E34 · 23 Dec 2026: daily re-run on the 22 Dec close
+
+* **Gap.** The 22 Dec run (for the 21 Dec close, $141.44) stopped just after the R engine started. Its session had ended its turn while the pipeline was still running in the background, which probably killed the job. It left uncommitted data, config and partial outputs, so the scheduled 23 Dec run stopped at the pre-check. With the owner's approval the files were set aside with `git stash -u` ("partial 21 Dec run", now `stash@{0}`; the "partial 2 Dec run" stash from E30 is now `stash@{1}`). The 21 Dec close has no run of its own.
+* **Stash problem, as in E30.** Git could not remove the empty `outputs/archive/2026-12-18/` folders (permission denied), so it saved everything but did not reset the tracked files. The stash was checked to be identical to the working tree, the files were restored with `git restore`, and the empty folders were removed; otherwise `archive()` would have skipped the 18 Dec run.
+* **Inputs.** Close $134.93 on 22 Dec 2026 (previous run: 18 Dec, $141.22, −4.5%). Valuation date 22 Dec. Yahoo's daily bars had no 22 Dec close for NVDA, SPY and SMH, so `fetch_data.py` filled them from the 16:00 ET regular-market quotes; the last NVDA 5-minute bar was $134.91. The re-download confirmed the 18 Dec close queried in E33 ($141.22) and revised its volume from 375m to 381m shares.
+* **Calendar check.** Four future report dates present (24 Feb, 26 May, 25 Aug, 17 Nov 2027, all estimates). The 22 Dec session's search found no announced Q4 FY2027 date; it was not repeated. Holidays run to 25 Dec 2028. No options-implied move. Config changes: valuation_date only (set by the pipeline).
+* **Market context.** NVDA −4.6% on 22 Dec vs SMH −4.7% and SPY −0.4%; VIX 17.0 → 17.4 (project price files). Congress sent a chip export-control bill to the President (AP; House vote after the 21 Dec close), and S&P cut NVIDIA's credit rating from AA to AA−, outlook negative (CNBC, Reuters). Standard searches returned 2025 pages with matching dates; extended searches found the right session.
+* **Headline.** Flagship medians $137.8 / $150.2 / $165.2 at 1, 6 and 12 months (previous $144.0 / $157.1 / $173.1). P(up) at 12 months 63.7% (63.5%). P(touch $120) 72% (65%); P(touch $100) 47% (43%). Median drawdown 40% (40%). P(regain ATH in 12 months) 25% (28%). Volatility 74.5% (77.6%); drift posterior mean 31.9% (32.4%).
+* **Python vs R.** Max relative difference 0.43% (legacy-GBM 12-month q95; 0.47% previously); largest flagship gap 0.42% (12-month q05). q05 < median < q95 at all horizons. `docs/data.js` carries valuation_date 2026-12-22.
+* **Pipeline.** `daily_update.py` exited 0 on the first attempt after the clean-up, in about 8.5 minutes.
+
 ## E17 · What I would do next
 
 1. **Panel validation** of the drift prior and the dispersion: the same pipeline on the 30 largest SMH constituents. This avoids tuning on one realised winner.

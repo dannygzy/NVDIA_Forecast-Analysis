@@ -34,15 +34,15 @@
 </table>
 
 <!-- DAILY-HEADLINE:START -->
-## Headline (flagship model v3, 1,000,000 paths, 18 Dec 2026 close of $141.22)
+## Headline (flagship model v3, 1,000,000 paths, 22 Dec 2026 close of $134.93)
 
-Previous run: 16 Dec 2026 close of $123.28. Earlier runs are archived in `outputs/archive/` and listed in `outputs/daily/history.csv`.
+Previous run: 18 Dec 2026 close of $141.22. Earlier runs are archived in `outputs/archive/` and listed in `outputs/daily/history.csv`.
 
-| Horizon | Median | 90% interval | P(price above $141.22)* | Median in previous run |
+| Horizon | Median | 90% interval | P(price above $134.93)* | Median in previous run |
 |---|---|---|---|---|
-| 1 month (21 Jan 2027) | $144 | $98 – $195 | 54% | $126 |
-| 6 months (23 Jun 2027) | $157 | $66 – $296 | 60% | $137 |
-| 12 months (21 Dec 2027) | $173 | $53 – $417 | 64% | $150 |
+| 1 month (25 Jan 2027) | $138 | $95 – $184 | 55% | $144 |
+| 6 months (25 Jun 2027) | $150 | $64 – $279 | 60% | $157 |
+| 12 months (23 Dec 2027) | $165 | $51 – $394 | 64% | $173 |
 
 \*Conditional on the drift assumption (32% a year, posterior mean). See the drift-scenario table in the report for how much this matters.
 
@@ -53,11 +53,11 @@ Previous run: 16 Dec 2026 close of $123.28. Earlier runs are archived in `output
 
 **12-month path risk:**
 
-* 65% probability of touching $120 (43% for $100);
+* 72% probability of touching $120 (47% for $100);
 * median drawdown of 40%;
 * 34% probability of at least one black-swan event.
 
-Python and R engines agree to within 0.47% on every reported quantile.
+Python and R engines agree to within 0.43% on every reported quantile.
 
 These are research outputs describing a probability distribution under stated assumptions. They are **not investment advice**.
 
@@ -78,6 +78,7 @@ These are research outputs describing a probability distribution under stated as
 | 15 Dec 2026 | $119.22 | $121.4 | $131.8 | $144.6 | 62.7% | 100% | 24 Feb 2027 |
 | 16 Dec 2026 | $123.28 | $125.7 | $136.7 | $150.2 | 63.2% | 89% | 24 Feb 2027 |
 | 18 Dec 2026 | $141.22 | $144.0 | $157.2 | $173.1 | 63.5% | 65% | 24 Feb 2027 |
+| 22 Dec 2026 | $134.93 | $137.8 | $150.2 | $165.2 | 63.6% | 72% | 24 Feb 2027 |
 <!-- DAILY-HEADLINE:END -->
 
 ## How the model works

@@ -24,27 +24,27 @@
 | 15 Dec 2026 | $119.22 | $121.4 | $131.8 | $144.6 | 62.7% | 100% | 24 Feb 2027 |
 | 16 Dec 2026 | $123.28 | $125.7 | $136.7 | $150.2 | 63.2% | 89% | 24 Feb 2027 |
 | 18 Dec 2026 | $141.22 | $144.0 | $157.2 | $173.1 | 63.5% | 65% | 24 Feb 2027 |
+| 22 Dec 2026 | $134.93 | $137.8 | $150.2 | $165.2 | 63.6% | 72% | 24 Feb 2027 |
 <!-- DAILY-RERUNS:END -->
 
-## Latest update: re-run on the 18 December 2026 close
+## Latest update: re-run on the 22 December 2026 close
 
-The pipeline ran on 19 Dec 2026 on the **18 Dec close of $141.22**, up 14.6% from the 16 Dec close of $123.28 used in the previous run. The 17 Dec close ($137.77, +11.8% on the day) was not run separately: the scheduled 18 Dec run fired a day late, after the 18 Dec close (+2.5%) was available.
+The pipeline ran on 23 Dec 2026 on the **22 Dec close of $134.93**, down 4.5% from the 18 Dec close of $141.22 used in the previous run. The 21 Dec close ($141.44, +0.2% on the day) has no run of its own: that run was interrupted on 22 Dec. All of the net fall came on 22 Dec (−4.6%).
 
 **Market context.**
 
-* The 17 Dec move was part of a broad rally: SMH +8.3%, SPY +3.3%, VIX down from 23.8 to 20.4 (project price files). On 18 Dec SMH rose 0.5%, SPY 1.1%, and VIX fell to 17.4. NVDA volume was about 391m shares on 17 Dec and 375m on 18 Dec, against 313m on 16 Dec.
-* Commerce Secretary Lutnick was scheduled to appear before the Senate Banking Committee on 17 Dec over NVIDIA's China chip exports ([CBS News](https://cbsnews.com/news/howard-lutnick-testify-senate-banking-nvidia-jensen-huang)).
-* The backdrop is the 50% fall from the 6 Oct record ([StockAnalysis](https://stockanalysis.com/news/nvidia-stock-halves-from-october-record/)) and the reported 15 Dec halt of US-approved chip shipments to China ([Finviz](https://finviz.com/news/433498/nvidia-reportedly-suspends-shipments-of-us-approved-ai-chips-to-china-amid-regulatory-scrutiny)).
-* No source found in this run explains the 17 Dec rally. Because SPY rose 3.3%, a market-wide catalyst seems likely, but that is not confirmed.
+* The fall was sector-wide: SMH −4.7% on 22 Dec, against SPY −0.4%; VIX rose from 17.0 to 17.4 (project price files).
+* **Export curbs.** The House approved a chip export-control bill after the close on Monday 21 Dec. The Senate had already passed it, and it was sent to the President for signature ([AP via The Korea Times](https://koreatimes.co.kr/world/20261223/drops-for-nvidia-other-chip-stocks-threaten-wall-streets-4-day-winning-streak)). It would tighten licensing for advanced AI chips and strengthen anti-smuggling safeguards ([Motley Fool](https://www.fool.com/coverage/stock-market-today/2026/12/22/stock-market-midday-dec-22-nvidia-drops-4-marvell-plunges-9-as-new-china-chip-restrictions-rattle-wall-street/)).
+* **Credit rating.** On 22 Dec S&P Global Ratings cut NVIDIA's issuer credit rating one notch, from AA to AA−, with a negative outlook. It cited governance and possible export-control violations ([CNBC](https://www.cnbc.com/2026/12/22/nvidia-nvda-downgrade.html), [Reuters via Investing.com](https://www.investing.com/news/stock-market-news/sp-downgrades-nvidia-by-one-notch-amid-governance-concerns-export-scrutiny-5100827)). The investigations are open and none has established a violation.
 
-**Flagship forecast (1,000,000 paths), compared with the 16 Dec run:**
+**Flagship forecast (1,000,000 paths), compared with the 18 Dec run:**
 
-| Horizon | Median (16 Dec run) | **Median (18 Dec run)** | 90% interval | P(above $141.22) |
+| Horizon | Median (18 Dec run) | **Median (22 Dec run)** | 90% interval | P(above $134.93) |
 |---|---|---|---|---|
-| 1 month (21 Jan 2027) | $125.7 | **$144.0** | $98.3 – $195.0 | 54.2% |
-| 3 months (23 Mar 2027) | $130.1 | **$149.3** | $78.2 – $240.3 | 57.1% |
-| 6 months (23 Jun 2027) | $136.7 | **$157.1** | $66.0 – $295.8 | 60.1% |
-| 12 months (21 Dec 2027) | $150.2 | **$173.1** | $52.8 – $417.4 | 63.5% |
+| 1 month (25 Jan 2027) | $144.0 | **$137.8** | $95.2 – $184.3 | 54.6% |
+| 3 months (25 Mar 2027) | $149.3 | **$142.8** | $76.3 – $226.6 | 57.5% |
+| 6 months (25 Jun 2027) | $157.1 | **$150.2** | $64.3 – $279.1 | 60.4% |
+| 12 months (23 Dec 2027) | $173.1 | **$165.2** | $51.3 – $393.9 | 63.7% |
 
 **Earnings (next report, 24 Feb 2027, an estimate; no official date found yet):**
 
@@ -53,17 +53,18 @@ The pipeline ran on 19 Dec 2026 on the **18 Dec close of $141.22**, up 14.6% fro
 
 **12-month path risk:**
 
-* 65% probability of touching $120 (previously 89%); 43% for $100 (previously 59%); 25% for $80;
+* 72% probability of touching $120 (previously 65%); 47% for $100 (previously 43%); 27% for $80 (previously 25%);
 * median drawdown of 40% (unchanged);
 * 34% probability of at least one black-swan event (unchanged);
-* 28% probability of regaining the $238.86 all-time high (adjusted) within 12 months (previously 20%).
+* 25% probability of regaining the $238.86 all-time high (adjusted) within 12 months (previously 28%).
 
 **What changed:**
 
-* **Medians rose 14.6–15.2%,** in line with the 14.6% rise in the close. The model scales with the starting price, so most of the change is mechanical. The drift posterior mean rose slightly, from 31.8% to 32.4% a year.
-* **The volatility estimate barely moved,** at 77.6% annualised (78.2% previously). The large up-move on 17 Dec offset the GARCH variance's normal decay.
-* **The touch probabilities for $100 and $120 fell sharply** because those levels are now 29% and 15% below the close. P(up) changed little at every horizon.
-* **Python vs R** agree to within 0.47% (0.46% previously).
+* **Medians fell 4.3–4.5%,** in line with the 4.5% fall in the close. The model scales with the starting price, so most of the change is mechanical. The drift posterior mean slipped from 32.4% to 31.9% a year.
+* **The volatility estimate fell,** from 77.6% to 74.5% annualised. The GARCH variance kept decaying from its high level, and the 4.6% fall was not large enough to reverse that.
+* **The touch probabilities rose** because $120 is now 11% below the close, against 15% before. P(up) changed by less than half a point at every horizon.
+* **The model does not read the news.** The export bill and the rating cut enter only through the price; the black-swan priors were not changed.
+* **Python vs R** agree to within 0.43% (0.47% previously).
 
 ---
 

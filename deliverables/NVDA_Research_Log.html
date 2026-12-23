@@ -111,6 +111,8 @@ breached)</a></li>
 2026: daily re-run on the 15 Dec close</a></li>
 <li><a href="#e32--17-dec-2026-daily-re-run-on-the-16-dec-close" id="toc-e32--17-dec-2026-daily-re-run-on-the-16-dec-close">E32 · 17 Dec
 2026: daily re-run on the 16 Dec close</a></li>
+<li><a href="#e33--19-dec-2026-daily-re-run-on-the-18-dec-close" id="toc-e33--19-dec-2026-daily-re-run-on-the-18-dec-close">E33 · 19 Dec
+2026: daily re-run on the 18 Dec close</a></li>
 <li><a href="#e17--what-i-would-do-next" id="toc-e17--what-i-would-do-next">E17 · What I would do next</a></li>
 </ul></li>
 </ul>
@@ -1473,6 +1475,39 @@ q05 &lt; median &lt; q95 at all horizons. <code>docs/data.js</code>
 carries valuation_date 2026-12-16.</li>
 <li><strong>Pipeline.</strong> <code>daily_update.py</code> exited 0 on
 the first attempt, in about 8 minutes.</li>
+</ul>
+<h2 id="e33--19-dec-2026-daily-re-run-on-the-18-dec-close">E33 · 19 Dec
+2026: daily re-run on the 18 Dec close</h2>
+<ul>
+<li><strong>Inputs.</strong> Close $141.22 on 18 Dec 2026 (previous run:
+16 Dec, $123.28, +14.6%). Valuation date 18 Dec. The 17 Dec close
+($137.77, +11.8%) has no run of its own: the task scheduled for 07:30 on
+18 Dec fired at 09:26 on 19 Dec, after the 18 Dec close was in.</li>
+<li><strong>Calendar check.</strong> Four future report dates present
+(24 Feb, 26 May, 25 Aug, 17 Nov 2027, all estimates). A search found no
+announced Q4 FY2027 date. Holidays run to 25 Dec 2028. No
+options-implied move. Config changes: valuation_date only (set by the
+pipeline).</li>
+<li><strong>Market context.</strong> 17 Dec was a broad rally: SMH
++8.3%, SPY +3.3%, VIX 23.8 → 20.4. On 18 Dec: SMH +0.5%, SPY +1.1%, VIX
+17.4 (project price files). Lutnick&#39;s Senate Banking session on NVIDIA&#39;s
+China exports was scheduled for 17 Dec (CBS). Several searches found no
+article that explains the 17 Dec rally; many results were 2025 pages
+with matching dates and were not used.</li>
+<li><strong>Headline.</strong> Flagship medians $144.0 / $157.1 / $173.1
+at 1, 6 and 12 months (previous $125.7 / $136.7 / $150.2). P(up) at 12
+months 63.5% (63.2%). P(touch $120) 65% (89%); P(touch $100) 43% (59%).
+Median drawdown 40%. P(regain ATH in 12 months) 28% (20%). Volatility
+77.6% (78.2%); drift posterior mean 32.4% (31.8%).</li>
+<li><strong>Python vs R.</strong> Max relative difference 0.47% (0.46%
+previously). q05 &lt; median &lt; q95 at all horizons.
+<code>docs/data.js</code> carries valuation_date 2026-12-18.</li>
+<li><strong>Pipeline.</strong> <code>daily_update.py</code> exited 0 on
+the first attempt, in about 10 minutes.</li>
+<li><strong>Data note.</strong> The 18 Dec row in
+<code>nvda_daily_yf.csv</code> has a round close (141.22) and a
+non-round volume (375,444,553). This may be a provisional Yahoo figure;
+the next fetch should confirm it.</li>
 </ul>
 <h2 id="e17--what-i-would-do-next">E17 · What I would do next</h2>
 <ol type="1">
