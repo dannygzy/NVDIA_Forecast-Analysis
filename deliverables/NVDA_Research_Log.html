@@ -113,6 +113,8 @@ breached)</a></li>
 2026: daily re-run on the 16 Dec close</a></li>
 <li><a href="#e33--19-dec-2026-daily-re-run-on-the-18-dec-close" id="toc-e33--19-dec-2026-daily-re-run-on-the-18-dec-close">E33 · 19 Dec
 2026: daily re-run on the 18 Dec close</a></li>
+<li><a href="#e34--23-dec-2026-daily-re-run-on-the-22-dec-close" id="toc-e34--23-dec-2026-daily-re-run-on-the-22-dec-close">E34 · 23 Dec
+2026: daily re-run on the 22 Dec close</a></li>
 <li><a href="#e17--what-i-would-do-next" id="toc-e17--what-i-would-do-next">E17 · What I would do next</a></li>
 </ul></li>
 </ul>
@@ -1508,6 +1510,55 @@ the first attempt, in about 10 minutes.</li>
 <code>nvda_daily_yf.csv</code> has a round close (141.22) and a
 non-round volume (375,444,553). This may be a provisional Yahoo figure;
 the next fetch should confirm it.</li>
+</ul>
+<h2 id="e34--23-dec-2026-daily-re-run-on-the-22-dec-close">E34 · 23 Dec
+2026: daily re-run on the 22 Dec close</h2>
+<ul>
+<li><strong>Gap.</strong> The 22 Dec run (for the 21 Dec close, $141.44)
+stopped just after the R engine started. Its session had ended its turn
+while the pipeline was still running in the background, which probably
+killed the job. It left uncommitted data, config and partial outputs, so
+the scheduled 23 Dec run stopped at the pre-check. With the owner&#39;s
+approval the files were set aside with <code>git stash -u</code>
+(&quot;partial 21 Dec run&quot;, now <code>stash@{0}</code>; the &quot;partial 2 Dec
+run&quot; stash from E30 is now <code>stash@{1}</code>). The 21 Dec close has
+no run of its own.</li>
+<li><strong>Stash problem, as in E30.</strong> Git could not remove the
+empty <code>outputs/archive/2026-12-18/</code> folders (permission
+denied), so it saved everything but did not reset the tracked files. The
+stash was checked to be identical to the working tree, the files were
+restored with <code>git restore</code>, and the empty folders were
+removed; otherwise <code>archive()</code> would have skipped the 18 Dec
+run.</li>
+<li><strong>Inputs.</strong> Close $134.93 on 22 Dec 2026 (previous run:
+18 Dec, $141.22, −4.5%). Valuation date 22 Dec. Yahoo&#39;s daily bars had
+no 22 Dec close for NVDA, SPY and SMH, so <code>fetch_data.py</code>
+filled them from the 16:00 ET regular-market quotes; the last NVDA
+5-minute bar was $134.91. The re-download confirmed the 18 Dec close
+queried in E33 ($141.22) and revised its volume from 375m to 381m
+shares.</li>
+<li><strong>Calendar check.</strong> Four future report dates present
+(24 Feb, 26 May, 25 Aug, 17 Nov 2027, all estimates). The 22 Dec
+session&#39;s search found no announced Q4 FY2027 date; it was not repeated.
+Holidays run to 25 Dec 2028. No options-implied move. Config changes:
+valuation_date only (set by the pipeline).</li>
+<li><strong>Market context.</strong> NVDA −4.6% on 22 Dec vs SMH −4.7%
+and SPY −0.4%; VIX 17.0 → 17.4 (project price files). Congress sent a
+chip export-control bill to the President (AP; House vote after the 21
+Dec close), and S&amp;P cut NVIDIA&#39;s credit rating from AA to AA−,
+outlook negative (CNBC, Reuters). Standard searches returned 2025 pages
+with matching dates; extended searches found the right session.</li>
+<li><strong>Headline.</strong> Flagship medians $137.8 / $150.2 / $165.2
+at 1, 6 and 12 months (previous $144.0 / $157.1 / $173.1). P(up) at 12
+months 63.7% (63.5%). P(touch $120) 72% (65%); P(touch $100) 47% (43%).
+Median drawdown 40% (40%). P(regain ATH in 12 months) 25% (28%).
+Volatility 74.5% (77.6%); drift posterior mean 31.9% (32.4%).</li>
+<li><strong>Python vs R.</strong> Max relative difference 0.43%
+(legacy-GBM 12-month q95; 0.47% previously); largest flagship gap 0.42%
+(12-month q05). q05 &lt; median &lt; q95 at all horizons.
+<code>docs/data.js</code> carries valuation_date 2026-12-22.</li>
+<li><strong>Pipeline.</strong> <code>daily_update.py</code> exited 0 on
+the first attempt after the clean-up, in about 8.5 minutes.</li>
 </ul>
 <h2 id="e17--what-i-would-do-next">E17 · What I would do next</h2>
 <ol type="1">

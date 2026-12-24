@@ -1,0 +1,22 @@
+{
+  "p_touch_below_120": 0.719622,
+  "p_touch_below_100": 0.468173,
+  "p_touch_below_80": 0.273874,
+  "mdd_median": 0.3969387134634646,
+  "mdd_q95": 0.76698466244729,
+  "p_mdd_gt_50": 0.303986,
+  "p_any_black_swan": 0.344659,
+  "p_any_systemic_crash": 0.113145,
+  "p_any_geopolitical_supply": 0.039387,
+  "p_any_governance_regulatory": 0.230854,
+  "p_any_systemic_or_geopolitical": 0.148122,
+  "drawdown_definition": "max peak-to-trough decline along each simulated path, peaks measured from S0 onward (not from the $239 all-time high)",
+  "median_252_given_swan": 141.400047076208,
+  "median_252_no_swan": 177.21178510946282,
+  "p_recover_ath_252": 0.248547,
+  "all_time_high": 238.85824584960935,
+  "earnings_reaction_step": 43,
+  "post_earnings_day_abs_move_median": 0.04734930768609047,
+  "p_252_up_given_positive_reaction": 0.6791748285994124,
+  "p_252_up_given_negative_reaction": 0.6024082208973957
+}
