@@ -26,47 +26,47 @@
 | 18 Dec 2026 | $141.22 | $144.0 | $157.2 | $173.1 | 63.5% | 65% | 24 Feb 2027 |
 | 22 Dec 2026 | $134.93 | $137.8 | $150.2 | $165.2 | 63.6% | 72% | 24 Feb 2027 |
 | 23 Dec 2026 | $140.81 | $143.9 | $157.2 | $172.9 | 63.9% | 65% | 24 Feb 2027 |
+| 24 Dec 2026 | $141.83 | $145.1 | $158.7 | $174.9 | 64.3% | 63% | 24 Feb 2027 |
 <!-- DAILY-RERUNS:END -->
 
-## Latest update: re-run on the 23 December 2026 close
+## Latest update: re-run on the 24 December 2026 close
 
-The pipeline ran on 24 Dec 2026 on the **23 Dec close of $140.81**, up 4.4% from the 22 Dec close of $134.93 used in the previous run. The rise recovered most of the 4.6% fall on 22 Dec.
+The pipeline ran on 28 Dec 2026 on the **24 Dec close of $141.83**, up 0.7% from the 23 Dec close of $140.81 used in the previous run. The 24 Dec session closed early, at 13:00 New York time, and the market was shut on 25 Dec.
 
 **Market context.**
 
-* NVDA rose more than its sector: SMH +1.8% and SPY +0.8% on 23 Dec; VIX fell from 17.4 to 15.7 (project price files).
-* **Export curbs.** President Trump has not committed to signing the chip export-control bill that Congress passed ([ABC News](https://abcnews.com/Politics/trump-noncommittal-signing-chip-export-control-bill-congress/story?id=139132170)). The rebound in chip stocks was attributed mainly to his reservations about it ([The Company Chronicle](https://thecompanychronicle.com/story/stocks-close-nvidia-rebound-dow-50000-december-23-2026)). No signature or veto had been reported when this was written.
-* **SpaceX order.** Media reports said SpaceX is buying about $250 billion of NVIDIA AI chips and would be its largest customer in 2027 ([Motley Fool](https://www.fool.com/coverage/stock-market-today/2026/12/23/stock-market-today-dec-23-nvidia-rises-on-reports-of-usd250-billion-spacex-chip-order/)). No confirmation from either company was found.
-* **After the close,** the US administration said the trade truce with China will be extended to 10 July 2027 ([The Company Chronicle](https://thecompanychronicle.com/story/stocks-close-nvidia-rebound-dow-50000-december-23-2026), citing AP). This is not in the 23 Dec price.
+* NVDA moved with the broad market and beat its sector: SPY +0.8%, SMH −0.7%; VIX fell from 15.7 to 14.8 (project price files). NVDA volume was 117 million shares, against 200 million on 23 Dec.
+* **Broad market.** The S&P 500 rose 0.7%, helped by the extension of the US–China trade truce to 10 July 2027 and gains in large technology stocks. Chip stocks were mixed, with Micron down 1.4% and AMD down 1.3% ([Anadolu Agency](https://aa.com.tr/en/economy/us-stocks-close-higher-in-shortened-pre-christmas-session/4170535)).
+* **Export curbs.** President Trump said on 24 Dec that he will sign the chip export-control bill, after leaving a veto open the day before ([AFP via Free Malaysia Today](https://www.freemalaysiatoday.com/category/highlight/2026/12/25/trump-says-will-not-veto-us-chip-export-control-bill)). Chip stocks fell to their lows of the day after his NBC interview, then most partly recovered ([StockAnalysis](https://stockanalysis.com/news/trump-will-sign-chip-export-bill/)). No report of a signature was found when this was written.
+* **SpaceX order.** One outlet linked the NVDA gain to the reported $250 billion SpaceX chip plan, which neither company has confirmed ([Journal Arta](https://journalarta.com/en/2026/12/25/nvidia-gains-0-72-as-reported-250-billion-spacex-spending-lifts-demand-hopes/)). The report was already public on 23 Dec, and the NVDA gain was no larger than the market's.
 
-**Flagship forecast (1,000,000 paths), compared with the 22 Dec run:**
+**Flagship forecast (1,000,000 paths), compared with the 23 Dec run:**
 
-| Horizon | Median (22 Dec run) | **Median (23 Dec run)** | 90% interval | P(above $140.81) |
+| Horizon | Median (23 Dec run) | **Median (24 Dec run)** | 90% interval | P(above $141.83) |
 |---|---|---|---|---|
-| 1 month (26 Jan 2027) | $137.8 | **$143.9** | $100.8 – $190.6 | 54.9% |
-| 3 months (29 Mar 2027) | $142.8 | **$149.2** | $81.1 – $234.5 | 57.8% |
-| 6 months (28 Jun 2027) | $150.2 | **$157.2** | $68.3 – $289.4 | 60.7% |
-| 12 months (27 Dec 2027) | $165.2 | **$173.0** | $54.3 – $409.3 | 63.9% |
+| 1 month (27 Jan 2027) | $143.9 | **$145.1** | $103.3 – $189.5 | 55.5% |
+| 3 months (30 Mar 2027) | $149.2 | **$150.6** | $83.5 – $233.7 | 58.3% |
+| 6 months (29 Jun 2027) | $157.2 | **$158.7** | $70.3 – $289.3 | 61.1% |
+| 12 months (28 Dec 2027) | $173.0 | **$174.9** | $56.0 – $410.5 | 64.3% |
 
 **Earnings (next report, 24 Feb 2027, an estimate; no official date found yet):**
 
-* No options-implied move is used, because the report is outside the five-trading-day window. The model uses the 12-quarter historical reaction (mean |move| 6.3%).
+* No options-implied move is used, because the report is outside the five-trading-day window. The model uses the 12-quarter historical reaction (mean |move| 6.2%).
 * There is a 19% chance of a move larger than 10%.
 
 **12-month path risk:**
 
-* 65% probability of touching $120 (previously 72%); 42% for $100 (previously 47%); 24% for $80 (previously 27%);
-* median drawdown of 39% (previously 40%);
+* 63% probability of touching $120 (previously 65%); 40% for $100 (previously 42%); 23% for $80 (previously 24%);
+* median drawdown of 39% (unchanged);
 * 34% probability of at least one black-swan event (unchanged);
-* 28% probability of regaining the $238.86 all-time high (adjusted) within 12 months (previously 25%).
+* 28% probability of regaining the $238.86 all-time high (adjusted) within 12 months (unchanged).
 
 **What changed:**
 
-* **Medians rose 4.4–4.7%,** close to the 4.4% rise in the close. The model scales with the starting price, so most of the change is mechanical. The drift posterior mean was almost unchanged (31.9% to 32.0% a year).
-* **The volatility estimate fell,** from 74.5% to 71.5% annualised, as the GARCH variance kept decaying from its high level.
-* **The touch probabilities fell** mainly because $120 is now 15% below the close, against 11% before. P(up) rose by less than half a point at every horizon.
-* **The model does not read the news.** The bill and the reported order enter only through the price; the black-swan priors were not changed.
-* **Python vs R** agree to within 0.56% (0.43% previously).
+* **Medians rose 0.9–1.1%,** slightly more than the 0.7% rise in the close. The drift posterior mean was unchanged at 32.0% a year.
+* **The volatility estimate fell,** from 71.5% to 67.5% annualised, because a small move lets the GARCH variance keep decaying. Lower volatility narrows the 1-month interval and lifts the lower quantiles.
+* **The model does not read the news.** The expected signature of the export bill enters only through the price; the black-swan priors were not changed.
+* **Python vs R** agree to within 0.40% (0.56% previously).
 
 ---
 

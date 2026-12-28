@@ -115,6 +115,10 @@ breached)</a></li>
 2026: daily re-run on the 18 Dec close</a></li>
 <li><a href="#e34--23-dec-2026-daily-re-run-on-the-22-dec-close" id="toc-e34--23-dec-2026-daily-re-run-on-the-22-dec-close">E34 · 23 Dec
 2026: daily re-run on the 22 Dec close</a></li>
+<li><a href="#e35--24-dec-2026-daily-re-run-on-the-23-dec-close" id="toc-e35--24-dec-2026-daily-re-run-on-the-23-dec-close">E35 · 24 Dec
+2026: daily re-run on the 23 Dec close</a></li>
+<li><a href="#e36--28-dec-2026-daily-re-run-on-the-24-dec-close" id="toc-e36--28-dec-2026-daily-re-run-on-the-24-dec-close">E36 · 28 Dec
+2026: daily re-run on the 24 Dec close</a></li>
 <li><a href="#e17--what-i-would-do-next" id="toc-e17--what-i-would-do-next">E17 · What I would do next</a></li>
 </ul></li>
 </ul>
@@ -1559,6 +1563,83 @@ Volatility 74.5% (77.6%); drift posterior mean 31.9% (32.4%).</li>
 <code>docs/data.js</code> carries valuation_date 2026-12-22.</li>
 <li><strong>Pipeline.</strong> <code>daily_update.py</code> exited 0 on
 the first attempt after the clean-up, in about 8.5 minutes.</li>
+</ul>
+<h2 id="e35--24-dec-2026-daily-re-run-on-the-23-dec-close">E35 · 24 Dec
+2026: daily re-run on the 23 Dec close</h2>
+<ul>
+<li><strong>Inputs.</strong> Close $140.81 on 23 Dec 2026 (previous run:
+22 Dec, $134.93, +4.4%). Valuation date 23 Dec. All four price files end
+on 23 Dec. The re-download confirmed the 22 Dec closes that E34 filled
+from the 16:00 ET quotes (NVDA $134.93, SPY $728.70, SMH $443.85) and
+revised the 22 Dec NVDA volume from 203m to 207m shares.</li>
+<li><strong>Late start.</strong> The 07:30 task ran at 14:41 Singapore
+time (01:41 New York), before the 24 Dec session, so no unfinished
+session was involved.</li>
+<li><strong>Calendar check.</strong> Four future report dates present
+(24 Feb, 26 May, 25 Aug, 17 Nov 2027, all estimates). A search found no
+announced Q4 FY2027 date. Holidays run to 25 Dec 2028. No
+options-implied move. Config changes: valuation_date only (set by the
+pipeline).</li>
+<li><strong>Market context.</strong> NVDA +4.4% vs SMH +1.8% and SPY
++0.8%; VIX 17.4 → 15.7 (project price files). Trump&#39;s reservations about
+signing the chip export bill (ABC News, The Company Chronicle) and
+reports of a $250bn SpaceX chip order (Motley Fool; no company
+confirmation found). The US–China truce extension was announced after
+the close, so it is not treated as a driver, although one search summary
+listed it as one.</li>
+<li><strong>Headline.</strong> Flagship medians $143.9 / $157.2 / $173.0
+at 1, 6 and 12 months (previous $137.8 / $150.2 / $165.2). P(up) at 12
+months 63.9% (63.7%). P(touch $120) 65% (72%); P(touch $100) 42% (47%).
+Median drawdown 39% (40%). P(regain ATH in 12 months) 28% (25%).
+Volatility 71.5% (74.5%); drift posterior mean 32.0% (31.9%).</li>
+<li><strong>Python vs R.</strong> Max relative difference 0.56%
+(flagship 12-month q05: $54.30 vs $54.61), up from 0.43% but below the
+1% limit; every flagship median agrees to within 0.12%. q05 &lt; median
+&lt; q95 at all horizons. <code>docs/data.js</code> carries
+valuation_date 2026-12-23.</li>
+<li><strong>Pipeline.</strong> <code>daily_update.py</code> exited 0 on
+the first attempt, in about 9 minutes; 11 unit tests passed.</li>
+</ul>
+<h2 id="e36--28-dec-2026-daily-re-run-on-the-24-dec-close">E36 · 28 Dec
+2026: daily re-run on the 24 Dec close</h2>
+<ul>
+<li><strong>Inputs.</strong> Close $141.83 on 24 Dec 2026, an
+early-close session (previous run: 23 Dec, $140.81, +0.7%). Valuation
+date 24 Dec; the market was shut on 25 Dec. No blank closes; no fallback
+fills. The re-download confirmed the 23 Dec close and revised its volume
+from 198m to 200m shares.</li>
+<li><strong>Late start.</strong> The 07:30 task ran at 22:49 Singapore
+time (09:49 New York), while the 28 Dec session was open.
+<code>fetch_data.py</code> discards unfinished sessions, and all four
+price files end on 24 Dec, so no live price entered the run.</li>
+<li><strong>Calendar check.</strong> Four future report dates present
+(24 Feb, 26 May, 25 Aug, 17 Nov 2027, all estimates). A search found no
+announced Q4 FY2027 date. Holidays run to 25 Dec 2028. No
+options-implied move. Config changes: valuation_date only (set by the
+pipeline).</li>
+<li><strong>Market context.</strong> NVDA +0.7% vs SMH −0.7% and SPY
++0.8%; VIX 15.7 → 14.8 (project price files). Truce extension to 10 July
+2027 and large technology stocks lifted the market (Anadolu); Trump said
+he will sign the chip export bill (AFP, StockAnalysis). No signature
+found as of this run. Journal Arta credits the unconfirmed SpaceX order
+for the NVDA gain, but the gain was no larger than the market&#39;s, so the
+report treats it as one outlet&#39;s view.</li>
+<li><strong>Headline.</strong> Flagship medians $145.1 / $158.7 / $174.9
+at 1, 6 and 12 months (previous $143.9 / $157.2 / $173.0). P(up) at 12
+months 64.3% (63.9%). P(touch $120) 63% (65%); P(touch $100) 40% (42%).
+Median drawdown 39% (39%). P(regain ATH in 12 months) 28% (28%).
+Volatility 67.5% (71.5%); drift posterior mean 32.0% (32.0%).</li>
+<li><strong>Python vs R.</strong> Max relative difference 0.40%
+(flagship 6-month q05), down from 0.56%; every flagship median agrees to
+within 0.10%. q05 &lt; median &lt; q95 at all horizons.
+<code>docs/data.js</code> carries valuation_date 2026-12-24.</li>
+<li><strong>Pipeline.</strong> <code>daily_update.py</code> exited 0 on
+the first attempt, in about 9 minutes; 11 unit tests passed.</li>
+<li><strong>Git warning.</strong> One <code>git log</code> during the
+pre-check reported a loose object (the <code>outputs/figures</code> tree
+of the 22 Dec commit) as unreadable, &quot;Permission denied&quot;. It read
+normally moments later, so this looks like a temporary file lock rather
+than corruption.</li>
 </ul>
 <h2 id="e17--what-i-would-do-next">E17 · What I would do next</h2>
 <ol type="1">

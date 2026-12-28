@@ -478,6 +478,17 @@ v3's R engine failed with `vcov(fit)[pn, pn]: no 'dimnames' attribute`.
 * **Python vs R.** Max relative difference 0.56% (flagship 12-month q05: $54.30 vs $54.61), up from 0.43% but below the 1% limit; every flagship median agrees to within 0.12%. q05 < median < q95 at all horizons. `docs/data.js` carries valuation_date 2026-12-23.
 * **Pipeline.** `daily_update.py` exited 0 on the first attempt, in about 9 minutes; 11 unit tests passed.
 
+## E36 · 28 Dec 2026: daily re-run on the 24 Dec close
+
+* **Inputs.** Close $141.83 on 24 Dec 2026, an early-close session (previous run: 23 Dec, $140.81, +0.7%). Valuation date 24 Dec; the market was shut on 25 Dec. No blank closes; no fallback fills. The re-download confirmed the 23 Dec close and revised its volume from 198m to 200m shares.
+* **Late start.** The 07:30 task ran at 22:49 Singapore time (09:49 New York), while the 28 Dec session was open. `fetch_data.py` discards unfinished sessions, and all four price files end on 24 Dec, so no live price entered the run.
+* **Calendar check.** Four future report dates present (24 Feb, 26 May, 25 Aug, 17 Nov 2027, all estimates). A search found no announced Q4 FY2027 date. Holidays run to 25 Dec 2028. No options-implied move. Config changes: valuation_date only (set by the pipeline).
+* **Market context.** NVDA +0.7% vs SMH −0.7% and SPY +0.8%; VIX 15.7 → 14.8 (project price files). Truce extension to 10 July 2027 and large technology stocks lifted the market (Anadolu); Trump said he will sign the chip export bill (AFP, StockAnalysis). No signature found as of this run. Journal Arta credits the unconfirmed SpaceX order for the NVDA gain, but the gain was no larger than the market's, so the report treats it as one outlet's view.
+* **Headline.** Flagship medians $145.1 / $158.7 / $174.9 at 1, 6 and 12 months (previous $143.9 / $157.2 / $173.0). P(up) at 12 months 64.3% (63.9%). P(touch $120) 63% (65%); P(touch $100) 40% (42%). Median drawdown 39% (39%). P(regain ATH in 12 months) 28% (28%). Volatility 67.5% (71.5%); drift posterior mean 32.0% (32.0%).
+* **Python vs R.** Max relative difference 0.40% (flagship 6-month q05), down from 0.56%; every flagship median agrees to within 0.10%. q05 < median < q95 at all horizons. `docs/data.js` carries valuation_date 2026-12-24.
+* **Pipeline.** `daily_update.py` exited 0 on the first attempt, in about 9 minutes; 11 unit tests passed.
+* **Git warning.** One `git log` during the pre-check reported a loose object (the `outputs/figures` tree of the 22 Dec commit) as unreadable, "Permission denied". It read normally moments later, so this looks like a temporary file lock rather than corruption.
+
 ## E17 · What I would do next
 
 1. **Panel validation** of the drift prior and the dispersion: the same pipeline on the 30 largest SMH constituents. This avoids tuning on one realised winner.

@@ -34,30 +34,30 @@
 </table>
 
 <!-- DAILY-HEADLINE:START -->
-## Headline (flagship model v3, 1,000,000 paths, 23 Dec 2026 close of $140.81)
+## Headline (flagship model v3, 1,000,000 paths, 24 Dec 2026 close of $141.83)
 
-Previous run: 22 Dec 2026 close of $134.93. Earlier runs are archived in `outputs/archive/` and listed in `outputs/daily/history.csv`.
+Previous run: 23 Dec 2026 close of $140.81. Earlier runs are archived in `outputs/archive/` and listed in `outputs/daily/history.csv`.
 
-| Horizon | Median | 90% interval | P(price above $140.81)* | Median in previous run |
+| Horizon | Median | 90% interval | P(price above $141.83)* | Median in previous run |
 |---|---|---|---|---|
-| 1 month (26 Jan 2027) | $144 | $101 – $191 | 55% | $138 |
-| 6 months (28 Jun 2027) | $157 | $68 – $289 | 61% | $150 |
-| 12 months (27 Dec 2027) | $173 | $54 – $409 | 64% | $165 |
+| 1 month (27 Jan 2027) | $145 | $103 – $190 | 56% | $144 |
+| 6 months (29 Jun 2027) | $159 | $70 – $289 | 61% | $157 |
+| 12 months (28 Dec 2027) | $175 | $56 – $411 | 64% | $173 |
 
 \*Conditional on the drift assumption (32% a year, posterior mean). See the drift-scenario table in the report for how much this matters.
 
 **Earnings:**
 
 * Latest realised earnings reaction: report of 17 Nov 2026, next-day move **-2.9%**.
-* Next report modelled: **24 Feb 2027** (mean |move| 6.3%, 12-quarter average reaction; no options quote yet); chance of a move larger than 10%: 19%.
+* Next report modelled: **24 Feb 2027** (mean |move| 6.2%, 12-quarter average reaction; no options quote yet); chance of a move larger than 10%: 19%.
 
 **12-month path risk:**
 
-* 65% probability of touching $120 (42% for $100);
+* 63% probability of touching $120 (40% for $100);
 * median drawdown of 39%;
 * 34% probability of at least one black-swan event.
 
-Python and R engines agree to within 0.56% on every reported quantile.
+Python and R engines agree to within 0.40% on every reported quantile.
 
 These are research outputs describing a probability distribution under stated assumptions. They are **not investment advice**.
 
@@ -80,6 +80,7 @@ These are research outputs describing a probability distribution under stated as
 | 18 Dec 2026 | $141.22 | $144.0 | $157.2 | $173.1 | 63.5% | 65% | 24 Feb 2027 |
 | 22 Dec 2026 | $134.93 | $137.8 | $150.2 | $165.2 | 63.6% | 72% | 24 Feb 2027 |
 | 23 Dec 2026 | $140.81 | $143.9 | $157.2 | $172.9 | 63.9% | 65% | 24 Feb 2027 |
+| 24 Dec 2026 | $141.83 | $145.1 | $158.7 | $174.9 | 64.3% | 63% | 24 Feb 2027 |
 <!-- DAILY-HEADLINE:END -->
 
 ## How the model works
