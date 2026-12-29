@@ -119,6 +119,8 @@ breached)</a></li>
 2026: daily re-run on the 23 Dec close</a></li>
 <li><a href="#e36--28-dec-2026-daily-re-run-on-the-24-dec-close" id="toc-e36--28-dec-2026-daily-re-run-on-the-24-dec-close">E36 · 28 Dec
 2026: daily re-run on the 24 Dec close</a></li>
+<li><a href="#e37--29-dec-2026-daily-re-run-on-the-28-dec-close" id="toc-e37--29-dec-2026-daily-re-run-on-the-28-dec-close">E37 · 29 Dec
+2026: daily re-run on the 28 Dec close</a></li>
 <li><a href="#e17--what-i-would-do-next" id="toc-e17--what-i-would-do-next">E17 · What I would do next</a></li>
 </ul></li>
 </ul>
@@ -1640,6 +1642,46 @@ pre-check reported a loose object (the <code>outputs/figures</code> tree
 of the 22 Dec commit) as unreadable, &quot;Permission denied&quot;. It read
 normally moments later, so this looks like a temporary file lock rather
 than corruption.</li>
+</ul>
+<h2 id="e37--29-dec-2026-daily-re-run-on-the-28-dec-close">E37 · 29 Dec
+2026: daily re-run on the 28 Dec close</h2>
+<ul>
+<li><strong>Inputs.</strong> Close $141.85 on 28 Dec 2026 (previous run:
+24 Dec, $141.83, +0.01%). Valuation date 28 Dec. Yahoo&#39;s daily bars had
+no 28 Dec close for NVDA, SPY and SMH, so <code>fetch_data.py</code>
+filled them from the 16:00 ET regular-market quotes; the last NVDA
+5-minute bar was $141.87. The next fetch should confirm them, and the
+NVDA volume (140m shares) may be revised. The re-download left the 24
+Dec NVDA close unchanged.</li>
+<li><strong>Timing.</strong> The 07:30 task ran at 09:20 Singapore time
+(20:20 New York), after the 28 Dec close.</li>
+<li><strong>Calendar check.</strong> Four future report dates present
+(24 Feb, 26 May, 25 Aug, 17 Nov 2027, all estimates). A search found no
+announced Q4 FY2027 date. Holidays run to 25 Dec 2028. No
+options-implied move. Config changes: valuation_date only (set by the
+pipeline).</li>
+<li><strong>Market context.</strong> NVDA flat vs SMH +0.7% and SPY
+−0.2%; VIX 14.8 → 15.4 (project price files). Trump said on 27 Dec that
+he will let the chip export bill become law unsigned (CNBC), reversing
+his 24 Dec statement; NVDA was down 2.5% before the open (GuruFocus) and
+recovered by the close (The Company Chronicle). No source read explains
+the rebound.</li>
+<li><strong>Search notes.</strong> Standard searches lagged the session;
+extended searches found it. The AP recap page refused the fetch. CNBC&#39;s
+live blog also lists a 2.97% NVDA fall in &quot;extended trading&quot;; it could
+not be confirmed as an after-close move, so the report leaves it
+out.</li>
+<li><strong>Headline.</strong> Flagship medians $145.3 / $159.1 / $175.5
+at 1, 6 and 12 months (previous $145.1 / $158.7 / $174.9). P(up) at 12
+months 64.7% (64.3%). P(touch $120) 62% (63%); P(touch $100) 39% (40%).
+Median drawdown 39% (39%). P(regain ATH in 12 months) 28% (28%).
+Volatility 64.4% (67.5%); drift posterior mean 32.0% (32.0%).</li>
+<li><strong>Python vs R.</strong> Max relative difference 0.32%
+(flagship 6-month q05), down from 0.40%; every flagship median agrees to
+within 0.21%. q05 &lt; median &lt; q95 at all horizons.
+<code>docs/data.js</code> carries valuation_date 2026-12-28.</li>
+<li><strong>Pipeline.</strong> <code>daily_update.py</code> exited 0 on
+the first attempt, in about 9 minutes; 11 unit tests passed.</li>
 </ul>
 <h2 id="e17--what-i-would-do-next">E17 · What I would do next</h2>
 <ol type="1">

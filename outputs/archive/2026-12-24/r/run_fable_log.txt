@@ -1,0 +1,64 @@
+Warning messages:
+1: package 'tsibble' was built under R version 4.5.3 
+2: package 'fable' was built under R version 4.5.3 
+3: package 'fabletools' was built under R version 4.5.3 
+4: package 'ggplot2' was built under R version 4.5.1 
+Series: lp 
+Model: ARIMA(1,1,1) w/ drift 
+
+Coefficients:
+          ar1     ma1  constant
+      -0.4027  0.3161    0.0022
+s.e.   0.1564  0.1615    0.0008
+
+sigma^2 estimated as 0.001004:  log likelihood=5108.23
+AIC=-10208.46   AICc=-10208.45   BIC=-10185.15
+# A mable: 1 x 1
+                    ARIMA
+                  <model>
+1 <ARIMA(1,1,1) w/ drift>
+                    model day    q05   q50   q95 width90_rel median_vs_S0
+1                   ARIMA  21 117.18 146.7 183.6      0.4686     0.034249
+2         ARIMA_bootstrap  21 117.15 146.7 182.9      0.4637     0.034497
+3             Combination  21 115.08 145.1 183.0      0.4792     0.023288
+4                     ETS  21 112.84 142.2 179.3      0.4683     0.002808
+5  MonteCarlo_M4_flagship  21 103.28 145.1 189.5      0.6083     0.023302
+6                RW_drift  21 115.17 146.5 186.4      0.5024     0.033120
+7      RW_drift_bootstrap  21 116.74 146.6 185.7      0.4859     0.033901
+8                   ARIMA  63 106.24 156.7 231.0      0.8800     0.104633
+9         ARIMA_bootstrap  63 105.00 156.9 231.1      0.8888     0.106161
+10            Combination  63 101.18 151.6 227.2      0.8884     0.068993
+11                    ETS  63  94.81 142.2 213.4      0.8360     0.002893
+12 MonteCarlo_M4_flagship  63  83.46 150.6 233.7      1.0595     0.061968
+13               RW_drift  63 102.71 156.4 238.1      0.9549     0.102687
+14     RW_drift_bootstrap  63 104.42 157.8 237.2      0.9361     0.112356
+15                  ARIMA 126  99.86 172.9 299.5      1.4075     0.219289
+16        ARIMA_bootstrap 126 100.00 173.1 298.7      1.4009     0.220381
+17            Combination 126  91.11 161.9 287.6      1.3857     0.141358
+18                    ETS 126  80.01 142.2 252.9      1.2187     0.002893
+19 MonteCarlo_M4_flagship 126  70.33 158.7 289.3      1.5438     0.119238
+20               RW_drift 126  94.46 172.5 314.8      1.5538     0.215918
+21     RW_drift_bootstrap 126  97.23 176.7 309.7      1.4980     0.246031
+22                  ARIMA 252  96.93 210.7 458.0      2.5458     0.485540
+23        ARIMA_bootstrap 252  98.55 209.4 466.1      2.5914     0.476337
+24            Combination 252  81.28 184.5 419.0      2.3811     0.301115
+25                    ETS 252  62.97 142.2 321.3      1.8214     0.002893
+26 MonteCarlo_M4_flagship 252  56.02 174.9 410.5      2.4994     0.233330
+27               RW_drift 252  87.73 209.7 501.2      2.9150     0.478456
+28     RW_drift_bootstrap 252  94.44 219.6 489.8      2.7874     0.548672
+walk-forward folds: 97 
+# A tibble: 4 × 5
+  .model      .type  CRPS   MAE winkler90
+  <chr>       <chr> <dbl> <dbl>     <dbl>
+1 ARIMA       Test  0.232 0.317      2.01
+2 Combination Test  0.237 0.328      1.95
+3 ETS         Test  0.263 0.368      2.09
+4 RW_drift    Test  0.232 0.319      1.99
+# A tibble: 4 × 4
+  .model      cov90 mean_bias     n
+  <chr>       <dbl>     <dbl> <int>
+1 ARIMA       0.784   0.0407     97
+2 Combination 0.804   0.00319    97
+3 ETS         0.804  -0.0895     97
+4 RW_drift    0.804   0.0583     97
+fable cross-check done

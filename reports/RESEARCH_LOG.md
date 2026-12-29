@@ -489,6 +489,17 @@ v3's R engine failed with `vcov(fit)[pn, pn]: no 'dimnames' attribute`.
 * **Pipeline.** `daily_update.py` exited 0 on the first attempt, in about 9 minutes; 11 unit tests passed.
 * **Git warning.** One `git log` during the pre-check reported a loose object (the `outputs/figures` tree of the 22 Dec commit) as unreadable, "Permission denied". It read normally moments later, so this looks like a temporary file lock rather than corruption.
 
+## E37 · 29 Dec 2026: daily re-run on the 28 Dec close
+
+* **Inputs.** Close $141.85 on 28 Dec 2026 (previous run: 24 Dec, $141.83, +0.01%). Valuation date 28 Dec. Yahoo's daily bars had no 28 Dec close for NVDA, SPY and SMH, so `fetch_data.py` filled them from the 16:00 ET regular-market quotes; the last NVDA 5-minute bar was $141.87. The next fetch should confirm them, and the NVDA volume (140m shares) may be revised. The re-download left the 24 Dec NVDA close unchanged.
+* **Timing.** The 07:30 task ran at 09:20 Singapore time (20:20 New York), after the 28 Dec close.
+* **Calendar check.** Four future report dates present (24 Feb, 26 May, 25 Aug, 17 Nov 2027, all estimates). A search found no announced Q4 FY2027 date. Holidays run to 25 Dec 2028. No options-implied move. Config changes: valuation_date only (set by the pipeline).
+* **Market context.** NVDA flat vs SMH +0.7% and SPY −0.2%; VIX 14.8 → 15.4 (project price files). Trump said on 27 Dec that he will let the chip export bill become law unsigned (CNBC), reversing his 24 Dec statement; NVDA was down 2.5% before the open (GuruFocus) and recovered by the close (The Company Chronicle). No source read explains the rebound.
+* **Search notes.** Standard searches lagged the session; extended searches found it. The AP recap page refused the fetch. CNBC's live blog also lists a 2.97% NVDA fall in "extended trading"; it could not be confirmed as an after-close move, so the report leaves it out.
+* **Headline.** Flagship medians $145.3 / $159.1 / $175.5 at 1, 6 and 12 months (previous $145.1 / $158.7 / $174.9). P(up) at 12 months 64.7% (64.3%). P(touch $120) 62% (63%); P(touch $100) 39% (40%). Median drawdown 39% (39%). P(regain ATH in 12 months) 28% (28%). Volatility 64.4% (67.5%); drift posterior mean 32.0% (32.0%).
+* **Python vs R.** Max relative difference 0.32% (flagship 6-month q05), down from 0.40%; every flagship median agrees to within 0.21%. q05 < median < q95 at all horizons. `docs/data.js` carries valuation_date 2026-12-28.
+* **Pipeline.** `daily_update.py` exited 0 on the first attempt, in about 9 minutes; 11 unit tests passed.
+
 ## E17 · What I would do next
 
 1. **Panel validation** of the drift prior and the dispersion: the same pipeline on the 30 largest SMH constituents. This avoids tuning on one realised winner.

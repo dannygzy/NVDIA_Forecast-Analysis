@@ -27,46 +27,47 @@
 | 22 Dec 2026 | $134.93 | $137.8 | $150.2 | $165.2 | 63.6% | 72% | 24 Feb 2027 |
 | 23 Dec 2026 | $140.81 | $143.9 | $157.2 | $172.9 | 63.9% | 65% | 24 Feb 2027 |
 | 24 Dec 2026 | $141.83 | $145.1 | $158.7 | $174.9 | 64.3% | 63% | 24 Feb 2027 |
+| 28 Dec 2026 | $141.85 | $145.3 | $159.1 | $175.5 | 64.7% | 62% | 24 Feb 2027 |
 <!-- DAILY-RERUNS:END -->
 
-## Latest update: re-run on the 24 December 2026 close
+## Latest update: re-run on the 28 December 2026 close
 
-The pipeline ran on 28 Dec 2026 on the **24 Dec close of $141.83**, up 0.7% from the 23 Dec close of $140.81 used in the previous run. The 24 Dec session closed early, at 13:00 New York time, and the market was shut on 25 Dec.
+The pipeline ran on 29 Dec 2026 on the **28 Dec close of $141.85**, two cents above the 24 Dec close of $141.83 used in the previous run.
 
 **Market context.**
 
-* NVDA moved with the broad market and beat its sector: SPY +0.8%, SMH −0.7%; VIX fell from 15.7 to 14.8 (project price files). NVDA volume was 117 million shares, against 200 million on 23 Dec.
-* **Broad market.** The S&P 500 rose 0.7%, helped by the extension of the US–China trade truce to 10 July 2027 and gains in large technology stocks. Chip stocks were mixed, with Micron down 1.4% and AMD down 1.3% ([Anadolu Agency](https://aa.com.tr/en/economy/us-stocks-close-higher-in-shortened-pre-christmas-session/4170535)).
-* **Export curbs.** President Trump said on 24 Dec that he will sign the chip export-control bill, after leaving a veto open the day before ([AFP via Free Malaysia Today](https://www.freemalaysiatoday.com/category/highlight/2026/12/25/trump-says-will-not-veto-us-chip-export-control-bill)). Chip stocks fell to their lows of the day after his NBC interview, then most partly recovered ([StockAnalysis](https://stockanalysis.com/news/trump-will-sign-chip-export-bill/)). No report of a signature was found when this was written.
-* **SpaceX order.** One outlet linked the NVDA gain to the reported $250 billion SpaceX chip plan, which neither company has confirmed ([Journal Arta](https://journalarta.com/en/2026/12/25/nvidia-gains-0-72-as-reported-250-billion-spacex-spending-lifts-demand-hopes/)). The report was already public on 23 Dec, and the NVDA gain was no larger than the market's.
+* NVDA was flat while its sector rose and the broad market slipped: SMH +0.7%, SPY −0.2%; VIX rose from 14.8 to 15.4 (project price files).
+* **Export curbs.** On Sunday 27 Dec President Trump said he would let the chip export-control bill become law without his signature, having said on 24 Dec that he would sign it ([CNBC](https://www.cnbc.com/2026/12/27/stock-market-today-live-updates.html)). NVDA fell to $138.28 before the open, 2.5% below the previous close ([GuruFocus via Yahoo Finance](https://finance.yahoo.com/markets/stocks/articles/nvidias-130-billion-forecast-already-144728366.html)).
+* **Recovery.** Chip stocks reversed their midday loss: the PHLX Semiconductor Index closed up 0.8% and NVDA ended flat ([The Company Chronicle](https://thecompanychronicle.com/story/stocks-close-chip-index-rises-cuba-china-curbs-december-28-2026)). None of the sources read gives a reason for the rebound.
+* **Broad market.** The S&P 500 fell 0.2% and the Nasdaq Composite 0.4%. Reports cite the US strike on Cuba, the China chip curbs and selling in large technology stocks (CNBC and The Company Chronicle, linked above).
 
-**Flagship forecast (1,000,000 paths), compared with the 23 Dec run:**
+**Flagship forecast (1,000,000 paths), compared with the 24 Dec run:**
 
-| Horizon | Median (23 Dec run) | **Median (24 Dec run)** | 90% interval | P(above $141.83) |
+| Horizon | Median (24 Dec run) | **Median (28 Dec run)** | 90% interval | P(above $141.85) |
 |---|---|---|---|---|
-| 1 month (27 Jan 2027) | $143.9 | **$145.1** | $103.3 – $189.5 | 55.5% |
-| 3 months (30 Mar 2027) | $149.2 | **$150.6** | $83.5 – $233.7 | 58.3% |
-| 6 months (29 Jun 2027) | $157.2 | **$158.7** | $70.3 – $289.3 | 61.1% |
-| 12 months (28 Dec 2027) | $173.0 | **$174.9** | $56.0 – $410.5 | 64.3% |
+| 1 month (28 Jan 2027) | $145.1 | **$145.3** | $104.7 – $187.9 | 55.9% |
+| 3 months (31 Mar 2027) | $150.6 | **$150.9** | $84.6 – $231.6 | 58.8% |
+| 6 months (30 Jun 2027) | $158.7 | **$159.1** | $71.2 – $287.1 | 61.5% |
+| 12 months (29 Dec 2027) | $174.9 | **$175.5** | $56.6 – $408.1 | 64.7% |
 
 **Earnings (next report, 24 Feb 2027, an estimate; no official date found yet):**
 
 * No options-implied move is used, because the report is outside the five-trading-day window. The model uses the 12-quarter historical reaction (mean |move| 6.2%).
-* There is a 19% chance of a move larger than 10%.
+* There is an 18% chance of a move larger than 10%.
 
 **12-month path risk:**
 
-* 63% probability of touching $120 (previously 65%); 40% for $100 (previously 42%); 23% for $80 (previously 24%);
+* 62% probability of touching $120 (previously 63%); 39% for $100 (previously 40%); 23% for $80 (unchanged);
 * median drawdown of 39% (unchanged);
 * 34% probability of at least one black-swan event (unchanged);
 * 28% probability of regaining the $238.86 all-time high (adjusted) within 12 months (unchanged).
 
 **What changed:**
 
-* **Medians rose 0.9–1.1%,** slightly more than the 0.7% rise in the close. The drift posterior mean was unchanged at 32.0% a year.
-* **The volatility estimate fell,** from 71.5% to 67.5% annualised, because a small move lets the GARCH variance keep decaying. Lower volatility narrows the 1-month interval and lifts the lower quantiles.
-* **The model does not read the news.** The expected signature of the export bill enters only through the price; the black-swan priors were not changed.
-* **Python vs R** agree to within 0.40% (0.56% previously).
+* **Medians rose only 0.1–0.3%,** because the close barely moved. The drift posterior mean was unchanged at 32.0% a year.
+* **The volatility estimate fell,** from 67.5% to 64.4% annualised, as another small daily move let the GARCH variance decay. This narrowed the 90% interval at every horizon.
+* **The model does not read the news.** The export bill enters only through the price; the black-swan priors were not changed.
+* **Python vs R** agree to within 0.32% (0.40% previously).
 
 ---
 
