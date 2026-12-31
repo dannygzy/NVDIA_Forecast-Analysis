@@ -121,6 +121,8 @@ breached)</a></li>
 2026: daily re-run on the 24 Dec close</a></li>
 <li><a href="#e37--29-dec-2026-daily-re-run-on-the-28-dec-close" id="toc-e37--29-dec-2026-daily-re-run-on-the-28-dec-close">E37 · 29 Dec
 2026: daily re-run on the 28 Dec close</a></li>
+<li><a href="#e38--31-dec-2026-daily-re-run-on-the-30-dec-close" id="toc-e38--31-dec-2026-daily-re-run-on-the-30-dec-close">E38 · 31 Dec
+2026: daily re-run on the 30 Dec close</a></li>
 <li><a href="#e17--what-i-would-do-next" id="toc-e17--what-i-would-do-next">E17 · What I would do next</a></li>
 </ul></li>
 </ul>
@@ -1680,6 +1682,51 @@ Volatility 64.4% (67.5%); drift posterior mean 32.0% (32.0%).</li>
 (flagship 6-month q05), down from 0.40%; every flagship median agrees to
 within 0.21%. q05 &lt; median &lt; q95 at all horizons.
 <code>docs/data.js</code> carries valuation_date 2026-12-28.</li>
+<li><strong>Pipeline.</strong> <code>daily_update.py</code> exited 0 on
+the first attempt, in about 9 minutes; 11 unit tests passed.</li>
+</ul>
+<h2 id="e38--31-dec-2026-daily-re-run-on-the-30-dec-close">E38 · 31 Dec
+2026: daily re-run on the 30 Dec close</h2>
+<ul>
+<li><strong>Inputs.</strong> Close $136.67 on 30 Dec 2026 (previous run:
+28 Dec, $141.85, −3.7%). Valuation date 30 Dec. All four price files end
+on 30 Dec. The re-download confirmed the 28 Dec closes that E37 filled
+from the 16:00 ET quotes (NVDA $141.85, SPY $738.58; SMH moved from
+$451.88 to $451.71, which matches the adjustment for its $0.17 dividend
+on 29 Dec) and revised the 28 Dec NVDA volume from 140m to 142m
+shares.</li>
+<li><strong>Gap.</strong> There was no run between 29 and 31 Dec, so the
+29 Dec close ($140.11, −1.2%) has no run or archive of its own. It is in
+the price data and in the GARCH fit.</li>
+<li><strong>Late start.</strong> The 07:30 task ran at 19:10 Singapore
+time (06:10 New York), before the 31 Dec session, so no unfinished
+session was involved.</li>
+<li><strong>Calendar check.</strong> Four future report dates present
+(24 Feb, 26 May, 25 Aug, 17 Nov 2027, all estimates). A search found no
+announced Q4 FY2027 date; last year&#39;s was announced on 28 Jan. Holidays
+run to 25 Dec 2028. No options-implied move. Config changes:
+valuation_date only (set by the pipeline).</li>
+<li><strong>Market context.</strong> On 30 Dec NVDA −2.5% vs SMH −1.6%
+and SPY −0.9%; VIX 15.6 → 16.8 (project price files). Fed minutes and
+technology weakness (CNBC), AI-spending doubts (FX Leaders), a Reuters
+report on Google&#39;s 2027 chip volumes (via The Next Web and TrendForce),
+and the export bill due to become law on 1 Jan (BigGo). No source
+establishes a single cause.</li>
+<li><strong>Search notes.</strong> One search result gave a 30 Dec close
+of $138.75; the price file and two articles give $136.67. Reports of
+order cancellations at NVIDIA distributors were found only second-hand,
+and BigGo&#39;s Oracle–Broadcom chip story in one outlet only, so the report
+omits both.</li>
+<li><strong>Headline.</strong> Flagship medians $140.1 / $153.5 / $169.2
+at 1, 6 and 12 months (previous $145.3 / $159.1 / $175.5). P(up) at 12
+months 64.9% (64.7%). P(touch $120) 67% (62%); P(touch $100) 42% (39%).
+Median drawdown 38% (39%). P(regain ATH in 12 months) 26% (28%).
+Volatility 60.6% (64.4%); drift posterior mean about 32% (32.0%).</li>
+<li><strong>Python vs R.</strong> Max relative difference 0.50%
+(flagship 6-month q05: $69.97 vs $70.32), up from 0.32% but below the 1%
+limit; every flagship median agrees to within 0.07%. q05 &lt; median
+&lt; q95 at all horizons. <code>docs/data.js</code> carries
+valuation_date 2026-12-30.</li>
 <li><strong>Pipeline.</strong> <code>daily_update.py</code> exited 0 on
 the first attempt, in about 9 minutes; 11 unit tests passed.</li>
 </ul>

@@ -28,27 +28,29 @@
 | 23 Dec 2026 | $140.81 | $143.9 | $157.2 | $172.9 | 63.9% | 65% | 24 Feb 2027 |
 | 24 Dec 2026 | $141.83 | $145.1 | $158.7 | $174.9 | 64.3% | 63% | 24 Feb 2027 |
 | 28 Dec 2026 | $141.85 | $145.3 | $159.1 | $175.5 | 64.7% | 62% | 24 Feb 2027 |
+| 30 Dec 2026 | $136.67 | $140.1 | $153.5 | $169.2 | 64.9% | 67% | 24 Feb 2027 |
 <!-- DAILY-RERUNS:END -->
 
-## Latest update: re-run on the 28 December 2026 close
+## Latest update: re-run on the 30 December 2026 close
 
-The pipeline ran on 29 Dec 2026 on the **28 Dec close of $141.85**, two cents above the 24 Dec close of $141.83 used in the previous run.
+The pipeline ran on 31 Dec 2026 on the **30 Dec close of $136.67**, 3.7% below the 28 Dec close of $141.85 used in the previous run. The 29 Dec close ($140.11) has no run of its own, so this update covers two sessions: −1.2% on 29 Dec and −2.5% on 30 Dec.
 
 **Market context.**
 
-* NVDA was flat while its sector rose and the broad market slipped: SMH +0.7%, SPY −0.2%; VIX rose from 14.8 to 15.4 (project price files).
-* **Export curbs.** On Sunday 27 Dec President Trump said he would let the chip export-control bill become law without his signature, having said on 24 Dec that he would sign it ([CNBC](https://www.cnbc.com/2026/12/27/stock-market-today-live-updates.html)). NVDA fell to $138.28 before the open, 2.5% below the previous close ([GuruFocus via Yahoo Finance](https://finance.yahoo.com/markets/stocks/articles/nvidias-130-billion-forecast-already-144728366.html)).
-* **Recovery.** Chip stocks reversed their midday loss: the PHLX Semiconductor Index closed up 0.8% and NVDA ended flat ([The Company Chronicle](https://thecompanychronicle.com/story/stocks-close-chip-index-rises-cuba-china-curbs-december-28-2026)). None of the sources read gives a reason for the rebound.
-* **Broad market.** The S&P 500 fell 0.2% and the Nasdaq Composite 0.4%. Reports cite the US strike on Cuba, the China chip curbs and selling in large technology stocks (CNBC and The Company Chronicle, linked above).
+* NVDA fell more than its sector and the broad market on 30 Dec: SMH −1.6%, SPY −0.9%; VIX rose from 15.6 to 16.8 (project price files). The S&P 500 lost 0.84% and the Nasdaq Composite 0.83%, with large technology stocks weighing on the market as the Federal Reserve's December minutes were released ([CNBC](https://www.cnbc.com/2026/12/29/stock-market-today-live-updates.html)).
+* **AI spending.** Commentary on the day pointed to doubts about AI spending, and to the minutes' implication that higher financing costs could make AI projects dearer ([FX Leaders](https://www.fxleaders.com/news/2026/12/31/top-big-tech-movers-nvidia-stock-google-ai-chips/)).
+* **Competition.** Reuters reported on 29 Dec, citing two unnamed people, that Google expects its 2027 AI-chip production to roughly match NVIDIA's in volume ([The Next Web](https://thenextweb.com/news/google-ai-chips-tpu-match-nvidia-volume-2027), [TrendForce](https://www.trendforce.com/news/2026/12/30/news-google-closes-in-on-nvidia-with-2027-tpu-production-reportedly-to-match-the-chip-giants-ai-gpu-volumes)). This compares chip counts, not computing power.
+* **Export curbs.** The chip export-control bill is reported to become law on 1 Jan 2027 without the President's signature ([BigGo Finance](https://finance.biggo.com/news/a415d2e9-53ab-4783-ac66-cad17a21e291)).
+* These are explanations offered by the press. None of the sources read establishes a single cause for the fall.
 
-**Flagship forecast (1,000,000 paths), compared with the 24 Dec run:**
+**Flagship forecast (1,000,000 paths), compared with the 28 Dec run:**
 
-| Horizon | Median (24 Dec run) | **Median (28 Dec run)** | 90% interval | P(above $141.85) |
+| Horizon | Median (28 Dec run) | **Median (30 Dec run)** | 90% interval | P(above $136.67) |
 |---|---|---|---|---|
-| 1 month (28 Jan 2027) | $145.1 | **$145.3** | $104.7 – $187.9 | 55.9% |
-| 3 months (31 Mar 2027) | $150.6 | **$150.9** | $84.6 – $231.6 | 58.8% |
-| 6 months (30 Jun 2027) | $158.7 | **$159.1** | $71.2 – $287.1 | 61.5% |
-| 12 months (29 Dec 2027) | $174.9 | **$175.5** | $56.6 – $408.1 | 64.7% |
+| 1 month (1 Feb 2027) | $145.3 | **$140.1** | $102.5 – $179.0 | 56.4% |
+| 3 months (2 Apr 2027) | $150.9 | **$145.6** | $83.2 – $220.7 | 59.2% |
+| 6 months (2 Jul 2027) | $159.1 | **$153.5** | $70.0 – $274.1 | 61.9% |
+| 12 months (31 Dec 2027) | $175.5 | **$169.2** | $55.4 – $390.7 | 64.9% |
 
 **Earnings (next report, 24 Feb 2027, an estimate; no official date found yet):**
 
@@ -57,17 +59,17 @@ The pipeline ran on 29 Dec 2026 on the **28 Dec close of $141.85**, two cents ab
 
 **12-month path risk:**
 
-* 62% probability of touching $120 (previously 63%); 39% for $100 (previously 40%); 23% for $80 (unchanged);
-* median drawdown of 39% (unchanged);
+* 67% probability of touching $120 (previously 62%); 42% for $100 (previously 39%); 24% for $80 (previously 23%);
+* median drawdown of 38% (previously 39%);
 * 34% probability of at least one black-swan event (unchanged);
-* 28% probability of regaining the $238.86 all-time high (adjusted) within 12 months (unchanged).
+* 26% probability of regaining the $238.86 all-time high (adjusted) within 12 months (previously 28%).
 
 **What changed:**
 
-* **Medians rose only 0.1–0.3%,** because the close barely moved. The drift posterior mean was unchanged at 32.0% a year.
-* **The volatility estimate fell,** from 67.5% to 64.4% annualised, as another small daily move let the GARCH variance decay. This narrowed the 90% interval at every horizon.
-* **The model does not read the news.** The export bill enters only through the price; the black-swan priors were not changed.
-* **Python vs R** agree to within 0.32% (0.40% previously).
+* **Medians fell 3.5–3.6%,** almost in line with the price. The drift posterior mean was little changed at about 32% a year.
+* **The probability of touching $120 rose by 5 points,** because that level is now 12% below the close rather than 15%.
+* **The volatility estimate fell,** from 64.4% to 60.6% annualised. Both daily moves were small relative to the previous estimate, so the GARCH variance kept decaying. The 90% interval narrowed relative to the price at every horizon.
+* **Python vs R** agree to within 0.50% (0.32% previously).
 
 ---
 

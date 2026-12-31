@@ -500,6 +500,18 @@ v3's R engine failed with `vcov(fit)[pn, pn]: no 'dimnames' attribute`.
 * **Python vs R.** Max relative difference 0.32% (flagship 6-month q05), down from 0.40%; every flagship median agrees to within 0.21%. q05 < median < q95 at all horizons. `docs/data.js` carries valuation_date 2026-12-28.
 * **Pipeline.** `daily_update.py` exited 0 on the first attempt, in about 9 minutes; 11 unit tests passed.
 
+## E38 · 31 Dec 2026: daily re-run on the 30 Dec close
+
+* **Inputs.** Close $136.67 on 30 Dec 2026 (previous run: 28 Dec, $141.85, −3.7%). Valuation date 30 Dec. All four price files end on 30 Dec. The re-download confirmed the 28 Dec closes that E37 filled from the 16:00 ET quotes (NVDA $141.85, SPY $738.58; SMH moved from $451.88 to $451.71, which matches the adjustment for its $0.17 dividend on 29 Dec) and revised the 28 Dec NVDA volume from 140m to 142m shares.
+* **Gap.** There was no run between 29 and 31 Dec, so the 29 Dec close ($140.11, −1.2%) has no run or archive of its own. It is in the price data and in the GARCH fit.
+* **Late start.** The 07:30 task ran at 19:10 Singapore time (06:10 New York), before the 31 Dec session, so no unfinished session was involved.
+* **Calendar check.** Four future report dates present (24 Feb, 26 May, 25 Aug, 17 Nov 2027, all estimates). A search found no announced Q4 FY2027 date; last year's was announced on 28 Jan. Holidays run to 25 Dec 2028. No options-implied move. Config changes: valuation_date only (set by the pipeline).
+* **Market context.** On 30 Dec NVDA −2.5% vs SMH −1.6% and SPY −0.9%; VIX 15.6 → 16.8 (project price files). Fed minutes and technology weakness (CNBC), AI-spending doubts (FX Leaders), a Reuters report on Google's 2027 chip volumes (via The Next Web and TrendForce), and the export bill due to become law on 1 Jan (BigGo). No source establishes a single cause.
+* **Search notes.** One search result gave a 30 Dec close of $138.75; the price file and two articles give $136.67. Reports of order cancellations at NVIDIA distributors were found only second-hand, and BigGo's Oracle–Broadcom chip story in one outlet only, so the report omits both.
+* **Headline.** Flagship medians $140.1 / $153.5 / $169.2 at 1, 6 and 12 months (previous $145.3 / $159.1 / $175.5). P(up) at 12 months 64.9% (64.7%). P(touch $120) 67% (62%); P(touch $100) 42% (39%). Median drawdown 38% (39%). P(regain ATH in 12 months) 26% (28%). Volatility 60.6% (64.4%); drift posterior mean about 32% (32.0%).
+* **Python vs R.** Max relative difference 0.50% (flagship 6-month q05: $69.97 vs $70.32), up from 0.32% but below the 1% limit; every flagship median agrees to within 0.07%. q05 < median < q95 at all horizons. `docs/data.js` carries valuation_date 2026-12-30.
+* **Pipeline.** `daily_update.py` exited 0 on the first attempt, in about 9 minutes; 11 unit tests passed.
+
 ## E17 · What I would do next
 
 1. **Panel validation** of the drift prior and the dispersion: the same pipeline on the 30 largest SMH constituents. This avoids tuning on one realised winner.
